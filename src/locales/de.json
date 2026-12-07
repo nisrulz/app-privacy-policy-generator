@@ -1,6 +1,5 @@
 {
   "_flag": "🇩🇪",
-  "misc.locale": "Sprache",
   "meta.title": "App Privacy Policy Generator",
   "meta.description": "Eine kostenlose Open-Source-Web-App zur Erstellung von Datenschutzerklärungen (allgemein oder DSGVO-konform) und Nutzungsbedingungen für mobile und Web-Apps.",
   "meta.author.copyright": "Nishant Srivastava",
@@ -8,6 +7,7 @@
   "meta.og.title": "App Privacy Policy Generator",
   "meta.og.description": "Eine kostenlose Open-Source-Web-App zur Erstellung von Datenschutzerklärungen (allgemein oder DSGVO-konform) und Nutzungsbedingungen für mobile und Web-Apps.",
   "meta.og.imageAlt": "App Privacy Policy Generator",
+  "meta.og.locale": "de_DE",
   "meta.twitter.title": "App Privacy Policy Generator",
   "meta.twitter.description": "Eine kostenlose Open-Source-Web-App zur Erstellung von Datenschutzerklärungen (allgemein oder DSGVO-konform) und Nutzungsbedingungen für mobile und Web-Apps.",
 
@@ -29,6 +29,9 @@
   "wizard.step2.simple": "Einfach",
   "wizard.step2.noTracking": "Kein Tracking",
   "wizard.step2.gdpr": "DSGVO",
+  "wizard.step2.simpleHelp": "Eine allgemeine Richtlinie für Apps, die Nutzerdaten erheben oder verarbeiten.",
+  "wizard.step2.noTrackingHelp": "Für Apps, die keine Nutzerdaten erheben, speichern oder weitergeben.",
+  "wizard.step2.gdprHelp": "Eine ausführliche Richtlinie für Dienste, die der GDPR und ähnlichen Datenschutzgesetzen unterliegen.",
   "wizard.step2.appName": "App-Name",
   "wizard.step2.appNamePlaceholder": "Name der großartigen App",
   "wizard.step2.appNameHelp": "Name der App oder des Dienstes, der durch das generierte Dokument abgedeckt wird.",
@@ -37,6 +40,7 @@
   "wizard.step2.contactPlaceholder": "E-Mail-Adresse",
   "wizard.step2.contactHelp": "E-Mail-Adresse für Datenschutz-, Rechts- und Supportanfragen.",
   "wizard.step2.contactRequired": "Die E-Mail-Adresse ist erforderlich.",
+  "wizard.step2.contactInvalid": "Gib eine gültige E-Mail-Adresse ein.",
   "wizard.step2.euRepresentative": "EU-Vertreter (optional)",
   "wizard.step2.euRepresentativePlaceholder": "Name und Kontakt des EU-Vertreters",
   "wizard.step2.euRepresentativeHelp": "Name und Kontaktdaten deines EU-Vertreters, falls gemäß DSGVO Artikel 27 erforderlich.",
@@ -48,12 +52,14 @@
   "wizard.step3.businessAddressHelp": "Eingetragene Geschäfts- oder Kontaktadresse für rechtliche Mitteilungen und DSGVO-Offenlegungen.",
   "wizard.step3.businessAddressRequired": "Eine Geschäftsadresse wird für DSGVO-Richtlinien dringend empfohlen.",
   "wizard.step3.effectiveDate": "Datum des Inkrafttretens",
+  "wizard.step3.effectiveDateRequired": "Wähle ein gültiges Datum des Inkrafttretens.",
   "wizard.step3.pidInfo": "Personenbezogene Daten",
   "wizard.step3.pidInfoPlaceholder": "E-Mail, Benutzer-ID, Alter, Geschlecht, usw.",
   "wizard.step3.pidInfoHelp": "Personenbezogene Daten, die du erhebst (kommagetrennt)",
   "wizard.step3.ageOfConsent": "Alter der digitalen Einwilligung",
   "wizard.step3.ageOfConsentPlaceholder": "16",
   "wizard.step3.ageOfConsentHelp": "Mindestalter für digitale Einwilligung in deiner Gerichtsbarkeit (16 für EU/Deutschland, 13 für US COPPA).",
+  "wizard.step3.ageOfConsentInvalid": "Das Alter für die digitale Einwilligung muss eine ganze Zahl zwischen 13 und 18 sein.",
   "wizard.step3.previous": "Zurück",
   "wizard.step3.next": "Weiter",
 
@@ -75,6 +81,7 @@
   "wizard.step5.kaios": "KaiOS",
   "wizard.step5.windows": "Windows (UWP)",
   "wizard.step5.web": "Web-App",
+  "wizard.step5.platformRequired": "Wähle mindestens eine Plattform aus.",
   "wizard.step5.previous": "Zurück",
   "wizard.step5.next": "Weiter",
 
@@ -92,8 +99,8 @@
 
   "wizard.step7.includeLinks": "Links zu Drittanbieterdiensten einschließen",
   "wizard.step7.scrollForMore": "Für mehr scrollen",
-  "wizard.step7.noServices": "Keine Drittanbieterdienste zur Auswahl. Gehe zum",
-  "wizard.step7.nextStep": "nächsten Schritt.",
+  "wizard.step7.searchPlaceholder": "Dienste filtern",
+  "wizard.step7.noMatches": "Keine passenden Dienste.",
   "wizard.step7.previous": "Zurück",
   "wizard.step7.next": "Weiter",
 
@@ -145,7 +152,7 @@
   "platform.browser.mixed": "die Art des Browsers, den du verwendest",
 
   "modal.privacySimple.title": "Einfache Datenschutzerklärung",
-  "modal.privacyDSGVO.title": "DSGVO-konforme Datenschutzerklärung",
+  "modal.privacyGDPR.title": "DSGVO-konforme Datenschutzerklärung",
   "modal.privacyNoTracking.title": "Datenschutzerklärung ohne Tracking",
   "modal.terms.title": "Allgemeine Geschäftsbedingungen (AGB)",
   "modal.disclaimer.title": "Haftungsausschluss",
@@ -154,6 +161,10 @@
   "modal.btn.html": "HTML",
   "modal.btn.markdown": "Markdown",
   "modal.btn.preview": "Vorschau",
+  "modal.btn.copy": "Kopieren",
+  "modal.status.copied": "In die Zwischenablage kopiert.",
+  "modal.status.copyFailed": "Wähle den Text aus und kopiere ihn manuell.",
+  "modal.status.exportFailed": "Der Export konnte nicht vorbereitet werden.",
   "modal.btn.deployFlycricket": "Bei Flycricket bereitstellen",
   "modal.btn.ok": "OK",
 
@@ -469,5 +480,8 @@
 
   "misc.shareBluesky": "Auf Bluesky teilen",
   "misc.shareLinkedin": "Auf LinkedIn teilen",
+  "misc.themeToggle": "Helles oder dunkles Design wählen",
+  "misc.startOver": "Neu beginnen",
+  "misc.startOverConfirm": "Neu beginnen? Alle eingegebenen Daten werden gelöscht.",
   "misc.locale": "Sprache"
 }

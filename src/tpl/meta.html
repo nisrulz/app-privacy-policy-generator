@@ -3,20 +3,19 @@
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="mobile-web-app-capable" content="yes">
-<link rel="alternate" hreflang="en" href="https://app-privacy-policy-generator.nisrulz.com/">
-<link rel="alternate" hreflang="de" href="https://app-privacy-policy-generator.nisrulz.com/de/">
-<link rel="alternate" hreflang="x-default" href="https://app-privacy-policy-generator.nisrulz.com/">
+<link rel="canonical" href="{{ .Meta.CanonicalURL }}">
+{{ range .Alternates }}<link rel="alternate" hreflang="{{ .Lang }}" href="{{ .URL }}">
+{{ end }}<link rel="alternate" hreflang="x-default" href="{{ .DefaultURL }}">
 {{ end }}
 
 {{ define "metaAppDescription" }}
-<title>App Privacy Policy Generator</title>
-<meta name="description"
-	content="A free, open-source web app that generates privacy policies and terms of use for your mobile and web apps.">
+<title>{{ escape .Meta.Title }}</title>
+<meta name="description" content="{{ escape .Meta.Description }}">
 {{ end }}
 
 {{ define "metaAuthor" }}
-<meta name="copyright" content="Nishant Srivastava">
-<meta name="author" content="Nishant Srivastava, nisrulz@gmail.com">
+<meta name="copyright" content="{{ escape .Meta.Copyright }}">
+<meta name="author" content="{{ escape .Meta.Author }}">
 {{ end }}
 
 {{ define "metaWebappSupport" }}
@@ -39,21 +38,20 @@
 
 {{ define "metaLinkPreview" }}
 <meta property="og:logo" content="/android-chrome-512x512.png">
-<meta property="og:url" content="https://app-privacy-policy-generator.nisrulz.com/">
+<meta property="og:url" content="{{ .Meta.CanonicalURL }}">
+<meta property="og:locale" content="{{ .Meta.OGLocale }}">
 <meta property="og:type" content="website">
-<meta property="og:title" content="App Privacy Policy Generator">
-<meta property="og:description"
-	content="A web app that is free, open-source, and perfect for generating a generic or GDPR-compliant privacy policy and terms of use for your mobile and web apps. 📄✨">
+<meta property="og:title" content="{{ escape .Meta.OGTitle }}">
+<meta property="og:description" content="{{ escape .Meta.OGDescription }}">
 <meta property="og:image" content="https://app-privacy-policy-generator.nisrulz.com/images/link_preview.jpg">
-<meta property="og:image:alt" content="App Privacy Policy Generator">
+<meta property="og:image:alt" content="{{ escape .Meta.OGImageAlt }}">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="686">
 <meta name="twitter:card" content="summary_large_image">
 <meta property="twitter:domain" content="app-privacy-policy-generator.nisrulz.com">
-<meta property="twitter:url" content="https://app-privacy-policy-generator.nisrulz.com/">
-<meta name="twitter:title" content="App Privacy Policy Generator">
-<meta name="twitter:description"
-	content="A web app that is free, open-source, and perfect for generating a generic or GDPR-compliant privacy policy and terms of use for your mobile and web apps. 📄✨">
+<meta property="twitter:url" content="{{ .Meta.CanonicalURL }}">
+<meta name="twitter:title" content="{{ escape .Meta.TwitterTitle }}">
+<meta name="twitter:description" content="{{ escape .Meta.TwitterDescription }}">
 <meta name="twitter:image" content="https://app-privacy-policy-generator.nisrulz.com/images/link_preview.jpg">
 {{ end }}

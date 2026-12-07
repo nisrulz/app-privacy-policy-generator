@@ -14,7 +14,7 @@ test.describe('Platform text combinations', () => {
     await clickNext(page);
     await expectStep(page, 8);
 
-    await page.locator('a.card-footer-item').filter({ hasText: 'Privacy Policy' }).click();
+    await page.locator('button.card-footer-item').filter({ hasText: 'Privacy Policy' }).click();
     await page.waitForTimeout(500);
     await expect(page.locator('.modal.is-active')).toBeVisible();
     const content = await page.locator('#privacy_simple_content').innerText();
@@ -34,7 +34,7 @@ test.describe('Platform text combinations', () => {
     await clickNext(page);
     await expectStep(page, 8);
 
-    await page.locator('a.card-footer-item').filter({ hasText: 'Privacy Policy' }).click();
+    await page.locator('button.card-footer-item').filter({ hasText: 'Privacy Policy' }).click();
     await page.waitForTimeout(500);
     await expect(page.locator('.modal.is-active')).toBeVisible();
     const content = await page.locator('#privacy_simple_content').innerText();

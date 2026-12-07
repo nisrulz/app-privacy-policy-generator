@@ -1,31 +1,56 @@
 {{ define "outputButtons" }}
-<button class="button is-primary" @click="getHtml('{{ .contentId }}', '{{ .textareaId }}')">
-	[[ translate('modal.btn.html') ]]
-</button>
-<button class="button is-primary" @click="getMarkdown('{{ .contentId }}', '{{ .textareaId }}')">
-	[[ translate('modal.btn.markdown') ]]
-</button>
-<button class="button is-primary" v-if="contentRenderType!=1" @click="preview()">
-	[[ translate('modal.btn.preview') ]]
-</button>
+<div class="field has-addons export-actions">
+	<p class="control">
+		<button class="button is-small" :class="{ 'is-primary': contentRenderType === 2 && exportFormat === 'html' }"
+			:aria-pressed="contentRenderType === 2 && exportFormat === 'html'"
+			@click="getHtml('{{ .contentId }}', '{{ .textareaId }}')">
+			[[ translate('modal.btn.html') ]]
+		</button>
+	</p>
+	<p class="control">
+		<button class="button is-small" :class="{ 'is-primary': contentRenderType === 2 && exportFormat === 'markdown' }"
+			:aria-pressed="contentRenderType === 2 && exportFormat === 'markdown'"
+			@click="getMarkdown('{{ .contentId }}', '{{ .textareaId }}')">
+			[[ translate('modal.btn.markdown') ]]
+		</button>
+	</p>
+	<p class="control">
+		<button class="button is-small" :class="{ 'is-primary': contentRenderType === 1 }"
+			:aria-pressed="contentRenderType === 1" @click="preview()">
+			[[ translate('modal.btn.preview') ]]
+		</button>
+	</p>
+</div>
 {{ end }}
 
 {{ define "attribution" }}
 <hr>
-<p><span v-html="translate('modal.attribution.{{ .type }}')"></span><a
+<p><span v-html="translateHtml('modal.attribution.{{ .type }}')"></span><a
 		href="https://app-privacy-policy-generator.nisrulz.com/" target="_blank" rel="noopener noreferrer">App Privacy
 		Policy Generator
 	</a>
 </p>
 {{ end }}
 
-{{ define "flycricketDeploy" }}
-{{ if .enabled }}<div style="flex:1"><button class="button is-info" @click="{{ .method }}" style="float:right;">[[
+{{ define "exportSecondaryActions" }}
+<div class="field has-addons secondary-actions">
+	<p class="control">
+		<button type="button" class="button is-small copy-button" :disabled="contentRenderType === 1"
+			:aria-label="translate('modal.btn.copy')" :title="translate('modal.btn.copy')"
+			@click="copyOutput('{{ .textareaId }}')">
+			<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor"
+				stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+				<rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+				<path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+			</svg>
+		</button>
+	</p>
+	{{ if .enabled }}<p class="control">
+		<button class="button is-info is-small flycricket-deploy" @click="{{ .method }}">[[
 			translate('modal.btn.deployFlycricket') ]]
 		</button>
-	</div>
-{{ end }}
-
+	</p>{{ end }}
+</div>
 {{ end }}
 
 {{ define "wizardMobileLogo" }}
@@ -44,7 +69,8 @@
 	</a>
 	<p class="mt-2 has-text-centered"><a href="https://github.com/nisrulz/app-privacy-policy-generator" target="_blank"
 			rel="noopener noreferrer">GitHub</a> /
-		<button class="theme-toggle" @click="toggleTheme($event)">🌙</button>
+		<button type="button" class="theme-toggle" :aria-label="translate('misc.themeToggle')"
+			:title="translate('misc.themeToggle')" @click="toggleTheme()">🌙</button>
 	</p>
 </div>
 {{ end }}

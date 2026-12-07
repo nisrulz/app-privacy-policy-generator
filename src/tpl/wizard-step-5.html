@@ -7,29 +7,31 @@
 				<div class="control">[[ translate('wizard.step5.selectPlatform') ]]<span
 						class="tag is-primary is-light">[[selectedPlatformsLabel]]</span>
 					<br>
-					<input v-model="platforms.Android" id="platform-android" type="checkbox"><label
+					<input v-model="platforms.Android" id="platform-android" type="checkbox" :aria-invalid="!isStepValid(5)" aria-describedby="platform-error"><label
 						for="platform-android"> [[ translate('wizard.step5.android') ]]</label>
 					<br>
-					<input v-model="platforms.iOS" id="platform-ios" type="checkbox"><label for="platform-ios"> [[
+					<input v-model="platforms.iOS" id="platform-ios" type="checkbox" :aria-invalid="!isStepValid(5)" aria-describedby="platform-error"><label for="platform-ios"> [[
 						translate('wizard.step5.ios') ]]
 					</label>
 					<br>
-					<input v-model="platforms.KaiOS" id="platform-kaios" type="checkbox"><label for="platform-kaios"> [[
+					<input v-model="platforms.KaiOS" id="platform-kaios" type="checkbox" :aria-invalid="!isStepValid(5)" aria-describedby="platform-error"><label for="platform-kaios"> [[
 						translate('wizard.step5.kaios') ]]
 					</label>
 					<br>
-					<input v-model="platforms.Windows" id="platform-windows" type="checkbox"><label
+					<input v-model="platforms.Windows" id="platform-windows" type="checkbox" :aria-invalid="!isStepValid(5)" aria-describedby="platform-error"><label
 						for="platform-windows"> [[ translate('wizard.step5.windows') ]]</label>
 					<br>
-					<input v-model="platforms.Web" id="platform-web" type="checkbox"><label for="platform-web"> [[
+					<input v-model="platforms.Web" id="platform-web" type="checkbox" :aria-invalid="!isStepValid(5)" aria-describedby="platform-error"><label for="platform-web"> [[
 						translate('wizard.step5.web') ]]
 					</label>
+					<p class="help is-danger" id="platform-error" v-show="!isStepValid(5)">[[ translate('wizard.step5.platformRequired')
+						]]</p>
 				</div>
 			</div>
 		</div>
-		<footer class="card-footer"><a class="card-footer-item" @click="prevStep">[[ translate('wizard.step5.previous')
+		<footer class="card-footer"><button type="button" class="card-footer-item" @click="prevStep">[[ translate('wizard.step5.previous')
 				]]
-			</a><a class="card-footer-item" @click="nextStep">[[ translate('wizard.step5.next') ]]</a>
+			</button><button type="button" class="card-footer-item" @click="nextStep" :disabled="!canAdvance">[[ translate('wizard.step5.next') ]]</button>
 		</footer>
 	</div>
 	{{ template "wizardSidebar" . }}

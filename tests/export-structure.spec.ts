@@ -4,12 +4,12 @@ import { completeWizard } from './helpers';
 test.describe('HTML/Markdown export structure', () => {
   test('HTML export contains complete document structure', async ({ page }) => {
     await completeWizard(page);
-    await page.locator('a.card-footer-item').filter({ hasText: 'Privacy Policy' }).click();
+    await page.locator('button.card-footer-item').filter({ hasText: 'Privacy Policy' }).click();
     await page.waitForTimeout(500);
     await expect(page.locator('.modal.is-active')).toBeVisible();
 
     // Switch to HTML view
-    await page.locator('.modal.is-active button.button.is-primary').filter({ hasText: 'HTML' }).click();
+    await page.locator('.modal.is-active button.button').filter({ hasText: 'HTML' }).click();
     await page.waitForTimeout(300);
 
     const html = await page.locator('#privacy_simple_txtarea').inputValue();
@@ -25,12 +25,12 @@ test.describe('HTML/Markdown export structure', () => {
 
   test('Markdown export contains valid markdown formatting', async ({ page }) => {
     await completeWizard(page);
-    await page.locator('a.card-footer-item').filter({ hasText: 'Privacy Policy' }).click();
+    await page.locator('button.card-footer-item').filter({ hasText: 'Privacy Policy' }).click();
     await page.waitForTimeout(500);
     await expect(page.locator('.modal.is-active')).toBeVisible();
 
     // Switch to Markdown view
-    await page.locator('.modal.is-active button.button.is-primary').filter({ hasText: 'Markdown' }).click();
+    await page.locator('.modal.is-active button.button').filter({ hasText: 'Markdown' }).click();
     await page.waitForTimeout(300);
 
     const md = await page.locator('#privacy_simple_txtarea').inputValue();
@@ -43,12 +43,12 @@ test.describe('HTML/Markdown export structure', () => {
 
   test('T&C HTML export contains complete document structure', async ({ page }) => {
     await completeWizard(page);
-    await page.locator('a.card-footer-item').filter({ hasText: 'Terms' }).click();
+    await page.locator('button.card-footer-item').filter({ hasText: 'Terms' }).click();
     await page.waitForTimeout(500);
     await expect(page.locator('.modal.is-active')).toBeVisible();
 
     // Switch to HTML view
-    await page.locator('.modal.is-active button.button.is-primary').filter({ hasText: 'HTML' }).click();
+    await page.locator('.modal.is-active button.button').filter({ hasText: 'HTML' }).click();
     await page.waitForTimeout(300);
 
     const html = await page.locator('#tandc_txtarea').inputValue();

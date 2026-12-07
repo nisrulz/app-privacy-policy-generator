@@ -24,10 +24,30 @@ test.describe('No Tracking Flow', () => {
 
     await page.locator('#devName').fill('NoTrack Dev');
     await clickNext(page);
-    await expectStep(page, 7);
+    await expectStep(page, 8);
+  });
 
+  test('No Tracking skips step 7 and returns to step 6', async ({ page }) => {
+    await gotoApp(page);
+    await clickStart(page);
+    await page.locator('#appName').fill('Test App');
+    await page.locator('#appContact').fill('test@example.com');
+    await page.locator('input[type="radio"][value="2"]').check();
+    await clickNext(page);
+    await expectStep(page, 3);
+    await clickNext(page);
+    await expectStep(page, 4);
+    await clickNext(page);
+    await expectStep(page, 5);
+    await clickNext(page);
+    await expectStep(page, 6);
+    await page.locator('#devName').fill('Test Dev');
     await clickNext(page);
     await expectStep(page, 8);
+    await expect(page.locator('#step-7')).not.toBeVisible();
+
+    await clickPrevious(page);
+    await expectStep(page, 6);
   });
 
   test('step 3 hides PID info field for No Tracking', async ({ page }) => {
@@ -65,7 +85,7 @@ test.describe('No Tracking Flow', () => {
   test('opens No Tracking privacy policy modal', async ({ page }) => {
     await completeWizardNoTracking(page);
 
-    await page.locator('a.card-footer-item').filter({ hasText: 'Privacy Policy' }).click();
+    await page.locator('button.card-footer-item').filter({ hasText: 'Privacy Policy' }).click();
     await expect(page.locator('.modal.is-active')).toBeVisible();
 
     const content = page.locator('#privacy_notrack_content');
@@ -78,14 +98,14 @@ test.describe('No Tracking Flow', () => {
   test('No Tracking privacy policy has HTML and Markdown export', async ({ page }) => {
     await completeWizardNoTracking(page);
 
-    await page.locator('a.card-footer-item').filter({ hasText: 'Privacy Policy' }).click();
+    await page.locator('button.card-footer-item').filter({ hasText: 'Privacy Policy' }).click();
     await expect(page.locator('.modal.is-active')).toBeVisible();
 
     await expect(page.locator('.modal.is-active').getByRole('button', { name: 'HTML' })).toBeVisible();
     await expect(page.locator('.modal.is-active').getByRole('button', { name: 'Markdown' })).toBeVisible();
   });
 
-  test('No Tracking policy shows no third-party services on step 7', async ({ page }) => {
+  test('No Tracking policy skips third-party service selection', async ({ page }) => {
     await gotoApp(page);
     await clickStart(page);
     await expectStep(page, 2);
@@ -103,9 +123,8 @@ test.describe('No Tracking Flow', () => {
     await expectStep(page, 6);
     await page.locator('#devName').fill('Test Dev');
     await clickNext(page);
-    await expectStep(page, 7);
+    await expectStep(page, 8);
 
-    const noServicesSection = page.locator('.thirdparty-section').last();
-    await expect(noServicesSection).toBeVisible();
+    await expect(page.locator('#step-7')).not.toBeVisible();
   });
 });

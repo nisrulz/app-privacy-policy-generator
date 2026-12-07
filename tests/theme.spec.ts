@@ -11,6 +11,12 @@ test.describe('Theme Toggle', () => {
     await expect(page.locator('button.theme-toggle')).toBeVisible();
   });
 
+  test('theme toggle button has an accessible label', async ({ page }) => {
+    const button = page.locator('button.theme-toggle');
+    await expect(button).toHaveAttribute('type', 'button');
+    await expect(button).toHaveAttribute('aria-label', /theme/i);
+  });
+
   test('default theme is light', async ({ page }) => {
     await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
   });

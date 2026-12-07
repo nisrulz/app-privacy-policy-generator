@@ -1,0 +1,43 @@
+import { test, expect, type Page } from '@playwright/test';
+import { gotoApp, clickStart, expectStep } from './helpers';
+
+async function fillStep2(page: Page) {
+  await page.locator('#appName').fill('Persisted App');
+  await page.locator('#appContact').fill('persist@example.com');
+  await page.locator('input[type="radio"][value="3"]').check();
+  await expect
+    .poll(() => page.evaluate(() => sessionStorage.getItem('appPrivacyPolicyState') || ''))
+    .toContain('Persisted App');
+}
+
+test.describe('Wizard state persistence', () => {
+  test('restores form input after a reload', async ({ page }) => {
+    await gotoApp(page);
+    await clickStart(page);
+    await expectStep(page, 2);
+    await fillStep2(page);
+
+    await page.reload();
+    await expectStep(page, 2);
+
+    await expect(page.locator('#appName')).toHaveValue('Persisted App');
+    await expect(page.locator('#appContact')).toHaveValue('persist@example.com');
+    await expect(page.locator('input[type="radio"][value="3"]')).toBeChecked();
+  });
+
+  test('restores form input after a locale switch', async ({ page }) => {
+    await gotoApp(page);
+    await clickStart(page);
+    await expectStep(page, 2);
+    await fillStep2(page);
+
+    await page.locator('#step-2 button.card-footer-item').first().click();
+    await expectStep(page, 1);
+    await page.locator('select.locale-dropdown').selectOption('de');
+    await expect(page.locator('html')).toHaveAttribute('lang', 'de');
+
+    await clickStart(page);
+    await expectStep(page, 2);
+    await expect(page.locator('#appName')).toHaveValue('Persisted App');
+  });
+});

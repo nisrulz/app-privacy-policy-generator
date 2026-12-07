@@ -49,6 +49,18 @@ test.describe('Platform Selection', () => {
     await expect(page.locator('#platform-android')).not.toBeChecked();
   });
 
+  test('no platform blocks Next and shows a message', async ({ page }) => {
+    await navigateToStep5(page);
+
+    await page.locator('label[for="platform-android"]').click();
+    await expect(page.getByText('Select at least one platform.')).toBeVisible();
+    const next = page.locator('button.card-footer-item').filter({ hasText: 'Next' });
+    await expect(next).toBeDisabled();
+
+    await page.locator('label[for="platform-android"]').click();
+    await expect(next).toBeEnabled();
+  });
+
   test('platform info reflects in generated policy', async ({ page }) => {
     await gotoApp(page);
     await clickStart(page);
@@ -72,7 +84,7 @@ test.describe('Platform Selection', () => {
     await clickNext(page);
     await expectStep(page, 8);
 
-    await page.locator('a.card-footer-item').filter({ hasText: 'Privacy Policy' }).click();
+    await page.locator('button.card-footer-item').filter({ hasText: 'Privacy Policy' }).click();
     await expect(page.locator('.modal.is-active')).toBeVisible();
 
     const content = await page.locator('#privacy_simple_content').textContent();

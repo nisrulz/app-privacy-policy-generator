@@ -12,8 +12,22 @@ test.describe('Third-Party Services', () => {
     expect(count).toBeGreaterThan(0);
   });
 
-  test('can toggle a service on and off', async ({ page }) => {
+  test('filters services and reports no matches', async ({ page }) => {
     await navigateToStep7(page);
+    const firstLabel = page.locator('.scrollable-thirdparty label').first();
+    await expect(firstLabel).toBeVisible({ timeout: 10000 });
+
+    await page.locator('#thirdPartySearch').fill('zzzz-no-such-service');
+    await expect(page.getByText('No matching services.')).toBeVisible();
+    await expect(page.locator('.scrollable-thirdparty label')).toHaveCount(0);
+
+    await page.locator('#thirdPartySearch').fill('Google');
+    const matches = await page.locator('.scrollable-thirdparty label').count();
+    expect(matches).toBeGreaterThan(0);
+    await expect(page.getByText('No matching services.')).toBeHidden();
+  });
+
+  test('can toggle a service on and off', async ({ page }) => {    await navigateToStep7(page);
 
     const firstLabel = page.locator('.scrollable-thirdparty label').first();
     await expect(firstLabel).toBeVisible({ timeout: 10000 });
@@ -38,14 +52,14 @@ test.describe('Third-Party Services', () => {
     await clickNext(page);
     await expectStep(page, 8);
 
-    await page.locator('a.card-footer-item').filter({ hasText: 'Privacy Policy' }).click();
+    await page.locator('button.card-footer-item').filter({ hasText: 'Privacy Policy' }).click();
     await expect(page.locator('.modal.is-active')).toBeVisible();
 
     const content = await page.locator('#privacy_simple_content').textContent();
     expect(content).toContain(serviceName?.trim() || '');
   });
 
-  test('No Tracking policy shows no third-party services message', async ({ page }) => {
+  test('No Tracking policy skips third-party services', async ({ page }) => {
     await gotoApp(page);
     await clickStart(page);
     await expectStep(page, 2);
@@ -67,9 +81,7 @@ test.describe('Third-Party Services', () => {
 
     await page.locator('#devName').fill('Test Dev');
     await clickNext(page);
-    await expectStep(page, 7);
-
-    const noServicesSection = page.locator('.thirdparty-section').last();
-    await expect(noServicesSection).toBeVisible();
+    await expectStep(page, 8);
+    await expect(page.locator('#step-7')).not.toBeVisible();
   });
 });
