@@ -3,6 +3,7 @@ package main
 import (
 	"bytes"
 	"fmt"
+	"html"
 	"io/fs"
 	"os"
 	"path/filepath"
@@ -16,6 +17,65 @@ type pageData struct {
 	NoTracking  bool
 	Gdpr        bool
 	ThemeToggle bool
+	Meta        pageMeta
+	Alternates  []alternateLink
+	DefaultURL  string
+}
+
+type alternateLink struct {
+	Lang string
+	URL  string
+}
+
+type pageMeta struct {
+	Title              string
+	Description        string
+	Author             string
+	Copyright          string
+	OGTitle            string
+	OGDescription      string
+	OGImageAlt         string
+	OGLocale           string
+	TwitterTitle       string
+	TwitterDescription string
+	CanonicalURL       string
+}
+
+const siteBaseURL = "https://app-privacy-policy-generator.nisrulz.com"
+
+func localeURL(lang string) string {
+	if lang == "en" {
+		return siteBaseURL + "/"
+	}
+	return siteBaseURL + "/" + lang + "/"
+}
+
+func pageMetaFor(lang string, locale LocaleData) pageMeta {
+	return pageMeta{
+		Title:              locale["meta.title"],
+		Description:        locale["meta.description"],
+		Author:             locale["meta.author"],
+		Copyright:          locale["meta.author.copyright"],
+		OGTitle:            locale["meta.og.title"],
+		OGDescription:      locale["meta.og.description"],
+		OGImageAlt:         locale["meta.og.imageAlt"],
+		OGLocale:           locale["meta.og.locale"],
+		TwitterTitle:       locale["meta.twitter.title"],
+		TwitterDescription: locale["meta.twitter.description"],
+		CanonicalURL:       localeURL(lang),
+	}
+}
+
+func alternateLinks() ([]alternateLink, error) {
+	langs, err := getLocales()
+	if err != nil {
+		return nil, err
+	}
+	links := make([]alternateLink, 0, len(langs))
+	for _, lang := range langs {
+		links = append(links, alternateLink{Lang: lang, URL: localeURL(lang)})
+	}
+	return links, nil
 }
 
 func dict(pairs ...any) (map[string]any, error) {
@@ -49,7 +109,7 @@ func parsePageTemplates() (*template.Template, error) {
 		return nil, fmt.Errorf("walk src/tpl: %w", err)
 	}
 
-	tmpl := template.New("page.html").Funcs(template.FuncMap{"dict": dict})
+	tmpl := template.New("page.html").Funcs(template.FuncMap{"dict": dict, "escape": html.EscapeString})
 	tmpl, err = tmpl.ParseFS(fsys, files...)
 	if err != nil {
 		return nil, fmt.Errorf("parse templates: %w", err)
@@ -57,8 +117,12 @@ func parsePageTemplates() (*template.Template, error) {
 	return tmpl, nil
 }
 
-func renderHTML(lang, outDir string) error {
+func renderHTML(lang, outDir string, locale LocaleData) error {
 	tmpl, err := parsePageTemplates()
+	if err != nil {
+		return err
+	}
+	alternates, err := alternateLinks()
 	if err != nil {
 		return err
 	}
@@ -69,6 +133,9 @@ func renderHTML(lang, outDir string) error {
 		NoTracking:  true,
 		Gdpr:        true,
 		ThemeToggle: true,
+		Meta:        pageMetaFor(lang, locale),
+		Alternates:  alternates,
+		DefaultURL:  localeURL("en"),
 	}
 
 	var buf bytes.Buffer

@@ -44,6 +44,27 @@ func TestGetLocalesListsOnlyTopLevelJSONFiles(t *testing.T) {
 	}
 }
 
+func TestDetermineLangsRejectsUnknownLocales(t *testing.T) {
+	t.Chdir(t.TempDir())
+
+	writeFixture(t, "src/locales/en.json", "{}")
+	writeFixture(t, "src/locales/de.json", "{}")
+
+	langs, err := determineLangs("en, de")
+	if err != nil {
+		t.Fatalf("determineLangs: %v", err)
+	}
+	if len(langs) != 2 || langs[0] != "en" || langs[1] != "de" {
+		t.Fatalf("determineLangs = %v, want [en de]", langs)
+	}
+
+	for _, value := range []string{"../../etc", "fr"} {
+		if _, err := determineLangs(value); err == nil {
+			t.Errorf("determineLangs(%q) should fail", value)
+		}
+	}
+}
+
 func TestLoadLocale(t *testing.T) {
 	t.Chdir(t.TempDir())
 
@@ -72,7 +93,6 @@ func TestBuildLocalesRegistry(t *testing.T) {
 
 	writeFixture(t, "src/locales/en.json", `{"_flag":"🇬🇧","greeting":"Hello"}`)
 	writeFixture(t, "src/locales/de.json", `{"_flag":"🇩🇪","greeting":"Hallo"}`)
-	writeFixture(t, "src/locales/broken.json", "{not json")
 	if err := os.MkdirAll("public/tmp", 0755); err != nil {
 		t.Fatal(err)
 	}
@@ -102,11 +122,25 @@ func TestBuildLocalesRegistry(t *testing.T) {
 
 	want := map[string]string{"en": "🇬🇧", "de": "🇩🇪"}
 	if len(entries) != len(want) {
-		t.Fatalf("registry has %d entries, want %d (broken locales must be skipped): %v", len(entries), len(want), entries)
+		t.Fatalf("registry has %d entries, want %d: %v", len(entries), len(want), entries)
 	}
 	for _, entry := range entries {
 		if want[entry.Code] != entry.Flag {
 			t.Errorf("registry entry %q has flag %q, want %q", entry.Code, entry.Flag, want[entry.Code])
 		}
+	}
+}
+
+func TestBuildLocalesRegistryRejectsBrokenLocale(t *testing.T) {
+	t.Chdir(t.TempDir())
+
+	writeFixture(t, "src/locales/en.json", `{"_flag":"🇬🇧","greeting":"Hello"}`)
+	writeFixture(t, "src/locales/broken.json", "{not json")
+	if err := os.MkdirAll("public/tmp", 0755); err != nil {
+		t.Fatal(err)
+	}
+
+	if err := buildLocalesRegistry(); err == nil {
+		t.Fatal("buildLocalesRegistry should fail on an invalid locale file")
 	}
 }

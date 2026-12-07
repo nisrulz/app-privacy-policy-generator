@@ -62,11 +62,11 @@ func buildLocalesRegistry() error {
 			code := strings.TrimSuffix(entry.Name(), ".json")
 			data, err := os.ReadFile(filepath.Join("src/locales", entry.Name()))
 			if err != nil {
-				continue
+				return fmt.Errorf("read locale %s: %w", entry.Name(), err)
 			}
 			var locale map[string]interface{}
 			if err := json.Unmarshal(data, &locale); err != nil {
-				continue
+				return fmt.Errorf("parse locale %s: %w", entry.Name(), err)
 			}
 			flag := ""
 			if f, ok := locale["_flag"].(string); ok {
@@ -130,7 +130,7 @@ func buildSingleLocale(lang string) error {
 		return fmt.Errorf("write locale js for %s: %w", lang, err)
 	}
 
-	if err := renderHTML(lang, outDir); err != nil {
+	if err := renderHTML(lang, outDir, locale); err != nil {
 		return fmt.Errorf("render %s: %w", lang, err)
 	}
 

@@ -4,6 +4,8 @@
 # robots.txt is a request, not enforcement. Aggressive crawlers ignore it.
 # Pair it with edge rules to block by user agent.
 
+Sitemap: https://app-privacy-policy-generator.nisrulz.com/sitemap.xml
+
 User-agent: Googlebot
 Allow: /
 Disallow: /reviews.html

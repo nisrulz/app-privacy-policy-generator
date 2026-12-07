@@ -1,10 +1,11 @@
 package main
 
 import (
-	"crypto/md5"
+	"crypto/sha256"
 	"fmt"
 	"os"
 	"path/filepath"
+	"regexp"
 	"strings"
 )
 
@@ -50,7 +51,7 @@ func cacheBust() error {
 
 		html := string(content)
 		for old, new := range hashMap {
-			html = strings.ReplaceAll(html, old+"\"", new+"\"")
+			html = replaceVersion(html, old, new)
 		}
 
 		if err := os.WriteFile(path, []byte(html), 0644); err != nil {
@@ -88,7 +89,7 @@ func cacheBust() error {
 		if err != nil {
 			return fmt.Errorf("read %s: %w", htmlPath, err)
 		}
-		html := strings.ReplaceAll(string(content), "locale.min.js\"", "locale.min.js?v="+hash+"\"")
+		html := replaceVersion(string(content), "locale.min.js", "locale.min.js?v="+hash)
 		if err := os.WriteFile(htmlPath, []byte(html), 0644); err != nil {
 			return fmt.Errorf("write %s: %w", htmlPath, err)
 		}
@@ -97,12 +98,17 @@ func cacheBust() error {
 	return nil
 }
 
+func replaceVersion(html, filename, versioned string) string {
+	pattern := regexp.MustCompile(regexp.QuoteMeta(filename) + `(?:\?v=[a-fA-F0-9]+)?`)
+	return pattern.ReplaceAllString(html, versioned)
+}
+
 func computeHash(path string) (string, error) {
 	data, err := os.ReadFile(path)
 	if err != nil {
 		return "", fmt.Errorf("read %s: %w", path, err)
 	}
 
-	hash := md5.Sum(data)
-	return fmt.Sprintf("%x", hash[:4]), nil
+	hash := sha256.Sum256(data)
+	return fmt.Sprintf("%x", hash[:8]), nil
 }
