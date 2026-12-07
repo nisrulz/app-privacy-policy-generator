@@ -46,9 +46,9 @@ func buildLocalesRegistry() error {
 		return fmt.Errorf("create js directory: %w", err)
 	}
 
-	entries, err := os.ReadDir("src/locales")
+	langs, err := getLocales()
 	if err != nil {
-		return fmt.Errorf("read locales dir: %w", err)
+		return err
 	}
 
 	type LocaleEntry struct {
@@ -56,24 +56,13 @@ func buildLocalesRegistry() error {
 		Flag string `json:"flag"`
 	}
 
-	var localeEntries []LocaleEntry
-	for _, entry := range entries {
-		if !entry.IsDir() && strings.HasSuffix(entry.Name(), ".json") {
-			code := strings.TrimSuffix(entry.Name(), ".json")
-			data, err := os.ReadFile(filepath.Join("src/locales", entry.Name()))
-			if err != nil {
-				return fmt.Errorf("read locale %s: %w", entry.Name(), err)
-			}
-			var locale map[string]interface{}
-			if err := json.Unmarshal(data, &locale); err != nil {
-				return fmt.Errorf("parse locale %s: %w", entry.Name(), err)
-			}
-			flag := ""
-			if f, ok := locale["_flag"].(string); ok {
-				flag = f
-			}
-			localeEntries = append(localeEntries, LocaleEntry{Code: code, Flag: flag})
+	localeEntries := make([]LocaleEntry, 0, len(langs))
+	for _, lang := range langs {
+		locale, err := loadLocale(lang)
+		if err != nil {
+			return err
 		}
+		localeEntries = append(localeEntries, LocaleEntry{Code: lang, Flag: locale["_flag"]})
 	}
 
 	jsonData, err := json.Marshal(localeEntries)
@@ -100,10 +89,7 @@ func buildLocales(langs []string) error {
 }
 
 func buildSingleLocale(lang string) error {
-	outDir := "public"
-	if lang != "en" {
-		outDir = fmt.Sprintf("public/%s", lang)
-	}
+	outDir := outputDirFor(lang)
 
 	if err := ensureDir(outDir); err != nil {
 		return fmt.Errorf("create output directory for %s: %w", lang, err)

@@ -69,6 +69,13 @@ func cleanPublicAt(publicDir string, langs []string) error {
 	return nil
 }
 
+func outputDirFor(lang string) string {
+	if lang == "en" {
+		return "public"
+	}
+	return filepath.Join("public", lang)
+}
+
 func ensureDir(path string) error {
 	return os.MkdirAll(path, 0755)
 }

@@ -2,6 +2,8 @@ package main
 
 import (
 	"bytes"
+	"crypto/sha256"
+	"fmt"
 	"io"
 	"net/http"
 	"os"
@@ -42,6 +44,20 @@ func TestPrepareCommentsMapsLegacyGitHubImages(t *testing.T) {
 
 	if !strings.Contains(entries[0].Body, "./downloaded_images/123-abc.webp") {
 		t.Fatalf("legacy image was not mapped to the local asset: %s", entries[0].Body)
+	}
+}
+
+func TestPrepareCommentsRejectsTraversalLegacyImage(t *testing.T) {
+	imgsDir = t.TempDir()
+	imageMap = map[string]string{}
+
+	entries := prepareComments([]ghComment{{
+		Body:      "![shot](https://user-images.githubusercontent.com/42/..)",
+		CreatedAt: "2026-01-01T00:00:00Z",
+	}})
+
+	if strings.Contains(entries[0].Body, "./downloaded_images/..") {
+		t.Fatalf("legacy image escaped the asset directory: %s", entries[0].Body)
 	}
 }
 
@@ -183,5 +199,27 @@ func TestDownloadImageCapsResponseSize(t *testing.T) {
 	_, err := downloadImage(client, "https://github.com/user-attachments/assets/07fe6254-dcc2-44b1-a6eb-3fe3c8a42a86", t.TempDir())
 	if err == nil || !strings.Contains(err.Error(), "exceeds") {
 		t.Fatalf("expected size limit error, got %v", err)
+	}
+}
+
+func TestWriteChecksumMatchesData(t *testing.T) {
+	path := filepath.Join(t.TempDir(), "reviews-data.json")
+	data := []byte(`[{"author":"reviewer"}]`)
+	if err := os.WriteFile(path, data, 0644); err != nil {
+		t.Fatal(err)
+	}
+
+	if err := writeChecksum(path, data); err != nil {
+		t.Fatalf("writeChecksum: %v", err)
+	}
+
+	checksum, err := os.ReadFile(path + ".sha256")
+	if err != nil {
+		t.Fatal(err)
+	}
+	sum := sha256.Sum256(data)
+	want := fmt.Sprintf("%x", sum)
+	if strings.TrimSpace(string(checksum)) != want {
+		t.Fatalf("checksum = %q, want %q", strings.TrimSpace(string(checksum)), want)
 	}
 }

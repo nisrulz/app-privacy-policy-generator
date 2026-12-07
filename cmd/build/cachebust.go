@@ -69,10 +69,7 @@ func cacheBust() error {
 	}
 
 	for _, lang := range langs {
-		outDir := "public"
-		if lang != "en" {
-			outDir = fmt.Sprintf("public/%s", lang)
-		}
+		outDir := outputDirFor(lang)
 		f := filepath.Join(outDir, "js", "locale.min.js")
 		if !fileExists(f) {
 			continue

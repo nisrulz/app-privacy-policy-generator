@@ -51,16 +51,8 @@ document.addEventListener("DOMContentLoaded", function () {
     return Math.abs(hash);
   }
 
-  function applyGradients() {
-    var avatars = document.querySelectorAll(".review-avatar[data-author]");
-    for (var i = 0; i < avatars.length; i++) {
-      var author = avatars[i].dataset.author || "";
-      var gradient = GRADIENTS[hashString(author) % GRADIENTS.length];
-      avatars[i].style.background = gradient;
-    }
-  }
-
   var PAGE_SIZE = 9;
+  var REVIEWS_ISSUE_URL = "https://github.com/nisrulz/app-privacy-policy-generator/issues/65";
   var allReviews = [];
   var filteredReviews = [];
   var totalPages = 0;
@@ -71,7 +63,7 @@ document.addEventListener("DOMContentLoaded", function () {
       var parsed = new URL(rawURL);
       if (parsed.protocol === "https:" && parsed.hostname === "github.com") return parsed.href;
     } catch (_) {}
-    return "https://github.com/nisrulz/app-privacy-policy-generator/issues/65";
+    return REVIEWS_ISSUE_URL;
   }
 
   function plainText(html) {
@@ -175,7 +167,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
   function buildHeaderCard() {
     var header = document.createElement("a");
-    header.href = "https://github.com/nisrulz/app-privacy-policy-generator/issues/65";
+    header.href = REVIEWS_ISSUE_URL;
     header.target = "_blank";
     header.rel = "noopener noreferrer";
     header.className = "review-card header-card";
@@ -239,9 +231,7 @@ document.addEventListener("DOMContentLoaded", function () {
   function clearSearch() {
     el.input.value = "";
     el.clear.style.display = "none";
-    filteredReviews = allReviews;
-    totalPages = Math.ceil(filteredReviews.length / PAGE_SIZE);
-    goToPage(1);
+    search("");
     el.input.focus();
   }
 
@@ -267,8 +257,6 @@ document.addEventListener("DOMContentLoaded", function () {
     el.nextBtn.addEventListener("click", function () { if (currentPage < totalPages) goToPage(currentPage + 1); });
     el.lastBtn.addEventListener("click", function () { goToPage(totalPages); });
 
-    applyGradients();
-
     fetch("./reviews-data.json")
       .then(function (res) { return res.json(); })
       .then(function (reviews) {
@@ -281,7 +269,6 @@ document.addEventListener("DOMContentLoaded", function () {
         totalPages = Math.ceil(allReviews.length / PAGE_SIZE);
         el.resultCount.textContent = allReviews.length + " reviews";
         goToPage(1);
-        applyGradients();
       })
       .catch(function () {
         el.container.querySelectorAll(".skeleton-card").forEach(function (s) { s.remove(); });

@@ -78,7 +78,7 @@ async function staleWhileRevalidate(event) {
   const cached = await cache.match(request);
 
   const fetchPromise = fetch(request).then(async (response) => {
-    if (response.ok && request.method === "GET") {
+    if (response.ok) {
       try {
         await cache.put(request, response.clone());
       } catch (_) {}
@@ -103,11 +103,9 @@ async function networkFirst(request) {
       : request;
   const cache = await caches.open(CACHE_NAME);
 
-  if (request.method !== "GET") return fetch(request);
-
   try {
     const response = await fetch(request);
-    if (response.ok && request.method === "GET") {
+    if (response.ok) {
       await cache.put(cacheKey, response.clone());
     }
     return response;

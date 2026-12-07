@@ -2,6 +2,7 @@ package main
 
 import (
 	"bytes"
+	"crypto/sha256"
 	"encoding/json"
 	"flag"
 	"fmt"
@@ -38,6 +39,7 @@ var (
 	ghAssetPathRe = regexp.MustCompile(`^/user-attachments/assets/[a-fA-F0-9-]+$`)
 	ghAssetHostRe = regexp.MustCompile(`^github-production-user-asset-[a-z0-9]+\.s3\.amazonaws\.com$`)
 	legacyImageRe = regexp.MustCompile(`https://user-images\.githubusercontent\.com/[0-9]+/[A-Za-z0-9._-]+`)
+	assetStemRe   = regexp.MustCompile(`^[A-Za-z0-9][A-Za-z0-9._-]*$`)
 	commentsRe    = regexp.MustCompile(`\{\{#comments\}\}[\s\S]*?\{\{/comments\}\}`)
 
 	imageMap map[string]string
@@ -358,6 +360,9 @@ func prepareComments(comments []ghComment) []reviewEntry {
 
 		bodyHTML = legacyImageRe.ReplaceAllStringFunc(bodyHTML, func(raw string) string {
 			stem := strings.TrimSuffix(filepath.Base(raw), filepath.Ext(raw))
+			if !assetStemRe.MatchString(stem) {
+				return raw
+			}
 			if existing, ok := findExistingAsset(stem); ok {
 				return "./downloaded_images/" + existing
 			}
@@ -402,6 +407,20 @@ func render(entries []reviewEntry) error {
 	}
 	fmt.Printf("  Generated: %s\n", dataPath)
 
+	if err := writeChecksum(dataPath, data); err != nil {
+		return err
+	}
+
+	return nil
+}
+
+func writeChecksum(path string, data []byte) error {
+	checksumPath := path + ".sha256"
+	sum := sha256.Sum256(data)
+	if err := os.WriteFile(checksumPath, []byte(fmt.Sprintf("%x\n", sum)), 0644); err != nil {
+		return fmt.Errorf("write %s: %w", checksumPath, err)
+	}
+	fmt.Printf("  Generated: %s\n", checksumPath)
 	return nil
 }
 

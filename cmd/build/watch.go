@@ -69,15 +69,11 @@ func snapshotFiles(root string) (map[string]fileState, error) {
 
 func changedFile(before, after map[string]fileState) string {
 	paths := make([]string, 0, len(before)+len(after))
-	seen := make(map[string]bool)
 	for path := range before {
-		seen[path] = true
 		paths = append(paths, path)
 	}
 	for path := range after {
-		if !seen[path] {
-			paths = append(paths, path)
-		}
+		paths = append(paths, path)
 	}
 	sort.Strings(paths)
 	for _, path := range paths {

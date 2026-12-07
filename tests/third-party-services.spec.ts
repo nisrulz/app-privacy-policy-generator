@@ -27,7 +27,8 @@ test.describe('Third-Party Services', () => {
     await expect(page.getByText('No matching services.')).toBeHidden();
   });
 
-  test('can toggle a service on and off', async ({ page }) => {    await navigateToStep7(page);
+  test('can toggle a service on and off', async ({ page }) => {
+    await navigateToStep7(page);
 
     const firstLabel = page.locator('.scrollable-thirdparty label').first();
     await expect(firstLabel).toBeVisible({ timeout: 10000 });

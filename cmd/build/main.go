@@ -4,9 +4,15 @@ import (
 	"flag"
 	"fmt"
 	"os"
+	"slices"
 	"strings"
 	"time"
 )
+
+type buildStep struct {
+	name string
+	fn   func() error
+}
 
 func main() {
 	langFlag := flag.String("lang", "", "Comma-separated list of locales to build (default: all)")
@@ -48,10 +54,11 @@ func runBuild(langs []string, clean bool) error {
 
 	fmt.Printf("\n 👨🏻‍💻 Starting build for locales: %s\n\n", strings.Join(langs, ", "))
 
-	steps := []struct {
-		name string
-		fn   func() error
-	}{
+	if err := runStep("Verify reviews data", verifyReviewsData); err != nil {
+		return err
+	}
+
+	steps := []buildStep{
 		{"STEP 1: Copy CSS", buildCSS},
 		{"STEP 2: Convert YAML → JS (third-party services)", buildThirdPartyJS},
 		{"STEP 3: Build locales registry JS", buildLocalesRegistry},
@@ -63,10 +70,7 @@ func runBuild(langs []string, clean bool) error {
 	}
 
 	if clean {
-		steps = append([]struct {
-			name string
-			fn   func() error
-		}{{"Cleaning public/", func() error { return cleanPublic(langs) }}}, steps...)
+		steps = append([]buildStep{{"Cleaning public/", func() error { return cleanPublic(langs) }}}, steps...)
 	}
 
 	for _, step := range steps {
@@ -99,15 +103,10 @@ func determineLangs(flagLang string) ([]string, error) {
 		return available, nil
 	}
 
-	known := make(map[string]bool, len(available))
-	for _, lang := range available {
-		known[lang] = true
-	}
-
 	var langs []string
 	for _, raw := range strings.Split(flagLang, ",") {
 		lang := strings.TrimSpace(raw)
-		if !known[lang] {
+		if !slices.Contains(available, lang) {
 			return nil, fmt.Errorf("unknown locale %q", lang)
 		}
 		langs = append(langs, lang)

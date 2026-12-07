@@ -34,7 +34,7 @@ function convertHtmlToMd(html) {
 }
 
 function getRawHTML(content, title) {
-  let html =
+  var html =
     "<!DOCTYPE html>\n\
     <html>\n\
     <head>\n\
@@ -56,7 +56,7 @@ function getRawHTML(content, title) {
 }
 
 window.getContent = function(id) {
-  const content = document.getElementById(id);
+  var content = document.getElementById(id);
   return content ? content.innerHTML : '';
 }
 

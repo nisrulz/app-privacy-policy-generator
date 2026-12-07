@@ -1,7 +1,7 @@
 {
   "hosting": {
     "public": "public",
-    "ignore": ["**/.*", "tmp/**"],
+    "ignore": ["**/.*", "reviews-data.json.sha256", "tmp/**"],
     "headers": [
       {
         "source": "**",

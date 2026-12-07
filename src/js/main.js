@@ -10,9 +10,9 @@ function escapeHtml(value) {
 var translationScopes = [];
 
 function translationValue(name, params) {
-  if (params && params[name] !== undefined) return params[name];
+  if (params && Object.prototype.hasOwnProperty.call(params, name)) return params[name];
   for (var i = 0; i < translationScopes.length; i++) {
-    if (translationScopes[i][name] !== undefined) return translationScopes[i][name];
+    if (Object.prototype.hasOwnProperty.call(translationScopes[i], name)) return translationScopes[i][name];
   }
   return undefined;
 }
@@ -21,7 +21,7 @@ function interpolateTranslation(key, params, escapeValues) {
   var localeData = window.__locale || {}
   var text = localeData[key]
   if (text === undefined || text === null) return key
-  return text.replace(/\{\{(\s*)(\w+)(\s*)\}\}/g, function (match, before, name, after) {
+  return text.replace(/\{\{\s*(\w+)\s*\}\}/g, function (match, name) {
     var value = translationValue(name, params)
     if (value === undefined) return match
     if (escapeValues) return escapeHtml(value)
@@ -37,23 +37,66 @@ function translateHtml(key, params) {
   return interpolateTranslation(key, params, true)
 }
 
+function updateMetaContent(selector, value) {
+  if (!value) return
+  var element = document.querySelector(selector)
+  if (element) element.setAttribute('content', value)
+}
+
 function _updateMeta() {
   var locale = window.__locale || {}
   if (locale['meta.title']) document.title = locale['meta.title']
-  var metaDesc = document.querySelector('meta[name="description"]')
-  if (metaDesc && locale['meta.description']) metaDesc.setAttribute('content', locale['meta.description'])
-  var ogTitle = document.querySelector('meta[property="og:title"]')
-  if (ogTitle && locale['meta.og.title']) ogTitle.setAttribute('content', locale['meta.og.title'])
-  var ogDesc = document.querySelector('meta[property="og:description"]')
-  if (ogDesc && locale['meta.og.description']) ogDesc.setAttribute('content', locale['meta.og.description'])
-  var twitterTitle = document.querySelector('meta[name="twitter:title"]')
-  if (twitterTitle && locale['meta.twitter.title']) twitterTitle.setAttribute('content', locale['meta.twitter.title'])
-  var twitterDesc = document.querySelector('meta[name="twitter:description"]')
-  if (twitterDesc && locale['meta.twitter.description']) twitterDesc.setAttribute('content', locale['meta.twitter.description'])
+  updateMetaContent('meta[name="description"]', locale['meta.description'])
+  updateMetaContent('meta[property="og:title"]', locale['meta.og.title'])
+  updateMetaContent('meta[property="og:description"]', locale['meta.og.description'])
+  updateMetaContent('meta[name="twitter:title"]', locale['meta.twitter.title'])
+  updateMetaContent('meta[name="twitter:description"]', locale['meta.twitter.description'])
 }
 
 var PERSIST_KEY = "appPrivacyPolicyState";
 var STEP_KEY = "appPrivacyPolicyStep";
+var PERSIST_TTL_MS = 24 * 60 * 60 * 1000;
+var STRING_FIELDS = ["iOrWe", "typeOfApp", "typeOfDev", "appName", "appContact", "businessAddress",
+  "euRepresentative", "devName", "companyName", "pidInfoIn", "effectiveFromDate"];
+var BOOLEAN_FIELDS = ["isLocationTracked", "isAIUsed", "hasDataDeletion"];
+var LAST_STEP = 8;
+var THIRD_PARTY_STEP = 7;
+var NO_TRACKING_POLICY = 2;
+
+function clearPersisted(key) {
+  try {
+    sessionStorage.removeItem(key);
+  } catch (_) {}
+}
+
+function savePersisted(key, payload) {
+  try {
+    sessionStorage.setItem(key, JSON.stringify({ savedAt: Date.now(), payload: payload }));
+  } catch (_) {}
+}
+
+function readPersisted(key) {
+  var raw;
+  try {
+    raw = sessionStorage.getItem(key);
+  } catch (_) {
+    return null;
+  }
+  if (!raw) return null;
+
+  var envelope;
+  try {
+    envelope = JSON.parse(raw);
+  } catch (_) {
+    clearPersisted(key);
+    return null;
+  }
+  if (!envelope || typeof envelope.savedAt !== "number" || Date.now() - envelope.savedAt > PERSIST_TTL_MS) {
+    clearPersisted(key);
+    return null;
+  }
+  return envelope.payload;
+}
 
 function persistedState(state) {
   return {
@@ -81,16 +124,10 @@ function persistedState(state) {
 }
 
 function restoreState(state) {
-  var saved;
-  try {
-    saved = JSON.parse(sessionStorage.getItem(PERSIST_KEY) || "null");
-  } catch (_) {
-    return;
-  }
+  var saved = readPersisted(PERSIST_KEY);
   if (!saved || typeof saved !== "object") return;
 
-  ["iOrWe", "typeOfApp", "typeOfDev", "appName", "appContact", "businessAddress",
-    "euRepresentative", "devName", "companyName", "pidInfoIn", "effectiveFromDate"].forEach(function (key) {
+  STRING_FIELDS.forEach(function (key) {
     if (typeof saved[key] === "string") state[key] = saved[key];
   });
 
@@ -99,7 +136,7 @@ function restoreState(state) {
     state.ageOfDigitalConsent = saved.ageOfDigitalConsent;
   }
 
-  ["isLocationTracked", "isAIUsed", "hasDataDeletion"].forEach(function (key) {
+  BOOLEAN_FIELDS.forEach(function (key) {
     if (typeof saved[key] === "boolean") state[key] = saved[key];
   });
 
@@ -124,21 +161,21 @@ function watchForPersistence(state) {
     function (snapshot) {
       clearTimeout(timer);
       timer = setTimeout(function () {
-        try {
-          sessionStorage.setItem(PERSIST_KEY, JSON.stringify(snapshot));
-        } catch (_) {}
+        savePersisted(PERSIST_KEY, snapshot);
       }, 250);
     },
     { deep: true }
   );
 }
 
+function localizedServiceName(item, locale) {
+  return item["name_" + locale] || item.name;
+}
+
 function resetApp() {
   if (!window.confirm(translate("misc.startOverConfirm"))) return;
-  try {
-    sessionStorage.removeItem(PERSIST_KEY);
-    sessionStorage.removeItem(STEP_KEY);
-  } catch (_) {}
+  clearPersisted(PERSIST_KEY);
+  clearPersisted(STEP_KEY);
   window.location.reload();
 }
 
@@ -191,8 +228,7 @@ function useAppState() {
   });
 
   function serviceName(item) {
-    var key = "name_" + state.currentLocale;
-    return item[key] || item.name;
+    return localizedServiceName(item, state.currentLocale);
   }
 
   state.filteredThirdPartyServices = computed(function () {
@@ -219,15 +255,14 @@ function useAppState() {
   return state;
 }
 
+function skipsThirdPartyStep(state) {
+  return state.typeOfPolicyInt === NO_TRACKING_POLICY;
+}
+
 function restoredStep(state) {
-  var saved;
-  try {
-    saved = Number(sessionStorage.getItem(STEP_KEY));
-  } catch (_) {
-    return 1;
-  }
-  if (!Number.isInteger(saved) || saved < 1 || saved > 8) return 1;
-  if (saved === 7 && state.typeOfPolicyInt === 2) return 8;
+  var saved = Number(readPersisted(STEP_KEY));
+  if (!Number.isInteger(saved) || saved < 1 || saved > LAST_STEP) return 1;
+  if (saved === THIRD_PARTY_STEP && skipsThirdPartyStep(state)) return LAST_STEP;
   return saved;
 }
 
@@ -281,16 +316,16 @@ function useWizard(state) {
 
   wizard.nextStep = function () {
     if (!wizard.canAdvance) return;
-    if (wizard.wizardStep === 6 && state.typeOfPolicyInt === 2) {
-      wizard.wizardStep = 8;
+    if (wizard.wizardStep === THIRD_PARTY_STEP - 1 && skipsThirdPartyStep(state)) {
+      wizard.wizardStep = LAST_STEP;
       return;
     }
     wizard.wizardStep += 1;
   };
 
   wizard.prevStep = function () {
-    if (wizard.wizardStep === 8 && state.typeOfPolicyInt === 2) {
-      wizard.wizardStep = 6;
+    if (wizard.wizardStep === LAST_STEP && skipsThirdPartyStep(state)) {
+      wizard.wizardStep = THIRD_PARTY_STEP - 1;
       return;
     }
     wizard.wizardStep -= 1;
@@ -429,14 +464,11 @@ function useWizard(state) {
   };
 
   wizard.tpsName = function (item) {
-    var localeKey = 'name_' + state.currentLocale;
-    return item[localeKey] || item.name;
+    return localizedServiceName(item, state.currentLocale);
   };
 
   Vue.watch(function () { return wizard.wizardStep; }, function (step) {
-    try {
-      sessionStorage.setItem(STEP_KEY, String(step));
-    } catch (_) {}
+    savePersisted(STEP_KEY, step);
   });
 
   return wizard;
@@ -457,14 +489,12 @@ function useContent(state, wizard) {
   };
 
   function _toggleModal(modalFlag) {
-    if (state[modalFlag]) {
-      _closeModal(modalFlag);
-      return;
+    if (!state[modalFlag]) {
+      if (!wizard.generate()) return;
+      state.hasThirdPartyServicesSelected = wizard.checkForThirdPartyServicesEnabled();
+      wizard.contentRenderType = 1;
     }
-    if (!wizard.generate()) return;
-    state.hasThirdPartyServicesSelected = wizard.checkForThirdPartyServicesEnabled();
-    wizard.contentRenderType = 1;
-    _openModal(modalFlag);
+    _toggleInfoModal(modalFlag);
   }
 
   function _toggleInfoModal(modalFlag) {
@@ -566,28 +596,30 @@ function useContent(state, wizard) {
       var script = document.createElement("script");
       script.src = document.documentElement.getAttribute("data-markdown-src") || "/js/vendor/turndown.js";
       script.onload = resolve;
-      script.onerror = reject;
+      script.onerror = function () {
+        window.__markdownLoader = null;
+        script.remove();
+        reject(new Error("Markdown converter failed to load"));
+      };
       document.head.appendChild(script);
     });
     return window.__markdownLoader;
   }
 
+  function _exportBody(id) {
+    return getRawHTML(getContent(id), getTitle(id));
+  }
+
   function getHtml(id, target) {
-    var content = getContent(id);
-    var title = getTitle(id);
-    var rawHTML = getRawHTML(content, title);
     wizard.exportFormat = "html";
     wizard.contentRenderType = 2;
-    loadInTextView(target, rawHTML);
+    loadInTextView(target, _exportBody(id));
   }
 
   async function getMarkdown(id, target) {
     try {
       await _loadMarkdownConverter();
-      var content = getContent(id);
-      var title = getTitle(id);
-      var rawHTML = getRawHTML(content, title);
-      var markdown = convertHtmlToMd(rawHTML);
+      var markdown = convertHtmlToMd(_exportBody(id));
       wizard.exportFormat = "markdown";
       wizard.contentRenderType = 2;
       loadInTextView(target, markdown);
@@ -596,9 +628,13 @@ function useContent(state, wizard) {
     }
   }
 
-  function _copyWithSelection(textarea) {
+  function _selectTextarea(textarea) {
     textarea.focus();
     textarea.select();
+  }
+
+  function _copyWithSelection(textarea) {
+    _selectTextarea(textarea);
     try {
       return document.execCommand("copy");
     } catch (_) {
@@ -635,9 +671,7 @@ function useContent(state, wizard) {
   }
 
   function selectText(event) {
-    var textarea = event.target;
-    textarea.focus();
-    textarea.select();
+    _selectTextarea(event.target);
   }
 
   function deployFcSimple() {
