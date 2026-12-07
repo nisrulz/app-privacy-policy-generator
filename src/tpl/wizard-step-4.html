@@ -46,9 +46,9 @@
 				</div>
 			</div>
 		</div>
-		<footer class="card-footer"><a class="card-footer-item" @click="prevStep">[[ translate('wizard.step4.previous')
+		<footer class="card-footer"><button type="button" class="card-footer-item" @click="prevStep">[[ translate('wizard.step4.previous')
 				]]
-			</a><a class="card-footer-item" @click="nextStep">[[ translate('wizard.step4.next') ]]</a>
+			</button><button type="button" class="card-footer-item" @click="nextStep" :disabled="!canAdvance">[[ translate('wizard.step4.next') ]]</button>
 		</footer>
 	</div>
 	{{ template "wizardSidebar" . }}

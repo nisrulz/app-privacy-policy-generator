@@ -1,9 +1,9 @@
 {{ define "disclaimer" }}
-<div class="modal" v-bind:class="{ 'is-active': showDisclaimerModal }">
-	<div class="modal-background"></div>
+<div class="modal" id="modal-disclaimer" role="dialog" aria-modal="true" aria-labelledby="disclaimer-title" tabindex="-1" v-bind:class="{ 'is-active': showDisclaimerModal }">
+	<div class="modal-background" @click="toggleDisclaimerModalVisibility"></div>
 	<div class="modal-card">
 		<header class="modal-card-head">
-			<p class="modal-card-title no-select">[[ translate('disclaimer.title') ]]</p><button class="delete"
+			<p class="modal-card-title no-select" id="disclaimer-title">[[ translate('disclaimer.title') ]]</p><button class="delete"
 				aria-label="close" @click="toggleDisclaimerModalVisibility"></button>
 		</header>
 		<section class="modal-card-body">
@@ -21,11 +21,11 @@
 {{ end }}
 
 {{ define "faq" }}
-<div class="modal" v-bind:class="{ 'is-active': showFaqModal }">
-	<div class="modal-background"></div>
+<div class="modal" id="modal-faq" role="dialog" aria-modal="true" aria-labelledby="faq-title" tabindex="-1" v-bind:class="{ 'is-active': showFaqModal }">
+	<div class="modal-background" @click="toggleFaqModalVisibility"></div>
 	<div class="modal-card">
 		<header class="modal-card-head">
-			<p class="modal-card-title no-select">[[ translate('faq.title') ]]</p><button class="delete"
+			<p class="modal-card-title no-select" id="faq-title">[[ translate('faq.title') ]]</p><button class="delete"
 				aria-label="close" @click="toggleFaqModalVisibility"></button>
 		</header>
 		<section class="modal-card-body"><strong>[[ translate('faq.q1') ]]</strong>

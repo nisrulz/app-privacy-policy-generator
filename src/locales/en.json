@@ -1,6 +1,5 @@
 {
   "_flag": "🇺🇸",
-  "misc.locale": "Language",
   "meta.title": "App Privacy Policy Generator",
   "meta.description": "A free, open-source web app that generates privacy policies and terms of use for your mobile and web apps.",
   "meta.author.copyright": "Nishant Srivastava",
@@ -8,6 +7,7 @@
   "meta.og.title": "App Privacy Policy Generator",
   "meta.og.description": "A free, open-source web app that generates privacy policies and terms of use for your mobile and web apps.",
   "meta.og.imageAlt": "App Privacy Policy Generator",
+  "meta.og.locale": "en_US",
   "meta.twitter.title": "App Privacy Policy Generator",
   "meta.twitter.description": "A free, open-source web app that generates privacy policies and terms of use for your mobile and web apps.",
 
@@ -29,6 +29,9 @@
   "wizard.step2.simple": "Simple",
   "wizard.step2.noTracking": "No Tracking",
   "wizard.step2.gdpr": "GDPR",
+  "wizard.step2.simpleHelp": "A general policy for apps that collect or process user data.",
+  "wizard.step2.noTrackingHelp": "For apps that do not collect, store, or share user data.",
+  "wizard.step2.gdprHelp": "A detailed policy for services subject to GDPR and related privacy laws.",
   "wizard.step2.appName": "App Name",
   "wizard.step2.appNamePlaceholder": "Awesome App Name",
   "wizard.step2.appNameHelp": "Name of the app or service covered by the generated document.",
@@ -37,6 +40,7 @@
   "wizard.step2.contactPlaceholder": "Email Address",
   "wizard.step2.contactHelp": "Email address for privacy, legal, and support inquiries.",
   "wizard.step2.contactRequired": "Email address is required.",
+  "wizard.step2.contactInvalid": "Enter a valid email address.",
   "wizard.step2.euRepresentative": "EU Representative (optional)",
   "wizard.step2.euRepresentativePlaceholder": "EU Representative Name and Contact",
   "wizard.step2.euRepresentativeHelp": "Name and contact details of your EU representative, if required under GDPR Article 27.",
@@ -48,12 +52,14 @@
   "wizard.step3.businessAddressHelp": "Registered business or contact address for legal notices and GDPR disclosures.",
   "wizard.step3.businessAddressRequired": "Business address is strongly recommended for GDPR policies.",
   "wizard.step3.effectiveDate": "Policy Effective Date",
+  "wizard.step3.effectiveDateRequired": "Choose a valid effective date.",
   "wizard.step3.pidInfo": "Personally Identifiable Information",
   "wizard.step3.pidInfoPlaceholder": "Email, userId, age, gender, etc",
   "wizard.step3.pidInfoHelp": "Personally Identifiable Information you collect (comma separated)",
   "wizard.step3.ageOfConsent": "Age of Digital Consent",
   "wizard.step3.ageOfConsentPlaceholder": "16",
   "wizard.step3.ageOfConsentHelp": "Minimum age for digital consent in your jurisdiction (16 for EU/Germany, 13 for US COPPA).",
+  "wizard.step3.ageOfConsentInvalid": "Age of digital consent must be a whole number from 13 to 18.",
   "wizard.step3.previous": "Previous",
   "wizard.step3.next": "Next",
 
@@ -75,6 +81,7 @@
   "wizard.step5.kaios": "KaiOS",
   "wizard.step5.windows": "Windows (UWP)",
   "wizard.step5.web": "Web App",
+  "wizard.step5.platformRequired": "Select at least one platform.",
   "wizard.step5.previous": "Previous",
   "wizard.step5.next": "Next",
 
@@ -92,8 +99,8 @@
 
   "wizard.step7.includeLinks": "Include links to Third Party Services",
   "wizard.step7.scrollForMore": "Scroll for more",
-  "wizard.step7.noServices": "No third party services to choose. Go to",
-  "wizard.step7.nextStep": "Next step.",
+  "wizard.step7.searchPlaceholder": "Filter services",
+  "wizard.step7.noMatches": "No matching services.",
   "wizard.step7.previous": "Previous",
   "wizard.step7.next": "Next",
 
@@ -154,6 +161,10 @@
   "modal.btn.html": "HTML",
   "modal.btn.markdown": "Markdown",
   "modal.btn.preview": "Preview",
+  "modal.btn.copy": "Copy",
+  "modal.status.copied": "Copied to clipboard.",
+  "modal.status.copyFailed": "Select the text and copy it manually.",
+  "modal.status.exportFailed": "Could not prepare the export.",
   "modal.btn.deployFlycricket": "Deploy to Flycricket",
   "modal.btn.ok": "Ok",
 
@@ -469,5 +480,8 @@
 
   "misc.shareBluesky": "Share on Bluesky",
   "misc.shareLinkedin": "Share on Linkedin",
+  "misc.themeToggle": "Switch light or dark theme",
+  "misc.startOver": "Start over",
+  "misc.startOverConfirm": "Start over? This clears all entered data.",
   "misc.locale": "Language"
 }

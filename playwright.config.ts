@@ -8,7 +8,7 @@ export default defineConfig({
   workers: process.env.CI ? Number(process.env.PLAYWRIGHT_WORKERS || 2) : undefined,
   reporter: [['list'], ['html', { open: 'never' }]],
   use: {
-    baseURL: 'http://localhost:8000',
+    baseURL: 'http://127.0.0.1:8000',
     trace: 'on-first-retry',
   },
   projects: [
@@ -25,7 +25,7 @@ export default defineConfig({
     // shell so the process Playwright owns is the server itself.
     command:
       'go build -o .bin/serve ./cmd/build && exec .bin/serve -serve -port 8000',
-    url: 'http://localhost:8000',
+    url: 'http://127.0.0.1:8000',
     reuseExistingServer: !process.env.CI,
     timeout: 120000,
   },

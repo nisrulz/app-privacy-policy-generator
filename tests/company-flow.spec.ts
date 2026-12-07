@@ -28,17 +28,17 @@ test.describe('Company Developer Flow', () => {
 
     await page.locator('input[type="radio"][value="Company"]').check();
 
-    const nextBtn = page.locator('a.card-footer-item').filter({ hasText: 'Next' });
-    await expect(nextBtn).toHaveClass(/is-disabled/);
+    const nextBtn = page.locator('button.card-footer-item').filter({ hasText: 'Next' });
+    await expect(nextBtn).toBeDisabled();
 
     await page.locator('#companyName').fill('Acme Corp');
-    await expect(nextBtn).not.toHaveClass(/is-disabled/);
+    await expect(nextBtn).toBeEnabled();
   });
 
   test('company name appears in generated privacy policy', async ({ page }) => {
     await completeWizardCompany(page);
 
-    await page.locator('a.card-footer-item').filter({ hasText: 'Privacy Policy' }).click();
+    await page.locator('button.card-footer-item').filter({ hasText: 'Privacy Policy' }).click();
     await expect(page.locator('.modal.is-active')).toBeVisible();
 
     const content = await page.locator('#privacy_simple_content').textContent();
@@ -49,7 +49,7 @@ test.describe('Company Developer Flow', () => {
   test('company name appears in Terms & Conditions', async ({ page }) => {
     await completeWizardCompany(page);
 
-    await page.locator('a.card-footer-item').filter({ hasText: 'Terms & Conditions' }).click();
+    await page.locator('button.card-footer-item').filter({ hasText: 'Terms & Conditions' }).click();
     await expect(page.locator('.modal.is-active')).toBeVisible();
 
     const content = await page.locator('#tandc_content').textContent();

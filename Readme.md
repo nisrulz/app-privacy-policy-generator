@@ -27,7 +27,7 @@
 
 ## What it does
 
-Fill out the wizard, select the data your app collects, and generate a privacy policy or Terms & Conditions. Choose Simple, No Tracking, or GDPR. The text adapts to mobile, web, or combined platforms. You can also set the age of consent, AI disclosure, location tracking, and PII fields. Export the result as a preview, HTML, or Markdown file. The app also works offline as a PWA.
+Fill out the wizard, select the data your app collects, and generate a privacy policy or Terms & Conditions. Choose Simple, No Tracking, or GDPR. The text adapts to mobile, web, or combined platforms. You can also set the age of consent, AI disclosure, location tracking, and PII fields. Export the result as a preview, HTML, or Markdown file, then copy or download it. The app also works offline as a PWA.
 
 ## Quick Start
 
@@ -44,6 +44,7 @@ Requires [Go](https://go.dev/dl/) 1.25 or later.
 | Doc | What's in it |
 | ----- | ------------- |
 | [Development](docs/development.md) | Tech stack, build, serve locally, deploy |
+| [Security](docs/security.md) | Validation, exports, reviews data, hosting headers, caching |
 | [Localization](docs/localization.md) | Add a new language translation |
 | [AGENTS.md](AGENTS.md) | AI agent conventions and project layout |
 

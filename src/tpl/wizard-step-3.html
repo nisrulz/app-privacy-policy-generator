@@ -4,13 +4,15 @@
 		<div class="card-content">
 			{{ template "wizardMobileLogo" . }}{{ template "wizardProgress" dict "value" 28 }}<div
 				class="scrollable content">
-				<div class="control">
+				<div class="control" v-show="typeOfPolicyInt==3">
 					<div class="field"><label class="label" for="businessAddress">[[
 							translate('wizard.step3.businessAddress') ]]
 						</label>
 						<div class="control">
 							<input class="input" id="businessAddress"
 								v-bind:class="{ 'is-danger': (typeOfPolicyInt==3 &amp;&amp; businessAddress.length == 0) }"
+								:aria-invalid="typeOfPolicyInt==3 &amp;&amp; !isNonEmpty(businessAddress)"
+								aria-describedby="businessAddress-error"
 								:placeholder="translate('wizard.step3.businessAddressPlaceholder')"
 								v-model="businessAddress" type="text">
 						</div>
@@ -18,7 +20,8 @@
 							v-show="!(typeOfPolicyInt==3 &amp;&amp; businessAddress.length == 0)">[[
 							translate('wizard.step3.businessAddressHelp') ]]
 						</p>
-						<p class="help is-danger" v-show="(typeOfPolicyInt==3 &amp;&amp; businessAddress.length == 0)">
+						<p class="help is-danger" id="businessAddress-error"
+							v-show="(typeOfPolicyInt==3 &amp;&amp; businessAddress.length == 0)">
 							[[ translate('wizard.step3.businessAddressRequired') ]]
 						</p>
 					</div>
@@ -29,9 +32,14 @@
 							translate('wizard.step3.effectiveDate') ]]
 						</label>
 						<div class="control">
-							<input class="input is-primary" id="effectiveFromDate" v-model="effectiveFromDate"
-								required="" type="date">
+							<input class="input is-primary" id="effectiveFromDate"
+								v-bind:class="{ 'is-danger': !isDateValid(effectiveFromDate) }"
+								:aria-invalid="!isDateValid(effectiveFromDate)" aria-describedby="effectiveFromDate-error"
+								v-model="effectiveFromDate" required="" type="date">
 						</div>
+						<p class="help is-danger" id="effectiveFromDate-error" v-show="!isDateValid(effectiveFromDate)">[[
+							translate('wizard.step3.effectiveDateRequired') ]]
+						</p>
 					</div>
 				</div>
 				<br>
@@ -54,17 +62,24 @@
 						</label>
 						<div class="control">
 							<input class="input" id="ageOfDigitalConsent"
+								v-bind:class="{ 'is-danger': !isAgeValid(ageOfDigitalConsent) }"
+								:aria-invalid="!isAgeValid(ageOfDigitalConsent)" aria-describedby="ageOfDigitalConsent-error"
 								:placeholder="translate('wizard.step3.ageOfConsentPlaceholder')"
-								v-model="ageOfDigitalConsent" type="number" min="13" max="18">
+								v-model.number="ageOfDigitalConsent" type="number" min="13" max="18">
 						</div>
-						<p class="help has-text-grey">[[ translate('wizard.step3.ageOfConsentHelp') ]]</p>
+						<p class="help has-text-grey" v-show="isAgeValid(ageOfDigitalConsent)">[[
+							translate('wizard.step3.ageOfConsentHelp') ]]
+						</p>
+						<p class="help is-danger" id="ageOfDigitalConsent-error" v-show="!isAgeValid(ageOfDigitalConsent)">[[
+							translate('wizard.step3.ageOfConsentInvalid') ]]
+						</p>
 					</div>
 				</div>
 			</div>
 		</div>
-		<footer class="card-footer"><a class="card-footer-item" @click="prevStep">[[ translate('wizard.step3.previous')
+		<footer class="card-footer"><button type="button" class="card-footer-item" @click="prevStep">[[ translate('wizard.step3.previous')
 				]]
-			</a><a class="card-footer-item" @click="nextStep">[[ translate('wizard.step3.next') ]]</a>
+			</button><button type="button" class="card-footer-item" @click="nextStep" :disabled="!canAdvance">[[ translate('wizard.step3.next') ]]</button>
 		</footer>
 	</div>
 	{{ template "wizardSidebar" . }}

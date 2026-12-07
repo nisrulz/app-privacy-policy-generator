@@ -21,13 +21,14 @@
 						</label>
 						<div class="control">
 							<input class="input" id="companyName"
-								v-bind:class="{ 'is-danger': (companyName.length == 0 &amp;&amp; typeOfDev=='Company') }"
+								v-bind:class="{ 'is-danger': !isNonEmpty(companyName) }"
+								:aria-invalid="!isNonEmpty(companyName)" aria-describedby="companyName-error"
 								:placeholder="translate('wizard.step6.companyNamePlaceholder')" v-model="companyName"
 								required="" type="text">
 						</div>
-						<p class="help"
-							v-bind:class="{ 'is-danger': (companyName.length == 0 &amp;&amp; typeOfDev=='Company') }"
-							v-show="(companyName.length == 0 &amp;&amp; typeOfDev=='Company')">[[
+						<p class="help" id="companyName-error"
+							v-bind:class="{ 'is-danger': !isNonEmpty(companyName) }"
+							v-show="!isNonEmpty(companyName)">[[
 							translate('wizard.step6.companyNameRequired') ]]
 						</p>
 					</div>
@@ -38,24 +39,25 @@
 						</label>
 						<div class="control">
 							<input class="input" id="devName"
-								v-bind:class="{ 'is-danger': (devName.length == 0 &amp;&amp; typeOfDev=='Individual') }"
+								v-bind:class="{ 'is-danger': !isNonEmpty(devName) }"
+								:aria-invalid="!isNonEmpty(devName)" aria-describedby="devName-error"
 								:placeholder="translate('wizard.step6.devNamePlaceholder')" v-model="devName"
 								required="" type="text">
 						</div>
-						<p class="help"
-							v-bind:class="{ 'is-danger': (devName.length == 0 &amp;&amp; typeOfDev=='Individual') }"
-							v-show="(devName.length == 0 &amp;&amp; typeOfDev=='Individual')">[[
+						<p class="help" id="devName-error"
+							v-bind:class="{ 'is-danger': !isNonEmpty(devName) }"
+							v-show="!isNonEmpty(devName)">[[
 							translate('wizard.step6.devNameRequired') ]]
 						</p>
 					</div>
 				</div>
 			</div>
 		</div>
-		<footer class="card-footer"><a class="card-footer-item" @click="prevStep">[[ translate('wizard.step6.previous')
+		<footer class="card-footer"><button type="button" class="card-footer-item" @click="prevStep">[[ translate('wizard.step6.previous')
 				]]
-			</a><a class="card-footer-item" @click="nextStep" :class="{ 'is-disabled': !canAdvance }">[[
+			</button><button type="button" class="card-footer-item" @click="nextStep" :disabled="!canAdvance">[[
 				translate('wizard.step6.next') ]]
-			</a>
+			</button>
 		</footer>
 	</div>
 	{{ template "wizardSidebar" . }}

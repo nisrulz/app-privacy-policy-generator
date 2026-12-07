@@ -55,7 +55,14 @@ grep -q '"b":"./downloaded_images/b.png"' "$root/public/reviews-data.json" \
   || fail "success: b.png should keep its .png reference"
 [ -f "$root/public/downloaded_images/a.webp" ] || fail "success: a.webp missing in DST"
 [ ! -e "$root/public/downloaded_images/a.png" ] || fail "success: converted a.png should be deleted"
-echo " ✓  repoints .png to .webp only when the WebP exists"
+if command -v sha256sum > /dev/null 2>&1; then
+  expected_checksum="$(sha256sum "$root/public/reviews-data.json" | awk '{print $1}')"
+else
+  expected_checksum="$(shasum -a 256 "$root/public/reviews-data.json" | awk '{print $1}')"
+fi
+[ "$(cat "$root/public/reviews-data.json.sha256" 2>/dev/null)" = "$expected_checksum" ] \
+  || fail "success: checksum does not match the rewritten JSON"
+echo " ✓  repoints .png to .webp only when the WebP exists and refreshes the checksum"
 
 root="$work/failure"
 setup_root "$root"

@@ -7,14 +7,9 @@ import (
 	"path/filepath"
 )
 
-var generatedDirs = map[string]bool{
-	"de":  true,
-	"js":  true,
-	"tmp": true,
-}
-
 var generatedFiles = map[string]bool{
-	"index.html": true,
+	"index.html":  true,
+	"sitemap.xml": true,
 }
 
 var cssGeneratedFiles = map[string]bool{
@@ -22,8 +17,22 @@ var cssGeneratedFiles = map[string]bool{
 	"reviews.min.css": true,
 }
 
-func cleanPublic() error {
-	entries, err := os.ReadDir("public")
+func cleanPublic(langs []string) error {
+	return cleanPublicAt("public", langs)
+}
+
+func cleanPublicAt(publicDir string, langs []string) error {
+	generatedDirs := map[string]bool{
+		"js":  true,
+		"tmp": true,
+	}
+	for _, lang := range langs {
+		if lang != "en" {
+			generatedDirs[lang] = true
+		}
+	}
+
+	entries, err := os.ReadDir(publicDir)
 	if err != nil {
 		if os.IsNotExist(err) {
 			return nil
@@ -33,7 +42,7 @@ func cleanPublic() error {
 
 	for _, entry := range entries {
 		name := entry.Name()
-		path := filepath.Join("public", name)
+		path := filepath.Join(publicDir, name)
 
 		if generatedDirs[name] || generatedFiles[name] {
 			if err := os.RemoveAll(path); err != nil {
@@ -58,6 +67,13 @@ func cleanPublic() error {
 		}
 	}
 	return nil
+}
+
+func outputDirFor(lang string) string {
+	if lang == "en" {
+		return "public"
+	}
+	return filepath.Join("public", lang)
 }
 
 func ensureDir(path string) error {

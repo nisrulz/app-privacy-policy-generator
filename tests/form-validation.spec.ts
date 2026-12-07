@@ -26,6 +26,18 @@ test.describe('Form Validation', () => {
     await expect(page.locator('#step-2 .help.is-danger').first()).toBeVisible();
   });
 
+  test('shows error for an invalid email address', async ({ page }) => {
+    await gotoApp(page);
+    await clickStart(page);
+    await page.locator('#appName').fill('Test App');
+    await page.locator('#appContact').fill('not-an-email');
+
+    await expect(page.getByText('Enter a valid email address.')).toBeVisible();
+    await expect(page.locator('#appContact')).toHaveAttribute('aria-invalid', 'true');
+    await expect(page.locator('.card-footer-item').filter({ hasText: 'Next' })).toBeDisabled();
+    await expectStep(page, 2);
+  });
+
   test('clears error when field is filled', async ({ page }) => {
     await gotoApp(page);
     await clickStart(page);
@@ -38,7 +50,9 @@ test.describe('Form Validation', () => {
 
     await appNameInput.fill('Test App');
     await page.locator('#appContact').fill('test@example.com');
-    await expect(page.locator('#step-2 .help.is-danger')).toHaveCount(0);
+    await expect(page.getByText('Application Name is required.')).toBeHidden();
+    await expect(page.getByText('Email address is required.')).toBeHidden();
+    await expect(page.getByText('Enter a valid email address.')).toBeHidden();
   });
 
   test('step 6 shows error for empty dev name (Individual)', async ({ page }) => {
@@ -73,10 +87,53 @@ test.describe('Form Validation', () => {
     await page.locator('#appName').fill('Test App');
     await page.locator('#appContact').fill('test@example.com');
     await page.locator('input[type="radio"][value="3"]').check();
+    const next = page.locator('.card-footer-item').filter({ hasText: 'Next' });
+    const businessAddress = page.locator('#businessAddress');
+    await expect(next).toBeEnabled();
     await clickNext(page);
     await expectStep(page, 3);
-
-    const businessAddress = page.locator('#businessAddress');
     await expect(businessAddress).toBeVisible();
+    await expect(next).toBeDisabled();
+    await businessAddress.fill('123 EU Street, Berlin');
+    await expect(next).toBeEnabled();
+  });
+
+  test('business address is hidden for non-GDPR policies', async ({ page }) => {
+    await gotoApp(page);
+    await clickStart(page);
+    await page.locator('#appName').fill('Test App');
+    await page.locator('#appContact').fill('test@example.com');
+    await clickNext(page);
+
+    await expect(page.locator('#businessAddress')).not.toBeVisible();
+  });
+
+  test('step 3 blocks invalid dates and consent ages', async ({ page }) => {
+    await gotoApp(page);
+    await clickStart(page);
+    await page.locator('#appName').fill('Test App');
+    await page.locator('#appContact').fill('test@example.com');
+    await clickNext(page);
+    await page.locator('#effectiveFromDate').fill('');
+    await page.locator('#ageOfDigitalConsent').fill('12');
+
+    const next = page.locator('.card-footer-item').filter({ hasText: 'Next' });
+    await expect(next).toBeDisabled();
+    await expectStep(page, 3);
+    await expect(page.getByText('Choose a valid effective date.')).toBeVisible();
+    await expect(page.getByText('Age of digital consent must be a whole number from 13 to 18.')).toBeVisible();
+  });
+
+  test('step 3 blocks consent age 19', async ({ page }) => {
+    await gotoApp(page);
+    await clickStart(page);
+    await page.locator('#appName').fill('Test App');
+    await page.locator('#appContact').fill('test@example.com');
+    await clickNext(page);
+    await page.locator('#ageOfDigitalConsent').fill('19');
+
+    const next = page.locator('.card-footer-item').filter({ hasText: 'Next' });
+    await expect(next).toBeDisabled();
+    await expectStep(page, 3);
   });
 });

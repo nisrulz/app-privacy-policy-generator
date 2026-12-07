@@ -5,33 +5,37 @@
 			{{ template "wizardMobileLogo" . }}{{ template "wizardProgress" dict "value" 16 }}<div
 				class="scrollable content">
 				<div class="control">[[ translate('wizard.step2.type') ]]<label class="radio">
-						<input v-model="typeOfPolicyInt" value="1" type="radio"> [[ translate('wizard.step2.simple') ]]
+						<input v-model="typeOfPolicyInt" :value="1" type="radio"> [[ translate('wizard.step2.simple') ]]
 					</label>
 					{{ if $.NoTracking }}<label class="radio">
-							<input v-model="typeOfPolicyInt" value="2" type="radio"> [[ translate('wizard.step2.noTracking')
+							<input v-model="typeOfPolicyInt" :value="2" type="radio"> [[ translate('wizard.step2.noTracking')
 							]]
 						</label>
 					{{ end }}
 					{{ if $.Gdpr }}<label class="radio">
-							<input v-model="typeOfPolicyInt" value="3" type="radio"> [[ translate('wizard.step2.gdpr') ]]
+							<input v-model="typeOfPolicyInt" :value="3" type="radio"> [[ translate('wizard.step2.gdpr') ]]
 						</label>
 					{{ end }}
 				</div>
+				<p class="help has-text-grey" v-if="typeOfPolicyInt===1">[[ translate('wizard.step2.simpleHelp') ]]</p>
+				<p class="help has-text-grey" v-if="typeOfPolicyInt===2">[[ translate('wizard.step2.noTrackingHelp') ]]</p>
+				<p class="help has-text-grey" v-if="typeOfPolicyInt===3">[[ translate('wizard.step2.gdprHelp') ]]</p>
 				<br>
 				<div class="control">
 					<div class="field"><label class="label" for="appName">[[ translate('wizard.step2.appName')
 							]]
 						</label>
 						<div class="control">
-							<input class="input" id="appName" v-bind:class="{ 'is-danger': (appName.length == 0) }"
+							<input class="input" id="appName" v-bind:class="{ 'is-danger': !isNonEmpty(appName) }"
+								:aria-invalid="!isNonEmpty(appName)" aria-describedby="appName-error"
 								:placeholder="translate('wizard.step2.appNamePlaceholder')" v-model="appName"
 								required="" type="text">
 						</div>
-						<p class="help has-text-grey" v-show="!(appName.length == 0)">[[
+						<p class="help has-text-grey" v-show="isNonEmpty(appName)">[[
 							translate('wizard.step2.appNameHelp') ]]
 						</p>
-						<p class="help" v-bind:class="{ 'is-danger': (appName.length == 0) }"
-							v-show="(appName.length == 0)">[[ translate('wizard.step2.appNameRequired') ]]</p>
+						<p class="help" id="appName-error" v-bind:class="{ 'is-danger': !isNonEmpty(appName) }"
+							v-show="!isNonEmpty(appName)">[[ translate('wizard.step2.appNameRequired') ]]</p>
 					</div>
 				</div>
 				<br>
@@ -41,15 +45,21 @@
 						</label>
 						<div class="control">
 							<input class="input" id="appContact"
-								v-bind:class="{ 'is-danger': (appContact.length == 0) }"
+								v-bind:class="{ 'is-danger': !isEmailValid(appContact) }"
+								:aria-invalid="!isEmailValid(appContact)" aria-describedby="appContact-required-error appContact-invalid-error"
 								:placeholder="translate('wizard.step2.contactPlaceholder')" v-model="appContact"
 								required="" type="email">
 						</div>
-						<p class="help has-text-grey" v-show="!(appContact.length == 0)">[[
+						<p class="help has-text-grey" v-show="isEmailValid(appContact)">[[
 							translate('wizard.step2.contactHelp') ]]
 						</p>
-						<p class="help" v-bind:class="{ 'is-danger': (appContact.length == 0) }"
-							v-show="(appContact.length == 0)">[[ translate('wizard.step2.contactRequired') ]]</p>
+						<p class="help is-danger" id="appContact-required-error" v-show="!isNonEmpty(appContact)">[[
+							translate('wizard.step2.contactRequired') ]]
+						</p>
+						<p class="help is-danger" id="appContact-invalid-error"
+							v-show="isNonEmpty(appContact) &amp;&amp; !isEmailValid(appContact)">[[
+							translate('wizard.step2.contactInvalid') ]]
+						</p>
 					</div>
 				</div>
 				<br>
@@ -67,11 +77,11 @@
 				</div>
 			</div>
 		</div>
-		<footer class="card-footer"><a class="card-footer-item" @click="prevStep">[[ translate('wizard.step2.previous')
+		<footer class="card-footer"><button type="button" class="card-footer-item" @click="prevStep">[[ translate('wizard.step2.previous')
 				]]
-			</a><a class="card-footer-item" @click="nextStep" :class="{ 'is-disabled': !canAdvance }">[[
+			</button><button type="button" class="card-footer-item" @click="nextStep" :disabled="!canAdvance">[[
 				translate('wizard.step2.next') ]]
-			</a>
+			</button>
 		</footer>
 	</div>
 	{{ template "wizardSidebar" . }}

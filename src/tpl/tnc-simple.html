@@ -2,12 +2,12 @@
 <section class="modal-card-body modal-box">
 	<div id="tandc_content" v-show="contentRenderType==1"><strong>[[ translate('tnc.title') ]]</strong>
 		<br>
-		<p v-html="translate('tnc.intro')"></p>
+		<p v-html="translateHtml('tnc.intro')"></p>
 		<br>
 		<p>[[ translate('tnc.acceptance') ]]</p>
 		<br>
 		<div v-if="!isAppOpenSource()"><strong>[[ translate('tnc.licenseTitle') ]]</strong>
-			<p v-html="translate('tnc.licenseCommercial')"></p>
+			<p v-html="translateHtml('tnc.licenseCommercial')"></p>
 		</div>
 		<div v-else><strong>[[ translate('tnc.licenseTitle') ]]</strong>
 			<p>[[ translate('tnc.licenseOpenSource') ]]</p>
@@ -21,7 +21,7 @@
 		<br>
 		<p>[[ translate('tnc.terminationEffect') ]]</p>
 		<br>
-		<p v-html="translate('tnc.terminationAge')"></p>
+		<p v-html="translateHtml('tnc.terminationAge')"></p>
 		<div v-if="!isAppOpenSource()">
 			<br>
 			<p>[[ translate('tnc.terminationNoDeriv') ]]</p>
@@ -48,11 +48,11 @@
 		<br>
 		<p>[[ translate('tnc.ugc.visibility') ]]</p>
 		<br>
-		<p v-html="translate('tnc.ugc.report')"></p>
+		<p v-html="translateHtml('tnc.ugc.report')"></p>
 		<br>
 		<p>[[ translate('tnc.ugc.inApp') ]]</p>
 		<br>
-		<p v-html="translate('tnc.ugc.review')"></p>
+		<p v-html="translateHtml('tnc.ugc.review')"></p>
 		<br>
 		<p>[[ translate('tnc.ugc.license') ]]</p>
 		<br>
@@ -60,9 +60,9 @@
 		<br>
 		<p>[[ translate('tnc.ugc.modification') ]]</p>
 		<br>
-		<p v-html="translate('tnc.dataStorage')"></p>
+		<p v-html="translateHtml('tnc.dataStorage')"></p>
 		<div v-if="isPhoneOs">
-			<p v-html="translate('tnc.jailbreak')"></p>
+			<p v-html="translateHtml('tnc.jailbreak')"></p>
 		</div>
 		<div v-if="hasThirdPartyServicesSelected">
 			<p>[[ translate('tnc.thirdPartyTitle') ]]</p>
@@ -118,7 +118,7 @@
 		<br>
 		<p>[[ translate('tnc.dsaIntro') ]]</p>
 		<br>
-		<p v-html="translate('tnc.dsaPointOfContact')"></p>
+		<p v-html="translateHtml('tnc.dsaPointOfContact')"></p>
 		<br>
 		<p v-if="euRepresentative"><strong>[[ translate('tnc.dsaEuRep') ]]</strong>
 		</p>
@@ -129,7 +129,7 @@
 		<br>
 		<p>[[ translate('tnc.dsaDispute') ]]</p>
 		<br>
-		<p v-html="translate('tnc.dsaTransparency')"></p>
+		<p v-html="translateHtml('tnc.dsaTransparency')"></p>
 		<br>
 		<p>[[ translate('tnc.dsaNote') ]]</p>
 		<br><strong>[[ translate('tnc.severabilityTitle') ]]</strong>
@@ -139,29 +139,29 @@
 		<br><strong>[[ translate('tnc.changesTitle') ]]</strong>
 		<p>[[ translate('tnc.changesText') ]]</p>
 		<br>
-		<p v-html="translate('tnc.changesPrev')"></p>
+		<p v-html="translateHtml('tnc.changesPrev')"></p>
 		<br>
-		<p v-html="translate('tnc.effectiveDate')"></p>
+		<p v-html="translateHtml('tnc.effectiveDate')"></p>
 		<br><strong>[[ translate('tnc.contactTitle') ]]</strong>
-		<p v-html="translate('tnc.contactText')"></p>
+		<p v-html="translateHtml('tnc.contactText')"></p>
 		{{ template "attribution" dict "type" "Terms &amp; Conditions" }}
 	</div>
 	<textarea class="textarea" id="tandc_txtarea"
 		:aria-label="translate(&quot;tnc.title&quot;) + translate(&quot;modal.textareaLabel&quot;)"
-		onclick="this.focus();this.select()" readonly="readonly" v-show="contentRenderType==2"></textarea>
+		@click="selectText" readonly="readonly" v-show="contentRenderType==2"></textarea>
 </section>
 <footer class="modal-card-foot">
 	{{ template "outputButtons" dict "contentId" "tandc_content" "textareaId" "tandc_txtarea" }}{{ template
-	"flycricketDeploy" dict "method" "deployFcSimple()" "enabled" $.Flycricket
+	"exportSecondaryActions" dict "textareaId" "tandc_txtarea" "method" "deployFcSimple()" "enabled" $.Flycricket
 }}</footer>
 {{ end }}
 
 {{ define "termsModal" }}
-<div class="modal" v-bind:class="{'is-active': showTermsModal}">
-	<div class="modal-background"></div>
+<div class="modal" id="modal-terms" role="dialog" aria-modal="true" aria-labelledby="terms-title" tabindex="-1" v-bind:class="{'is-active': showTermsModal}">
+	<div class="modal-background" @click="toggleTermsModalVisibility"></div>
 	<div class="modal-card">
 		<header class="modal-card-head">
-			<p class="modal-card-title no-select">[[ translate('modal.terms.title') ]]</p><button class="delete"
+			<p class="modal-card-title no-select" id="terms-title">[[ translate('modal.terms.title') ]]</p><button class="delete"
 				aria-label="close" @click="toggleTermsModalVisibility"></button>
 		</header>
 		{{ template "termsBody" . }}

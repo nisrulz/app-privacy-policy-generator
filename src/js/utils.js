@@ -19,19 +19,22 @@
  */
 
 function convertHtmlToMd(html) {
-  let markdown = toMarkdown(html, {
-    converters: [{
-      filter: 'div',
-      replacement: function (content) {
-        return content
-      }
-    }]
+  var service = new TurndownService({
+    headingStyle: 'atx',
+    codeBlockStyle: 'fenced',
   })
-  return markdown
+  service.addRule('div', {
+    filter: 'div',
+    replacement: function (content) {
+      return content
+    },
+  })
+  var doc = new DOMParser().parseFromString(html, 'text/html')
+  return service.turndown(doc.body)
 }
 
 function getRawHTML(content, title) {
-  let html =
+  var html =
     "<!DOCTYPE html>\n\
     <html>\n\
     <head>\n\
@@ -53,14 +56,15 @@ function getRawHTML(content, title) {
 }
 
 window.getContent = function(id) {
-  const content = document.getElementById(id);
+  var content = document.getElementById(id);
   return content ? content.innerHTML : '';
 }
 
 function getTitle(id) {
   var content = document.getElementById(id)
+  if (!content) return document.title || ''
   var title = content.getElementsByTagName('strong')[0]
-  return title.innerHTML
+  return title ? title.innerHTML : (document.title || '')
 }
 
 function loadInTextView(id, content) {

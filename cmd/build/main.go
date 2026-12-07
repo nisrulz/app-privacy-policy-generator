@@ -4,9 +4,15 @@ import (
 	"flag"
 	"fmt"
 	"os"
+	"slices"
 	"strings"
 	"time"
 )
+
+type buildStep struct {
+	name string
+	fn   func() error
+}
 
 func main() {
 	langFlag := flag.String("lang", "", "Comma-separated list of locales to build (default: all)")
@@ -17,18 +23,18 @@ func main() {
 	portFlag := flag.String("port", "8000", "Port to serve on")
 	flag.Parse()
 
-	if *cleanOnlyFlag {
-		if err := cleanPublic(); err != nil {
-			fmt.Fprintf(os.Stderr, " ❌  %v\n", err)
-			os.Exit(1)
-		}
-		return
-	}
-
 	langs, err := determineLangs(*langFlag)
 	if err != nil {
 		fmt.Fprintf(os.Stderr, " ❌  %v\n", err)
 		os.Exit(1)
+	}
+
+	if *cleanOnlyFlag {
+		if err := cleanPublic(langs); err != nil {
+			fmt.Fprintf(os.Stderr, " ❌  %v\n", err)
+			os.Exit(1)
+		}
+		return
 	}
 
 	switch {
@@ -37,69 +43,73 @@ func main() {
 	case *watchFlag:
 		runWatch(langs)
 	default:
-		runBuild(langs, *cleanFlag)
+		if err := runBuild(langs, *cleanFlag); err != nil {
+			os.Exit(1)
+		}
 	}
 }
 
-func runBuild(langs []string, clean bool) {
+func runBuild(langs []string, clean bool) error {
 	start := time.Now()
 
 	fmt.Printf("\n 👨🏻‍💻 Starting build for locales: %s\n\n", strings.Join(langs, ", "))
 
-	if clean {
-		step("Cleaning public/", func() error {
-			return cleanPublic()
-		})
+	if err := runStep("Verify reviews data", verifyReviewsData); err != nil {
+		return err
 	}
 
-	step("STEP 1: Copy CSS", func() error {
-		return buildCSS()
-	})
+	steps := []buildStep{
+		{"STEP 1: Copy CSS", buildCSS},
+		{"STEP 2: Convert YAML → JS (third-party services)", buildThirdPartyJS},
+		{"STEP 3: Build locales registry JS", buildLocalesRegistry},
+		{"STEP 4: Minify JS", buildMinifyJS},
+		{"STEP 5: Copy vendor assets", copyVendorAssets},
+		{"STEP 6: Per-locale builds", func() error { return buildLocales(langs) }},
+		{"STEP 7: Build sitemap", func() error { return buildSitemap(langs) }},
+		{"STEP 8: Cache-busting", cacheBust},
+	}
 
-	step("STEP 2: Convert YAML → JS (third-party services)", func() error {
-		return buildThirdPartyJS()
-	})
+	if clean {
+		steps = append([]buildStep{{"Cleaning public/", func() error { return cleanPublic(langs) }}}, steps...)
+	}
 
-	step("STEP 3: Build locales registry JS", func() error {
-		return buildLocalesRegistry()
-	})
-
-	step("STEP 4: Minify JS", func() error {
-		return buildMinifyJS()
-	})
-
-	step("STEP 5: Copy vendor assets", func() error {
-		return copyVendorAssets()
-	})
-
-	step("STEP 6: Per-locale builds", func() error {
-		return buildLocales(langs)
-	})
-
-	step("STEP 7: Cache-busting", func() error {
-		return cacheBust()
-	})
+	for _, step := range steps {
+		if err := runStep(step.name, step.fn); err != nil {
+			return err
+		}
+	}
 
 	elapsed := time.Since(start)
 	fmt.Printf("\n 📈  Build complete in %s\n\n", elapsed)
+	return nil
 }
 
-func step(name string, fn func() error) {
+func runStep(name string, fn func() error) error {
 	start := time.Now()
 	if err := fn(); err != nil {
 		fmt.Fprintf(os.Stderr, " ❌  %s: %v\n", name, err)
-		os.Exit(1)
+		return err
 	}
 	fmt.Printf(" ✅  %s (%s)\n", name, time.Since(start).Round(time.Millisecond))
+	return nil
 }
 
 func determineLangs(flagLang string) ([]string, error) {
-	if flagLang != "" {
-		langs := strings.Split(flagLang, ",")
-		for i, l := range langs {
-			langs[i] = strings.TrimSpace(l)
-		}
-		return langs, nil
+	available, err := getLocales()
+	if err != nil {
+		return nil, err
 	}
-	return getLocales()
+	if flagLang == "" {
+		return available, nil
+	}
+
+	var langs []string
+	for _, raw := range strings.Split(flagLang, ",") {
+		lang := strings.TrimSpace(raw)
+		if !slices.Contains(available, lang) {
+			return nil, fmt.Errorf("unknown locale %q", lang)
+		}
+		langs = append(langs, lang)
+	}
+	return langs, nil
 }

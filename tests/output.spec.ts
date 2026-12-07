@@ -5,7 +5,7 @@ test.describe('Policy Output', () => {
   test('generates and displays Simple privacy policy', async ({ page }) => {
     await completeWizard(page);
 
-    await page.locator('a.card-footer-item').filter({ hasText: 'Privacy Policy' }).click();
+    await page.locator('button.card-footer-item').filter({ hasText: 'Privacy Policy' }).click();
     await expect(page.locator('.modal.is-active')).toBeVisible();
 
     const content = page.locator('#privacy_simple_content');
@@ -18,7 +18,7 @@ test.describe('Policy Output', () => {
   test('generates and displays Terms & Conditions', async ({ page }) => {
     await completeWizard(page);
 
-    await page.locator('a.card-footer-item').filter({ hasText: 'Terms & Conditions' }).click();
+    await page.locator('button.card-footer-item').filter({ hasText: 'Terms & Conditions' }).click();
     await expect(page.locator('.modal.is-active')).toBeVisible();
 
     const content = page.locator('#tandc_content');
@@ -30,7 +30,7 @@ test.describe('Policy Output', () => {
   test('can switch to HTML view in privacy policy modal', async ({ page }) => {
     await completeWizard(page);
 
-    await page.locator('a.card-footer-item').filter({ hasText: 'Privacy Policy' }).click();
+    await page.locator('button.card-footer-item').filter({ hasText: 'Privacy Policy' }).click();
     await expect(page.locator('.modal.is-active')).toBeVisible();
 
     await page.locator('.modal.is-active').getByRole('button', { name: 'HTML' }).click();
@@ -43,7 +43,7 @@ test.describe('Policy Output', () => {
   test('can switch to Markdown view in privacy policy modal', async ({ page }) => {
     await completeWizard(page);
 
-    await page.locator('a.card-footer-item').filter({ hasText: 'Privacy Policy' }).click();
+    await page.locator('button.card-footer-item').filter({ hasText: 'Privacy Policy' }).click();
     await expect(page.locator('.modal.is-active')).toBeVisible();
 
     await page.locator('.modal.is-active').getByRole('button', { name: 'Markdown' }).click();
@@ -56,7 +56,7 @@ test.describe('Policy Output', () => {
   test('can close modal with close button', async ({ page }) => {
     await completeWizard(page);
 
-    await page.locator('a.card-footer-item').filter({ hasText: 'Privacy Policy' }).click();
+    await page.locator('button.card-footer-item').filter({ hasText: 'Privacy Policy' }).click();
     await expect(page.locator('.modal.is-active')).toBeVisible();
 
     await page.locator('.modal.is-active button[aria-label="close"]').click();
@@ -91,7 +91,7 @@ test.describe('Policy Output', () => {
     await clickNext(page);
     await expectStep(page, 8);
 
-    await page.locator('a.card-footer-item').filter({ hasText: 'Privacy Policy' }).click();
+    await page.locator('button.card-footer-item').filter({ hasText: 'Privacy Policy' }).click();
     await expect(page.locator('.modal.is-active')).toBeVisible();
 
     const content = await page.locator('#privacy_gdpr_content').textContent();
@@ -101,7 +101,7 @@ test.describe('Policy Output', () => {
   test('policy includes app name and developer name', async ({ page }) => {
     await completeWizard(page);
 
-    await page.locator('a.card-footer-item').filter({ hasText: 'Privacy Policy' }).click();
+    await page.locator('button.card-footer-item').filter({ hasText: 'Privacy Policy' }).click();
     const text = await page.locator('#privacy_simple_content').textContent();
     expect(text).toContain('Test App');
     expect(text).toContain('John Doe');
@@ -110,7 +110,7 @@ test.describe('Policy Output', () => {
   test('T&C modal has HTML and Markdown export buttons', async ({ page }) => {
     await completeWizard(page);
 
-    await page.locator('a.card-footer-item').filter({ hasText: 'Terms & Conditions' }).click();
+    await page.locator('button.card-footer-item').filter({ hasText: 'Terms & Conditions' }).click();
     await expect(page.locator('.modal.is-active')).toBeVisible();
 
     await expect(page.locator('.modal.is-active').getByRole('button', { name: 'HTML' })).toBeVisible();

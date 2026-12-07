@@ -8,9 +8,36 @@ import (
 	"net/http"
 	"os"
 	"os/signal"
+	"path/filepath"
 	"strings"
 	"syscall"
 )
+
+var gzipSkipExtensions = map[string]bool{
+	".avif":  true,
+	".gif":   true,
+	".gz":    true,
+	".ico":   true,
+	".jpeg":  true,
+	".jpg":   true,
+	".mp4":   true,
+	".pdf":   true,
+	".png":   true,
+	".webp":  true,
+	".woff":  true,
+	".woff2": true,
+	".zip":   true,
+}
+
+func shouldGzip(r *http.Request) bool {
+	if !strings.Contains(r.Header.Get("Accept-Encoding"), "gzip") {
+		return false
+	}
+	if r.Header.Get("Range") != "" {
+		return false
+	}
+	return !gzipSkipExtensions[strings.ToLower(filepath.Ext(r.URL.Path))]
+}
 
 type gzipResponseWriter struct {
 	io.Writer
@@ -23,7 +50,8 @@ func (w gzipResponseWriter) Write(b []byte) (int, error) {
 
 func gzipMiddleware(next http.Handler) http.Handler {
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		if !strings.Contains(r.Header.Get("Accept-Encoding"), "gzip") {
+		w.Header().Add("Vary", "Accept-Encoding")
+		if !shouldGzip(r) {
 			next.ServeHTTP(w, r)
 			return
 		}
@@ -43,10 +71,12 @@ func gzipMiddleware(next http.Handler) http.Handler {
 }
 
 func runServe(langs []string, clean bool, port string) {
-	runBuild(langs, clean)
-	fmt.Printf(" 🌐  Serving public/ on http://localhost:%s\n", port)
+	if err := runBuild(langs, clean); err != nil {
+		os.Exit(1)
+	}
+	fmt.Printf(" 🌐  Serving public/ on http://127.0.0.1:%s\n", port)
 	server := &http.Server{
-		Addr:    ":" + port,
+		Addr:    "127.0.0.1:" + port,
 		Handler: gzipMiddleware(http.FileServer(http.Dir("public"))),
 	}
 	sigChan := make(chan os.Signal, 1)

@@ -19,28 +19,26 @@
 						</a>.
 					</p>
 				</div>
-				<p>[[ translate('wizard.step8.chooseDoc') ]]<br><a class="has-info" rel="noopener noreferrer"
-						@click="toggleFaqModalVisibility">[[ translate('wizard.step8.readFaq') ]]</a>
+				<p>[[ translate('wizard.step8.chooseDoc') ]]<br><button type="button" class="link-button has-info"
+						@click="toggleFaqModalVisibility">[[ translate('wizard.step8.readFaq') ]]</button>
 					<p class="has-text-grey-light">[[ translate('wizard.step8.disclaimerNote') ]]</p>
-					<p style="margin-bottom: 0;"><a class="has-text-danger" rel="noopener noreferrer"
-							@click="toggleDisclaimerModalVisibility">[[ translate('wizard.step8.readDisclaimer') ]]</a>
+					<p class="mb-0"><button type="button" class="link-button has-text-danger"
+							@click="toggleDisclaimerModalVisibility">[[ translate('wizard.step8.readDisclaimer') ]]</button>
 					</p>
 				</p>
 			</div>
 		</div>
-		<footer class="card-footer"><a class="card-footer-item" @click="prevStep">[[ translate('wizard.step8.previous')
+		<footer class="card-footer"><button type="button" class="card-footer-item" @click="prevStep">[[ translate('wizard.step8.previous')
 				]]
-			</a><a class="card-footer-item" @click="togglePrivacyModalVisibility" rel="noopener noreferrer"
-				v-if="typeOfPolicyInt==1">[[ translate('wizard.step8.privacyPolicy') ]]</a>
-			{{ if $.NoTracking }}<a class="card-footer-item" @click="toggleNoTrackingPrivacyPolicyModalVisibility"
-					rel="noopener noreferrer" v-if="typeOfPolicyInt==2">[[ translate('wizard.step8.privacyPolicy') ]]</a>
+			</button><button type="button" class="card-footer-item" @click="togglePrivacyModalVisibility"
+				v-if="typeOfPolicyInt==1">[[ translate('wizard.step8.privacyPolicy') ]]</button>
+			{{ if $.NoTracking }}<button type="button" class="card-footer-item" @click="toggleNoTrackingPrivacyPolicyModalVisibility" v-if="typeOfPolicyInt==2">[[ translate('wizard.step8.privacyPolicy') ]]</button>
 			{{ end }}
-			{{ if $.Gdpr }}<a class="card-footer-item" @click="toggleGDPRPrivacyModalVisibility"
-					rel="noopener noreferrer" v-if="typeOfPolicyInt==3">[[ translate('wizard.step8.privacyPolicy') ]]</a>
+			{{ if $.Gdpr }}<button type="button" class="card-footer-item" @click="toggleGDPRPrivacyModalVisibility" v-if="typeOfPolicyInt==3">[[ translate('wizard.step8.privacyPolicy') ]]</button>
 			{{ end }}
-			<a class="card-footer-item" @click="toggleTermsModalVisibility" rel="noopener noreferrer">[[
+			<button type="button" class="card-footer-item" @click="toggleTermsModalVisibility">[[
 				translate('wizard.step8.termsConditions') ]]
-			</a>
+			</button>
 		</footer>
 	</div>
 	{{ template "wizardSidebar" . }}

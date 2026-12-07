@@ -3,32 +3,32 @@
 	<div class="column card">
 		<div class="card-content">
 			{{ template "wizardMobileLogo" . }}{{ template "wizardProgress" dict "value" 84 }}<div
-				class="thirdparty-section" v-show="typeOfPolicyInt!=2">
+				class="thirdparty-section">
 				<p><b>[[ translate('wizard.step7.includeLinks') ]]</b><span class="tag is-primary is-light">[[
 						translate('wizard.step7.scrollForMore') ]]
 					</span>
 				</p>
-				<div class="scrollable-thirdparty content"><a rel="noopener noreferrer"
-						v-for="item in thirdPartyServicesWithPrivacyOrTerms" :key="item.name">
+				<input id="thirdPartySearch" class="input" v-model.trim="thirdPartySearch" type="search"
+					:placeholder="translate('wizard.step7.searchPlaceholder')"
+					:aria-label="translate('wizard.step7.searchPlaceholder')">
+				<p class="help is-danger" v-if="thirdPartySearch && filteredThirdPartyServices.length === 0">
+					[[ translate('wizard.step7.noMatches') ]]
+				</p>
+				<div class="scrollable-thirdparty content">
+					<div v-for="item in filteredThirdPartyServices" :key="item.name">
 						<input v-model="item.enabled" :id="'list-switch-' + item.name" type="checkbox"><label
 							:for="'list-switch-' + item.name">
 							<img class="checkbox-logo" :alt="tpsName(item)" :src="item.logo"><span>[[ tpsName(item)
 								]]
 							</span>
 						</label>
-					</a>
+					</div>
 				</div>
 			</div>
-			<div class="thirdparty-section" v-show="typeOfPolicyInt==2">
-				<p>[[ translate('wizard.step7.noServices') ]]
-					<b>[[ translate('wizard.step7.nextStep') ]]</b>
-				</p>
-				<div class="scrollable-thirdparty content"></div>
-			</div>
 		</div>
-		<footer class="card-footer"><a class="card-footer-item" @click="prevStep">[[ translate('wizard.step7.previous')
+		<footer class="card-footer"><button type="button" class="card-footer-item" @click="prevStep">[[ translate('wizard.step7.previous')
 				]]
-			</a><a class="card-footer-item" @click="nextStep">[[ translate('wizard.step7.next') ]]</a>
+			</button><button type="button" class="card-footer-item" @click="nextStep" :disabled="!canAdvance">[[ translate('wizard.step7.next') ]]</button>
 		</footer>
 	</div>
 	{{ template "wizardSidebar" . }}

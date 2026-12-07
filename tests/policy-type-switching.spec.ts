@@ -8,7 +8,6 @@ test.describe('Policy type switching mid-wizard', () => {
     await page.locator('input[type="radio"][value="1"]').check();
     await clickNext(page);
     await expectStep(page, 3);
-    await page.locator('#businessAddress').fill('123 EU Street');
     await clickNext(page);
     await expectStep(page, 4);
     await clickNext(page);
@@ -22,7 +21,7 @@ test.describe('Policy type switching mid-wizard', () => {
     await expectStep(page, 8);
 
     // Verify Simple Privacy Policy modal is available
-    await page.locator('a.card-footer-item').filter({ hasText: 'Privacy Policy' }).click();
+    await page.locator('button.card-footer-item').filter({ hasText: 'Privacy Policy' }).click();
     await page.waitForTimeout(500);
     await expect(page.locator('.modal.is-active')).toBeVisible();
     await expect(page.locator('#privacy_simple_content')).toBeVisible();
@@ -32,23 +31,24 @@ test.describe('Policy type switching mid-wizard', () => {
     await page.waitForTimeout(300);
 
     // Go back to step 2 and switch to GDPR
-    await page.locator('a.card-footer-item').filter({ hasText: 'Previous' }).click();
+    await page.locator('button.card-footer-item').filter({ hasText: 'Previous' }).click();
     await expectStep(page, 7);
-    await page.locator('a.card-footer-item').filter({ hasText: 'Previous' }).click();
+    await page.locator('button.card-footer-item').filter({ hasText: 'Previous' }).click();
     await expectStep(page, 6);
-    await page.locator('a.card-footer-item').filter({ hasText: 'Previous' }).click();
+    await page.locator('button.card-footer-item').filter({ hasText: 'Previous' }).click();
     await expectStep(page, 5);
-    await page.locator('a.card-footer-item').filter({ hasText: 'Previous' }).click();
+    await page.locator('button.card-footer-item').filter({ hasText: 'Previous' }).click();
     await expectStep(page, 4);
-    await page.locator('a.card-footer-item').filter({ hasText: 'Previous' }).click();
+    await page.locator('button.card-footer-item').filter({ hasText: 'Previous' }).click();
     await expectStep(page, 3);
-    await page.locator('a.card-footer-item').filter({ hasText: 'Previous' }).click();
+    await page.locator('button.card-footer-item').filter({ hasText: 'Previous' }).click();
     await expectStep(page, 2);
 
     // Switch to GDPR
     await page.locator('input[type="radio"][value="3"]').check();
     await clickNext(page);
     await expectStep(page, 3);
+    await page.locator('#businessAddress').fill('123 EU Street');
     await clickNext(page);
     await expectStep(page, 4);
     await clickNext(page);
@@ -61,7 +61,7 @@ test.describe('Policy type switching mid-wizard', () => {
     await expectStep(page, 8);
 
     // Now GDPR Privacy Policy modal should be available
-    await page.locator('a.card-footer-item').filter({ hasText: 'Privacy Policy' }).click();
+    await page.locator('button.card-footer-item').filter({ hasText: 'Privacy Policy' }).click();
     await page.waitForTimeout(500);
     await expect(page.locator('.modal.is-active')).toBeVisible();
     await expect(page.locator('#privacy_gdpr_content')).toBeVisible();
@@ -87,7 +87,7 @@ test.describe('Policy type switching mid-wizard', () => {
 
     // Go back to step 2
     for (let i = 0; i < 6; i++) {
-      await page.locator('a.card-footer-item').filter({ hasText: 'Previous' }).click();
+      await page.locator('button.card-footer-item').filter({ hasText: 'Previous' }).click();
       await page.waitForTimeout(100);
     }
     await expectStep(page, 2);
@@ -103,12 +103,10 @@ test.describe('Policy type switching mid-wizard', () => {
     await clickNext(page);
     await expectStep(page, 6);
     await clickNext(page);
-    await expectStep(page, 7);
-    await clickNext(page);
     await expectStep(page, 8);
 
     // No Tracking Privacy Policy modal should be available
-    await page.locator('a.card-footer-item').filter({ hasText: 'Privacy Policy' }).click();
+    await page.locator('button.card-footer-item').filter({ hasText: 'Privacy Policy' }).click();
     await page.waitForTimeout(500);
     await expect(page.locator('.modal.is-active')).toBeVisible();
     await expect(page.locator('#privacy_notrack_content')).toBeVisible();

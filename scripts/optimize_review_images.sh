@@ -26,6 +26,17 @@ SRC="tools/reviews-page-generator/downloaded_images"
 DST="public/downloaded_images"
 JSON="public/reviews-data.json"
 
+write_checksum() {
+  if [ ! -f "$JSON" ]; then
+    return
+  fi
+  if command -v sha256sum > /dev/null 2>&1; then
+    sha256sum "$JSON" | awk '{print $1}' > "$JSON.sha256"
+  else
+    shasum -a 256 "$JSON" | awk '{print $1}' > "$JSON.sha256"
+  fi
+}
+
 if [ ! -d "$SRC" ]; then
   echo " ✗  Missing $SRC"
   exit 1
@@ -99,3 +110,5 @@ if [ -f "$JSON" ]; then
 fi
 
 echo "  Converted $converted PNG(s) to WebP in $DST"
+
+write_checksum

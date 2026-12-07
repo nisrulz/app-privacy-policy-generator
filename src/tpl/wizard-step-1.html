@@ -9,10 +9,11 @@
 		<p class="mt-2"><a href="/reviews.html" target="_blank" rel="noopener noreferrer">[[
 				translate('wizard.step1.guestbook') ]]
 			</a> /
-			<a class="has-info" href="#" @click.prevent="toggleFaqModalVisibility">[[ translate('wizard.step1.readFaq')
+			<button type="button" class="link-button has-info" @click="toggleFaqModalVisibility">[[ translate('wizard.step1.readFaq')
 				]]
-			</a> /
-			<a href="#" @click.prevent="toggleDisclaimerModalVisibility">[[ translate('wizard.step1.disclaimer') ]]</a>
+			</button> /
+			<button type="button" class="link-button" @click="toggleDisclaimerModalVisibility">[[
+				translate('wizard.step1.disclaimer') ]]</button>
 			/
 			<a href="https://github.com/nisrulz/app-privacy-policy-generator" target="_blank"
 				rel="noopener noreferrer">GitHub</a> /
@@ -26,7 +27,8 @@
 					:selected="loc.code === currentLocale">[[ loc.flag ]] [[ loc.code.toUpperCase() ]]</option>
 			</select>
 			{{ if $.ThemeToggle }} /
-				<button class="theme-toggle" @click="toggleTheme($event)">🌙</button>
+				<button type="button" class="theme-toggle" :aria-label="translate('misc.themeToggle')"
+					:title="translate('misc.themeToggle')" @click="toggleTheme()">🌙</button>
 			{{ end }}
 		</p>
 		<hr><button class="button is-primary start-btn" @click="nextStep">[[ translate('wizard.step1.start') ]]</button>

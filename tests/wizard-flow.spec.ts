@@ -73,14 +73,14 @@ test.describe('Wizard Flow', () => {
   test('step 2 blocks advancement without required fields', async ({ page }) => {
     await clickStart(page);
 
-    const nextBtn = page.locator('a.card-footer-item').filter({ hasText: 'Next' });
-    await expect(nextBtn).toHaveClass(/is-disabled/);
+    const nextBtn = page.locator('button.card-footer-item').filter({ hasText: 'Next' });
+    await expect(nextBtn).toBeDisabled();
 
     await page.locator('#appName').fill('My App');
-    await expect(nextBtn).toHaveClass(/is-disabled/);
+    await expect(nextBtn).toBeDisabled();
 
     await page.locator('#appContact').fill('test@example.com');
-    await expect(nextBtn).not.toHaveClass(/is-disabled/);
+    await expect(nextBtn).toBeEnabled();
   });
 
   test('step 6 blocks advancement without dev name', async ({ page }) => {
@@ -98,10 +98,10 @@ test.describe('Wizard Flow', () => {
     await clickNext(page);
     await expectStep(page, 6);
 
-    const nextBtn = page.locator('a.card-footer-item').filter({ hasText: 'Next' });
-    await expect(nextBtn).toHaveClass(/is-disabled/);
+    const nextBtn = page.locator('button.card-footer-item').filter({ hasText: 'Next' });
+    await expect(nextBtn).toBeDisabled();
 
     await page.locator('#devName').fill('Test Dev');
-    await expect(nextBtn).not.toHaveClass(/is-disabled/);
+    await expect(nextBtn).toBeEnabled();
   });
 });

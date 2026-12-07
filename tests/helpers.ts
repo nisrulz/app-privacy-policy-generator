@@ -6,11 +6,11 @@ export async function gotoApp(page: Page) {
 }
 
 export async function clickNext(page: Page) {
-  await page.locator('a.card-footer-item').filter({ hasText: 'Next' }).click();
+  await page.locator('button.card-footer-item').filter({ hasText: 'Next' }).click();
 }
 
 export async function clickPrevious(page: Page) {
-  await page.locator('a.card-footer-item').filter({ hasText: 'Previous' }).click();
+  await page.locator('button.card-footer-item').filter({ hasText: 'Previous' }).click();
 }
 
 export async function clickStart(page: Page) {
@@ -90,8 +90,6 @@ export async function completeWizardNoTracking(page: Page) {
   await clickNext(page);
   await expectStep(page, 6);
   await page.locator('#devName').fill('John Doe');
-  await clickNext(page);
-  await expectStep(page, 7);
   await clickNext(page);
   await expectStep(page, 8);
 }

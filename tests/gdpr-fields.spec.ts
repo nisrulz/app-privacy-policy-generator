@@ -30,7 +30,7 @@ test.describe('GDPR Fields', () => {
     test('EU representative appears in GDPR policy output', async ({ page }) => {
       await completeWizardGDPR(page, { euRepresentative: 'EU Rep GmbH' });
 
-      await page.locator('a.card-footer-item').filter({ hasText: 'Privacy Policy' }).click();
+      await page.locator('button.card-footer-item').filter({ hasText: 'Privacy Policy' }).click();
       await expect(page.locator('.modal.is-active')).toBeVisible();
 
       const content = await page.locator('#privacy_gdpr_content').textContent();
@@ -73,7 +73,7 @@ test.describe('GDPR Fields', () => {
     test('business address appears in GDPR policy output', async ({ page }) => {
       await completeWizardGDPR(page, { businessAddress: '456 GDPR Lane, Munich' });
 
-      await page.locator('a.card-footer-item').filter({ hasText: 'Privacy Policy' }).click();
+      await page.locator('button.card-footer-item').filter({ hasText: 'Privacy Policy' }).click();
       await expect(page.locator('.modal.is-active')).toBeVisible();
 
       const content = await page.locator('#privacy_gdpr_content').textContent();
@@ -93,7 +93,8 @@ test.describe('GDPR Fields', () => {
       const dateInput = page.locator('#effectiveFromDate');
       await expect(dateInput).toBeVisible();
 
-      const today = new Date().toISOString().slice(0, 10);
+      const now = new Date();
+      const today = new Date(now.getTime() - now.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
       const value = await dateInput.inputValue();
       expect(value).toBe(today);
     });
