@@ -20,3 +20,15 @@ CI runs via GitHub Actions (`.github/workflows/`). Production deploys on push to
 Omit `VERSION` to be prompted. The changelog file must be committed before release. The script refuses a file that does not start with `# What's Changed`.
 
 Changelog files follow `repo-rules/changelog-template.md`.
+
+## Changelog rule
+
+When asked for a changelog, always check commits from the last tag until HEAD:
+
+```sh
+git log --no-merges "$(git describe --tags --abbrev=0)..HEAD"
+```
+
+- Use every commit in that range. Never write notes from memory or from a subset of the range.
+- Read the full commit body, not just the subject. Squashed PRs carry their complete change list in the body.
+- Group the results with `repo-rules/changelog-template.md`.

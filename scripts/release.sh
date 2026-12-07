@@ -114,6 +114,7 @@ Use only the $range_desc. Run:
 Follow the attached template in $template_file exactly.
 - Omit a section when it has no entries.
 - Keep the section order.
+- Read every commit body in the range, not just subjects. Squashed PRs carry the full change list in the body.
 - Write short, user-facing bullets.
 - Merge related commits into one bullet.
 - Do not include commit hashes or PR numbers.
