@@ -51,14 +51,6 @@ document.addEventListener("DOMContentLoaded", function () {
     return Math.abs(hash);
   }
 
-  function escapeHtml(str) {
-    return String(str)
-      .replace(/&/g, "&amp;")
-      .replace(/</g, "&lt;")
-      .replace(/>/g, "&gt;")
-      .replace(/"/g, "&quot;");
-  }
-
   function applyGradients() {
     var avatars = document.querySelectorAll(".review-avatar[data-author]");
     for (var i = 0; i < avatars.length; i++) {
@@ -74,35 +66,105 @@ document.addEventListener("DOMContentLoaded", function () {
   var totalPages = 0;
   var currentPage = 1;
 
-  function buildReviewCard(r) {
-    var card = document.createElement("div");
-    card.className = "review-card";
-    card.dataset.url = r.url;
+  function githubCommentURL(rawURL) {
+    try {
+      var parsed = new URL(rawURL);
+      if (parsed.protocol === "https:" && parsed.hostname === "github.com") return parsed.href;
+    } catch (_) {}
+    return "https://github.com/nisrulz/app-privacy-policy-generator/issues/65";
+  }
 
-    var reactionsHtml = "";
-    if (r.reactions) {
-      var keys = Object.keys(r.reactions);
-      for (var i = 0; i < keys.length; i++) {
-        var k = keys[i];
-        if (r.reactions[k] > 0 && REACTION_ICONS[k]) {
-          reactionsHtml += '<span class="reaction-chip">' + REACTION_ICONS[k] + " " + r.reactions[k] + "</span>";
-        }
+  function plainText(html) {
+    var template = document.createElement("template");
+    template.innerHTML = String(html || "");
+    return template.content.textContent || "";
+  }
+
+  function reviewBodyFragment(bodyHTML) {
+    var template = document.createElement("template");
+    template.innerHTML = String(bodyHTML || "");
+    var allowedTags = new Set(["P", "BR", "STRONG", "EM", "A", "UL", "OL", "LI", "BLOCKQUOTE", "CODE", "PRE", "IMG", "H1", "H2", "H3", "H4"]);
+    Array.from(template.content.querySelectorAll("*")).reverse().forEach(function (node) {
+      if (!allowedTags.has(node.tagName)) {
+        node.replaceWith(document.createTextNode(node.textContent || ""));
+        return;
       }
+      var href = node.getAttribute("href");
+      var src = node.getAttribute("src");
+      var alt = node.getAttribute("alt") || "";
+      Array.from(node.attributes).forEach(function (attribute) {
+        node.removeAttribute(attribute.name);
+      });
+      if (node.tagName === "A" && href) {
+        try {
+          var link = new URL(href, location.origin);
+          if (["http:", "https:"].includes(link.protocol)) {
+            node.setAttribute("href", link.href);
+            node.setAttribute("target", "_blank");
+            node.setAttribute("rel", "noopener noreferrer");
+          }
+        } catch (_) {}
+      }
+      if (node.tagName === "IMG" && src) {
+        try {
+          var image = new URL(src, location.origin);
+          if (image.origin === location.origin && image.pathname.startsWith("/downloaded_images/")) {
+            node.setAttribute("src", image.pathname);
+            node.setAttribute("alt", alt);
+            node.setAttribute("loading", "lazy");
+          }
+        } catch (_) {}
+      }
+    });
+    return template.content;
+  }
+
+  function buildReviewCard(r) {
+    var card = document.createElement("article");
+    card.className = "review-card";
+
+    var header = document.createElement("a");
+    header.className = "review-header";
+    header.href = githubCommentURL(r.url);
+    header.target = "_blank";
+    header.rel = "noopener noreferrer";
+    header.setAttribute("aria-label", "View review by " + (r.author || "unknown") + " on GitHub");
+
+    var avatar = document.createElement("div");
+    avatar.className = "review-avatar";
+    avatar.style.background = GRADIENTS[hashString(r.author || "") % GRADIENTS.length];
+    avatar.dataset.author = r.author || "";
+    avatar.textContent = r.author ? r.author.charAt(0) : "?";
+
+    var meta = document.createElement("div");
+    meta.className = "review-meta";
+    var author = document.createElement("div");
+    author.className = "review-author";
+    author.textContent = r.author || "Unknown";
+    var timestamp = document.createElement("div");
+    timestamp.className = "review-timestamp";
+    timestamp.textContent = r.timestamp || "";
+    meta.append(author, timestamp);
+    header.append(avatar, meta);
+
+    var body = document.createElement("div");
+    body.className = "review-body";
+    body.append(reviewBodyFragment(r.body));
+    card.append(header, body);
+
+    if (r.reactions) {
+      var chips = document.createElement("div");
+      chips.className = "review-reactions";
+      Object.keys(r.reactions).forEach(function (key) {
+        if (r.reactions[key] > 0 && REACTION_ICONS[key]) {
+          var chip = document.createElement("span");
+          chip.className = "reaction-chip";
+          chip.textContent = REACTION_ICONS[key] + " " + r.reactions[key];
+          chips.appendChild(chip);
+        }
+      });
+      if (chips.children.length) card.appendChild(chips);
     }
-
-    var initial = r.author ? r.author.charAt(0) : "?";
-    var gradient = GRADIENTS[hashString(r.author || "") % GRADIENTS.length];
-
-    card.innerHTML =
-      '<div class="review-header">' +
-        '<div class="review-avatar" style="background:' + gradient + '">' + escapeHtml(initial) + "</div>" +
-        '<div class="review-meta">' +
-          '<div class="review-author">' + escapeHtml(r.author) + "</div>" +
-          '<div class="review-timestamp">' + escapeHtml(r.timestamp) + "</div>" +
-        "</div>" +
-      "</div>" +
-      '<div class="review-body">' + r.body + "</div>" +
-      (reactionsHtml ? '<div class="review-reactions">' + reactionsHtml + "</div>" : "");
 
     return card;
   }
@@ -111,21 +173,32 @@ document.addEventListener("DOMContentLoaded", function () {
     el.container.querySelectorAll(".review-card").forEach(function (c) { c.remove(); });
   }
 
+  function buildHeaderCard() {
+    var header = document.createElement("a");
+    header.href = "https://github.com/nisrulz/app-privacy-policy-generator/issues/65";
+    header.target = "_blank";
+    header.rel = "noopener noreferrer";
+    header.className = "review-card header-card";
+
+    var body = document.createElement("div");
+    body.className = "review-body";
+    var image = document.createElement("img");
+    image.src = "./downloaded_images/banner.jpg";
+    image.alt = "Banner Image";
+    image.loading = "lazy";
+    var message = document.createElement("p");
+    message.textContent = "Welcome to our virtual Guest Book! Feel free to leave some kind words about App Privacy Policy Generator, share your success stories, or even brag about the big names using our app.";
+    var action = document.createElement("p");
+    action.className = "click-here";
+    action.textContent = "Click on this card to comment";
+    body.append(image, message, action);
+    header.appendChild(body);
+    return header;
+  }
+
   function renderPage(reviews, page) {
     clearGrid();
-    if (page === 1) {
-      var header = document.createElement("a");
-      header.href = "https://github.com/nisrulz/app-privacy-policy-generator/issues/65";
-      header.target = "_blank";
-      header.className = "review-card header-card";
-      header.innerHTML =
-        '<div class="review-body">' +
-          '<img src="./downloaded_images/banner.jpg" alt="Banner Image" loading="lazy" />' +
-          '<p>Welcome to our virtual Guest Book! Feel free to leave some kind words about App Privacy Policy Generator, share your success stories, or even brag about the big names using our app.</p>' +
-          '<p class="click-here">Click on this card to comment</p>' +
-        "</div>";
-      el.container.appendChild(header);
-    }
+    if (page === 1) el.container.appendChild(buildHeaderCard());
     var start = (page - 1) * PAGE_SIZE;
     var end = Math.min(start + PAGE_SIZE, reviews.length);
     for (var i = start; i < end; i++) {
@@ -134,33 +207,27 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 
   function updatePagination() {
-    el.pageInfo.textContent = currentPage + " / " + totalPages;
-    el.firstBtn.disabled = currentPage <= 1;
-    el.prevBtn.disabled = currentPage <= 1;
-    el.nextBtn.disabled = currentPage >= totalPages;
-    el.lastBtn.disabled = currentPage >= totalPages;
+    el.pageInfo.textContent = totalPages === 0 ? "0 / 0" : currentPage + " / " + totalPages;
+    el.firstBtn.disabled = totalPages === 0 || currentPage <= 1;
+    el.prevBtn.disabled = totalPages === 0 || currentPage <= 1;
+    el.nextBtn.disabled = totalPages === 0 || currentPage >= totalPages;
+    el.lastBtn.disabled = totalPages === 0 || currentPage >= totalPages;
   }
-
-  function showPagination() {
-    el.pagination.style.display = "flex";
-    updatePagination();
-  }
-
-  function hidePagination() { el.pagination.style.display = "none"; }
 
   function goToPage(page) {
-    currentPage = page;
+    currentPage = totalPages === 0 ? 1 : Math.max(1, Math.min(page, totalPages));
     renderPage(filteredReviews, currentPage);
     el.resultCount.textContent = filteredReviews.length + " reviews";
     el.noResults.style.display = filteredReviews.length === 0 ? "block" : "none";
-    showPagination();
+    el.pagination.style.display = filteredReviews.length === 0 ? "none" : "flex";
+    updatePagination();
   }
 
   function search(query) {
     var q = query.trim().toLowerCase();
     if (q) {
       filteredReviews = allReviews.filter(function (r) {
-        return (r.author + " " + r.body).toLowerCase().includes(q);
+        return r.searchText.includes(q);
       });
     } else {
       filteredReviews = allReviews;
@@ -188,13 +255,7 @@ document.addEventListener("DOMContentLoaded", function () {
     };
   }
 
-  function onCardClick(e) {
-    var card = e.target.closest(".review-card");
-    if (card && card.dataset.url) window.open(card.dataset.url, "_blank");
-  }
-
   function init() {
-    document.addEventListener("click", onCardClick);
     el.input.addEventListener("input", debounce(function () {
       el.clear.style.display = el.input.value ? "flex" : "none";
       search(el.input.value);
@@ -212,8 +273,11 @@ document.addEventListener("DOMContentLoaded", function () {
       .then(function (res) { return res.json(); })
       .then(function (reviews) {
         el.container.querySelectorAll(".skeleton-card").forEach(function (s) { s.remove(); });
-        allReviews = reviews;
-        filteredReviews = reviews;
+        allReviews = Array.isArray(reviews) ? reviews.map(function (review) {
+          review.searchText = ((review.author || "") + " " + plainText(review.body)).toLowerCase();
+          return review;
+        }) : [];
+        filteredReviews = allReviews;
         totalPages = Math.ceil(allReviews.length / PAGE_SIZE);
         el.resultCount.textContent = allReviews.length + " reviews";
         goToPage(1);
@@ -221,14 +285,17 @@ document.addEventListener("DOMContentLoaded", function () {
       })
       .catch(function () {
         el.container.querySelectorAll(".skeleton-card").forEach(function (s) { s.remove(); });
-        el.container.insertAdjacentHTML("beforeend", '<div class="loading">Failed to load reviews.</div>');
+        var error = document.createElement("div");
+        error.className = "loading";
+        error.textContent = "Failed to load reviews.";
+        el.container.appendChild(error);
+        el.pagination.style.display = "none";
       });
   }
 
   init();
 
   var themeBtn = document.getElementById("themeToggle");
-  themeBtn.style.display = "";
   themeToggle.updateGlyphs();
   themeToggle.updateLogos();
   themeBtn.addEventListener("click", themeToggle.toggle);

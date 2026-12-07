@@ -5,8 +5,10 @@ import (
 	"encoding/json"
 	"flag"
 	"fmt"
+	"html"
 	"io"
 	"net/http"
+	"net/url"
 	"os"
 	"path/filepath"
 	"regexp"
@@ -19,21 +21,24 @@ import (
 )
 
 const (
-	owner       = "nisrulz"
-	repoName    = "app-privacy-policy-generator"
-	issueNumber = "65"
-	apiURL      = "https://api.github.com/repos/" + owner + "/" + repoName + "/issues/" + issueNumber + "/comments"
-	concurrency = 8
-	oneWeek     = 7 * 24 * time.Hour
+	owner        = "nisrulz"
+	repoName     = "app-privacy-policy-generator"
+	issueNumber  = "65"
+	apiURL       = "https://api.github.com/repos/" + owner + "/" + repoName + "/issues/" + issueNumber + "/comments"
+	concurrency  = 8
+	oneWeek      = 7 * 24 * time.Hour
+	maxImageSize = 10 << 20
 )
 
 var (
 	baseDir, jsonDir, imgsDir           string
 	tmplPath, outPath, dataPath, pubDir string
 
-	imageURLRe = regexp.MustCompile(`https?://[^\s]+\.(?:png|jpg|jpeg|gif)`)
-	ghAssetRe  = regexp.MustCompile(`https://github\.com/user-attachments/assets/[a-f0-9-]+`)
-	commentsRe = regexp.MustCompile(`\{\{#comments\}\}[\s\S]*?\{\{/comments\}\}`)
+	ghAssetRe     = regexp.MustCompile(`https://github\.com/user-attachments/assets/[a-fA-F0-9-]+`)
+	ghAssetPathRe = regexp.MustCompile(`^/user-attachments/assets/[a-fA-F0-9-]+$`)
+	ghAssetHostRe = regexp.MustCompile(`^github-production-user-asset-[a-z0-9]+\.s3\.amazonaws\.com$`)
+	legacyImageRe = regexp.MustCompile(`https://user-images\.githubusercontent\.com/[0-9]+/[A-Za-z0-9._-]+`)
+	commentsRe    = regexp.MustCompile(`\{\{#comments\}\}[\s\S]*?\{\{/comments\}\}`)
 
 	imageMap map[string]string
 )
@@ -169,22 +174,94 @@ func fetchPage(client *http.Client, page int) []ghComment {
 	return nil
 }
 
-func contentExt(ct string) string {
+func contentExt(ct string) (string, bool) {
 	ct = strings.TrimSpace(strings.Split(ct, ";")[0])
 	switch ct {
 	case "image/png":
-		return ".png"
+		return ".png", true
 	case "image/jpeg", "image/jpg":
-		return ".jpg"
+		return ".jpg", true
 	case "image/gif":
-		return ".gif"
+		return ".gif", true
 	case "image/webp":
-		return ".webp"
-	case "image/svg+xml":
-		return ".svg"
+		return ".webp", true
 	default:
-		return ".png"
+		return "", false
 	}
+}
+
+func isAllowedImageURL(rawURL string) bool {
+	parsed, err := url.Parse(rawURL)
+	return err == nil && parsed.Scheme == "https" && parsed.Host == "github.com" &&
+		parsed.User == nil && parsed.RawQuery == "" && parsed.Fragment == "" &&
+		ghAssetPathRe.MatchString(parsed.Path)
+}
+
+func isAllowedRedirectURL(rawURL string) bool {
+	parsed, err := url.Parse(rawURL)
+	if err != nil || parsed.Scheme != "https" || parsed.User != nil || parsed.Port() != "" {
+		return false
+	}
+	host := strings.ToLower(parsed.Hostname())
+	if host == "github.com" {
+		return true
+	}
+	if strings.HasSuffix(host, ".githubusercontent.com") {
+		return true
+	}
+	return ghAssetHostRe.MatchString(host)
+}
+
+func newHTTPClient() *http.Client {
+	return &http.Client{
+		Timeout: 60 * time.Second,
+		CheckRedirect: func(request *http.Request, via []*http.Request) error {
+			if len(via) >= 5 {
+				return fmt.Errorf("too many redirects")
+			}
+			if !isAllowedRedirectURL(request.URL.String()) {
+				return fmt.Errorf("redirect to disallowed host")
+			}
+			return nil
+		},
+	}
+}
+
+func downloadImage(client *http.Client, rawURL, dir string) (string, error) {
+	if !isAllowedImageURL(rawURL) {
+		return "", fmt.Errorf("image URL is not allowed")
+	}
+
+	resp, err := client.Get(rawURL)
+	if err != nil {
+		return "", err
+	}
+	defer resp.Body.Close()
+	if resp.StatusCode != http.StatusOK {
+		return "", fmt.Errorf("image request returned %s", resp.Status)
+	}
+	if resp.Request != nil && resp.Request.URL != nil && !isAllowedRedirectURL(resp.Request.URL.String()) {
+		return "", fmt.Errorf("image response came from a disallowed host")
+	}
+
+	ext, ok := contentExt(resp.Header.Get("Content-Type"))
+	if !ok {
+		return "", fmt.Errorf("unsupported image content type")
+	}
+	data, err := io.ReadAll(io.LimitReader(resp.Body, maxImageSize+1))
+	if err != nil {
+		return "", err
+	}
+	if len(data) > maxImageSize {
+		return "", fmt.Errorf("image exceeds %d bytes", maxImageSize)
+	}
+
+	parsed, _ := url.Parse(rawURL)
+	name := filepath.Base(parsed.Path) + ext
+	if err := os.WriteFile(filepath.Join(dir, name), data, 0644); err != nil {
+		return "", err
+	}
+	return name, nil
 }
 
 // findExistingAsset resolves an asset UUID to an already-downloaded filename.
@@ -218,13 +295,7 @@ func downloadImages(client *http.Client, comments []ghComment) {
 	sem := make(chan struct{}, concurrency)
 
 	for _, c := range comments {
-		var urls []string
-		for _, u := range imageURLRe.FindAllString(c.Body, -1) {
-			urls = append(urls, strings.Split(u, "?")[0])
-		}
-		for _, u := range ghAssetRe.FindAllString(c.Body, -1) {
-			urls = append(urls, u)
-		}
+		urls := ghAssetRe.FindAllString(c.Body, -1)
 		for _, u := range urls {
 			mu.Lock()
 			if seen[u] {
@@ -240,46 +311,16 @@ func downloadImages(client *http.Client, comments []ghComment) {
 				sem <- struct{}{}
 				defer func() { <-sem }()
 
-				isAsset := ghAssetRe.MatchString(url)
 				name := filepath.Base(url)
-				path := filepath.Join(imgsDir, name)
-				if isAsset {
-					if existing, ok := findExistingAsset(name); ok {
-						mu.Lock()
-						imageMap[url] = existing
-						mu.Unlock()
-						return
-					}
-				} else if _, err := os.Stat(path); err == nil {
+				if existing, ok := findExistingAsset(name); ok {
 					mu.Lock()
-					imageMap[url] = name
+					imageMap[url] = existing
 					mu.Unlock()
 					return
 				}
 
-				resp, err := client.Get(url)
+				name, err := downloadImage(client, url, imgsDir)
 				if err != nil {
-					return
-				}
-				defer resp.Body.Close()
-
-				if resp.StatusCode != http.StatusOK {
-					return
-				}
-
-				data, err := io.ReadAll(resp.Body)
-				if err != nil {
-					return
-				}
-
-				if isAsset {
-					ext := contentExt(resp.Header.Get("Content-Type"))
-					name = name + ext
-					path = filepath.Join(imgsDir, name)
-				}
-
-				if err := os.WriteFile(path, data, 0644); err != nil {
-					fmt.Printf("  Warning: could not write image %s: %v\n", name, err)
 					return
 				}
 				fmt.Printf("  Downloaded image: %s\n", name)
@@ -305,7 +346,7 @@ func prepareComments(comments []ghComment) []reviewEntry {
 
 		buf.Reset()
 		if err := md.Convert([]byte(c.Body), &buf); err != nil {
-			buf.WriteString(c.Body)
+			buf.WriteString(html.EscapeString(c.Body))
 		}
 		bodyHTML := buf.String()
 
@@ -314,6 +355,14 @@ func prepareComments(comments []ghComment) []reviewEntry {
 		for url, name := range imageMap {
 			bodyHTML = strings.ReplaceAll(bodyHTML, url, "./downloaded_images/"+name)
 		}
+
+		bodyHTML = legacyImageRe.ReplaceAllStringFunc(bodyHTML, func(raw string) string {
+			stem := strings.TrimSuffix(filepath.Base(raw), filepath.Ext(raw))
+			if existing, ok := findExistingAsset(stem); ok {
+				return "./downloaded_images/" + existing
+			}
+			return raw
+		})
 
 		entries = append(entries, reviewEntry{
 			URL:       c.HTMLURL,
@@ -369,7 +418,7 @@ func main() {
 		os.Exit(1)
 	}
 
-	client := &http.Client{Timeout: 60 * time.Second}
+	client := newHTTPClient()
 
 	fmt.Println("Fetching comments...")
 	comments := fetchComments(client, *forceFetch)
