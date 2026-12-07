@@ -15,7 +15,7 @@ Static Vue.js web app that generates privacy policies and Terms & Conditions for
 - `src/tpl/content.html` — includes all content (wizard, privacy policies, T&C, disclaimer, FAQ, affiliate)
 - `src/tpl/modals.html` — modal wrappers (privacy simple/no-tracking/gdpr, terms, disclaimer, faq)
 - `src/tpl/privacy-simple.html`, `privacy-no-tracking.html`, `privacy-gdpr.html` — privacy policy bodies; all text via `translate('key')`
-- `src/tpl/tn-simple.html` — T&C template; all text via `translate('key')`
+- `src/tpl/tnc-simple.html` — T&C template; all text via `translate('key')`
 - `src/tpl/wizard-step-1..8.html` — wizard steps; all labels via `translate('key')`
 - `src/tpl/info-modals.html` — Disclaimer/FAQ modals with Vue-controlled visibility; text via `translate('key')`
 - `src/tpl/affiliate-flycricket.html` — Flycricket affiliate integration
@@ -23,7 +23,7 @@ Static Vue.js web app that generates privacy policies and Terms & Conditions for
 - `src/js/utils.js` — utility helpers (`convertHtmlToMd`, `getRawHTML`, `getContent`, `getTitle`, `loadInTextView`)
 - `src/js/flycricket.js` — Flycricket form submission helper `window.fc_deploy(bodyContentId)` (single function reused by all modal deploy buttons)
 - `src/includes/yaml/thirdpartyservices.yml` — 3rd-party service definitions (source of truth); supports locale-aware `name_{code}` fields; JS is auto-generated during build
-- `src/includes/vendor/` — vendored third-party assets; each subdirectory mirrors to `public/<subdir>/vendor/` (for example `js/` → `public/js/vendor/`)
+- `src/includes/vendor/` — vendored third-party assets; each subdirectory mirrors to `public/<subdir>/vendor/` (for example `js/` → `public/js/vendor/`). `turndown.version` and `turndown.LICENSE` sit at the vendor root; run `make update-vendor` to refresh `turndown` from npm and rebuild
 - `src/less/style.less` — Less entry point (`@import`s 6 partials); compiled to CSS by Go build
 - `src/less/_variables.less` — Less variables (`@color-primary`, `@font-sans`, `@border-radius`, etc.)
 - `src/less/_base.less` — Base layout, typography, hero, cards, footer
@@ -71,7 +71,7 @@ Build pipeline:
 5. Go minifies every `src/js/*.js` and `public/tmp/*.js` to `public/js/<name>.min.js`
 6. Go mirrors each `src/includes/vendor/<type>/` directory to `public/<type>/vendor/`
 7. Per-locale: Go renders HTML with `lang` override; Go generates `locale.min.js`
-8. Cache-busting: `?v=<md5>` appended to all CSS/JS references in HTML files
+8. Cache-busting: `?v=<sha256>` appended to all CSS/JS references in HTML files
 
 Dev: `make serve` (builds then serves `public/` on port 8000 via Go HTTP server). `public/css/vendor/bulma.min.css` is purged out-of-band: run `make purge-css` after template or Bulma class changes, then `make build`. Node.js is required for `purge-css` only.
 
@@ -86,7 +86,7 @@ Dev: `make serve` (builds then serves `public/` on port 8000 via Go HTTP server)
 - **Derived text** (e.g. `deviceType`, `platformDesc`) computed inside `generate()` following existing pattern, not watchers
 - **Compile-time flags** are passed as context fields on `pageData` in `cmd/build/render.go`: `Lang`, `Flycricket`, `NoTracking`, `Gdpr`, `ThemeToggle` (always `true` in the current site)
 - **`data-theme`** attribute on `<html>` element; dark mode support via `_dark.less` and `toggleTheme()` in `main.js`
-- **Go 1.25** — toolchain uses `github.com/tdewolff/minify/v2` for JS and `gopkg.in/yaml.v3` for YAML parsing
+- **Go 1.27** — toolchain uses `github.com/tdewolff/minify/v2` for JS and `gopkg.in/yaml.v3` for YAML parsing
 
 ## Testing
 
@@ -95,9 +95,19 @@ Run these checks:
 - Run `make format` after Go source changes.
 - Run `make check` for Go vet and build checks.
 - The Playwright parity test compares served `en`/`de` HTML against `tests/golden/`.
+- Security and hosting coverage lives in `tests/hosting-security.spec.ts`, `tests/service-worker.spec.ts`, and `tests/reviews.spec.ts`.
 - Run `make check` for all Go, golden, and Playwright checks.
 - Node.js is only required for `make check`, `make test-ui`, and `make test-debug`.
 - `make check` runs tests, vet, build, and Playwright checks.
+
+## Behaviour notes
+
+- Validation: `wizard.isStepValid` checks steps 2, 3, 5, and 6. It covers app name, email syntax, effective date, consent age 13-18, at least one platform, and the owner name. `generate()` re-runs the same checks.
+- Export: `getHtml` and `getMarkdown` fill a text area. The icon-only copy action shows a temporary toast through `exportStatus`. Markdown conversion loads on demand.
+- Persistence: wizard input and the current step are saved to `sessionStorage` under `appPrivacyPolicyState` and `appPrivacyPolicyStep`. They are restored after a reload or locale switch. The Start over action clears both keys. Derived text is recalculated in `generate()`.
+- Modals: each dialog has `role="dialog"`, `aria-modal="true"`, and a labelled title. Escape closes it, Tab stays inside it, and focus returns to the trigger. An open dialog adds `has-open-modal` to `<body>` to lock scrolling.
+- `public/sw.js`: cache name `app-privacy-policy-v8`. Navigation and `/reviews-data.json` use network-first; other same-origin assets use stale-while-revalidate. The precache holds the app shell only.
+- No Tracking skips wizard step 7 (third-party services).
 
 ## Deployment
 

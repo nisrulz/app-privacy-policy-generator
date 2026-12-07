@@ -95,6 +95,18 @@ Drop the logo into [`public/images/third_party_logos/`](public/images/third_part
 
 Tip: Use [remove.bg](https://www.remove.bg/) to strip the background and [imagetools.org/trim](https://www.imagetools.org/trim) to trim excess space.
 
+## Vendored JavaScript
+
+`src/includes/vendor/js/turndown.js` is vendored from the npm `turndown` package. The Go build copies it to `public/js/vendor/`. The version and MIT license sit next to it as `src/includes/vendor/turndown.version` and `src/includes/vendor/turndown.LICENSE`.
+
+Update the vendored file from the latest npm release and rebuild:
+
+```sh
+make update-vendor
+```
+
+This command needs npm. It replaces the script, version, and license, then runs `make build`. The page exposes the cache-busted path through `data-markdown-src`, so the build updates the script URL for the lazy Markdown loader.
+
 ## Serving locally
 
 Builds and serves on port 8000:
@@ -131,6 +143,10 @@ make check
 
 `make check` installs the local npm dependencies and Chromium when needed. Playwright starts the dev server.
 Tests are in `tests/`.
+
+### Security checks
+
+See [security.md](security.md) for the validation rules, export handling, reviews data policy, hosting headers, and cache behavior. Run `make check` before you open a pull request.
 
 ## Updating dependencies
 
