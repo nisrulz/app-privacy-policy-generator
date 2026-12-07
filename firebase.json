@@ -1,13 +1,38 @@
 {
   "hosting": {
     "public": "public",
+    "ignore": ["**/.*", "tmp/**"],
     "headers": [
       {
         "source": "**",
         "headers": [
           {
             "key": "Content-Security-Policy",
-            "value": "default-src 'self'; script-src 'self' 'unsafe-eval'; worker-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; frame-src 'none'; object-src 'none'; form-action 'self' https://app.flycricket.com"
+            "value": "default-src 'self'; base-uri 'none'; script-src 'self' 'unsafe-eval'; worker-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; frame-src 'none'; frame-ancestors 'none'; object-src 'none'; form-action 'self' https://app.flycricket.com; manifest-src 'self'"
+          },
+          {
+            "key": "X-Content-Type-Options",
+            "value": "nosniff"
+          },
+          {
+            "key": "X-Frame-Options",
+            "value": "DENY"
+          },
+          {
+            "key": "Referrer-Policy",
+            "value": "strict-origin-when-cross-origin"
+          },
+          {
+            "key": "Permissions-Policy",
+            "value": "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+          },
+          {
+            "key": "Strict-Transport-Security",
+            "value": "max-age=31536000"
+          },
+          {
+            "key": "Cross-Origin-Opener-Policy",
+            "value": "same-origin"
           }
         ]
       },
@@ -21,7 +46,16 @@
         ]
       },
       {
-        "source": "**/*.{js,css}",
+        "source": "/sw.js",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "no-cache"
+          }
+        ]
+      },
+      {
+        "source": "/{js,css}/**",
         "headers": [
           {
             "key": "Cache-Control",
@@ -34,7 +68,7 @@
         "headers": [
           {
             "key": "Cache-Control",
-            "value": "public, max-age=31536000, immutable"
+            "value": "public, max-age=86400"
           }
         ]
       },
@@ -48,8 +82,12 @@
         ]
       },
       {
-        "source": "/reviews.html",
+        "source": "/reviews-data.json",
         "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "no-cache"
+          },
           {
             "key": "X-Robots-Tag",
             "value": "noindex, nofollow"
@@ -57,7 +95,7 @@
         ]
       },
       {
-        "source": "/reviews-data.json",
+        "source": "/reviews.html",
         "headers": [
           {
             "key": "X-Robots-Tag",
