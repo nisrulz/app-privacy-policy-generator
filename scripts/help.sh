@@ -29,6 +29,9 @@ Data
 Deploy
   deploy             Deploy to Firebase Hosting
                      Example: make deploy VERSION="3.0.9"
+  release            Create a GitHub release from changelogs/<version>.md
+                     Example: make release VERSION="5.2.3"
+                     A missing changelog can be generated with OpenCode
   firebase-preview   Build and preview via Firebase local server
 
 EOF

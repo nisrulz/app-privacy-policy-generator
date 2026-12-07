@@ -1,4 +1,4 @@
-.PHONY: build clean compress-images purge-css format check update-deps update-vendor serve watch deploy firebase-preview reviews test-ui test-debug browsers help
+.PHONY: build clean compress-images purge-css format check update-deps update-vendor serve watch deploy release firebase-preview reviews test-ui test-debug browsers help
 
 help: ## Show available commands
 	@./scripts/help.sh
@@ -69,6 +69,10 @@ deploy: ## Deploy to Firebase Hosting || Example: make deploy VERSION="3.0.9"
 	@echo "→ Deploying to Firebase..."
 	@./scripts/firebase_deploy.sh $(VERSION)
 	@echo "✓ Deployed"
+
+release: ## Create a GitHub release from changelogs/<version>.md || Example: make release VERSION="5.2.3"
+	@echo "→ Creating release..."
+	@./scripts/release.sh $(VERSION)
 
 reviews: ## Generate reviews page || Example: make reviews FORCE="true"
 	@echo "→ Generating reviews page..."
