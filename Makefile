@@ -1,4 +1,4 @@
-.PHONY: build clean compress-images purge-css format check update-deps serve watch deploy firebase-preview reviews test-ui test-debug browsers help
+.PHONY: build clean compress-images purge-css format check update-deps update-vendor serve watch deploy firebase-preview reviews test-ui test-debug browsers help
 
 help: ## Show available commands
 	@./scripts/help.sh
@@ -45,6 +45,12 @@ update-deps: ## Update Go dependencies
 	@echo "→ Updating dependencies..."
 	@./scripts/update_deps.sh
 	@echo "✓ Dependencies updated"
+
+update-vendor: ## Update vendored turndown from the latest npm release
+	@echo "→ Updating vendored turndown..."
+	@./scripts/vendor_turndown.sh
+	@$(MAKE) build
+	@echo "✓ Vendored package updated"
 
 serve: ## Build and serve locally || Example: make serve PORT="9090"
 	@echo "→ Starting server..."

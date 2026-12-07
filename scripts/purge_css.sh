@@ -48,7 +48,7 @@ human_size() {
 
 before=$(size_of "$BULMA")
 
-npx -y purgecss@6 \
+npx -y purgecss@6.0.0 \
   --css "$BULMA" \
   --content "src/tpl/**/*.html" "src/js/*.js" "public/index.html" "public/de/index.html" "public/reviews.html" \
   --safelist "is-active" "is-link" "is-primary" "is-info" "is-light" "is-small" "is-warning" "is-danger" "is-success" "is-disabled" "is-hidden-mobile" "is-hidden-tablet" "is-hidden-desktop" "is-hidden-touch" \

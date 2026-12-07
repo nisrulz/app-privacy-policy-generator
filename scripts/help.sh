@@ -18,8 +18,9 @@ Code Quality
   test-debug         Run Playwright tests in debug mode
   browsers           Install full Chromium for the headed modes
   update-deps        Update Go dependencies
+  update-vendor      Update vendored turndown from npm and rebuild
 
-Node.js is only required for the Playwright test commands.
+Node.js is only required for the Playwright test commands and update-vendor.
 
 Data
   reviews            Generate reviews page
