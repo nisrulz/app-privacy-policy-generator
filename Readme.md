@@ -46,6 +46,7 @@ Requires [Go](https://go.dev/dl/) 1.25 or later.
 | [Development](docs/development.md) | Tech stack, build, serve locally, deploy |
 | [Security](docs/security.md) | Validation, exports, reviews data, hosting headers, caching |
 | [Localization](docs/localization.md) | Add a new language translation |
+| [Changelog](changelogs/) | Release notes for each version |
 | [AGENTS.md](AGENTS.md) | AI agent conventions and project layout |
 
 ## Contributing
