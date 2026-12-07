@@ -29,7 +29,18 @@ git pull --ff-only origin "$default_branch"
 
 last_tag="$(git describe --tags --abbrev=0 2>/dev/null || true)"
 
+latest_changelog=""
+if [ -d changelogs ]; then
+  latest_changelog="$(find changelogs -maxdepth 1 -name '*.md' -exec basename {} .md \; | sort -V | tail -1)"
+fi
+
 version="${1:-}"
+if [ -z "$version" ] && [ -n "$latest_changelog" ] && [ "$latest_changelog" != "$last_tag" ] &&
+  [ "$(printf '%s\n%s\n' "$last_tag" "$latest_changelog" | sort -V | tail -1)" = "$latest_changelog" ]; then
+  version="$latest_changelog"
+  echo "→ Found changelog for $version."
+fi
+
 if [ -z "$version" ]; then
   if [ -n "$last_tag" ]; then
     read -r -p "❓  Release version (last tag $last_tag)?   " version

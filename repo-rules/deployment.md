@@ -12,10 +12,11 @@ CI runs via GitHub Actions (`.github/workflows/`). Production deploys on push to
 `make release` needs the GitHub CLI (`gh`) and a clean working tree. It does this:
 
 1. Switches to the default branch, fetches, and pulls.
-2. Reads release notes from `changelogs/<version>.md`.
-3. If that file is missing, offers to generate it with the OpenCode CLI (`opencode run --auto`), then commits and pushes it.
-4. Tags the latest commit.
-5. Publishes the GitHub release with `--notes-file`.
+2. Picks the version from the newest changelog file that has no tag yet. Pass `VERSION` to override. It asks only when neither is available.
+3. Reads release notes from `changelogs/<version>.md`.
+4. If that file is missing, offers to generate it with the OpenCode CLI (`opencode run --auto`), then commits and pushes it.
+5. Tags the latest commit.
+6. Publishes the GitHub release with `--notes-file`.
 
 Omit `VERSION` to be prompted. The changelog file must be committed before release. The script refuses a file that does not start with `# What's Changed`.
 

@@ -31,6 +31,7 @@ Deploy
                      Example: make deploy VERSION="3.0.9"
   release            Create a GitHub release from changelogs/<version>.md
                      Example: make release VERSION="5.2.3"
+                     Without VERSION it releases the newest untagged changelog
                      A missing changelog can be generated with OpenCode
   firebase-preview   Build and preview via Firebase local server
 
