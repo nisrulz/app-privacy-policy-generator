@@ -25,6 +25,8 @@ Read a linked file only when the task touches that area.
 | Deploy, release, changelog files | `repo-rules/deployment.md` |
 | Changelog structure | `repo-rules/changelog-template.md` |
 | PR scope and tracked generated files | `repo-rules/contributing.md` |
+| Security, CSP, headers, caching, sanitizer | `docs/security.md` |
+| Locale guide and translation rules | `docs/localization.md` |
 
 ## Always apply
 

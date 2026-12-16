@@ -37,14 +37,14 @@ make check
 make serve
 ```
 
-Requires [Go](https://go.dev/dl/) 1.25 or later.
+Requires [Go](https://go.dev/dl/) 1.27 or later.
 
 ## Docs
 
 | Doc | What's in it |
 | ----- | ------------- |
 | [Development](docs/development.md) | Tech stack, build, serve locally, deploy |
-| [Security](docs/security.md) | Validation, exports, reviews data, hosting headers, caching |
+| [Security](docs/security.md) | Input validation, exports, reviews sanitizer, YAML validation, CSP and hosting headers, caching |
 | [Localization](docs/localization.md) | Add a new language translation |
 | [Changelog](changelogs/) | Release notes for each version |
 | [AGENTS.md](AGENTS.md) | AI agent conventions and project layout |
@@ -57,9 +57,8 @@ For feature proposals, open an issue first.
 
 ```sh
 make format
-make check
-make serve        # dev server on :8000
 make check        # Go checks and E2E tests (installs Node dependencies on demand)
+make serve        # dev server on :8000
 ```
 
 ## Support
