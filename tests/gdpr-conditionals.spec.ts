@@ -25,7 +25,7 @@ test.describe('GDPR policy conditional sections', () => {
     await clickNext(page);
     await expectStep(page, 8);
 
-    await page.locator('button.card-footer-item').filter({ hasText: 'Privacy Policy' }).click();
+    await page.locator('button.wizard-doc-card').filter({ hasText: 'Privacy Policy' }).click();
     await page.waitForTimeout(500);
     const content = await page.locator('#privacy_gdpr_content').innerText();
     expect(content).toContain('location');
@@ -53,7 +53,7 @@ test.describe('GDPR policy conditional sections', () => {
     await clickNext(page);
     await expectStep(page, 8);
 
-    await page.locator('button.card-footer-item').filter({ hasText: 'Privacy Policy' }).click();
+    await page.locator('button.wizard-doc-card').filter({ hasText: 'Privacy Policy' }).click();
     await page.waitForTimeout(500);
     const content = await page.locator('#privacy_gdpr_content').innerText();
     expect(content).toContain('location');
@@ -82,7 +82,7 @@ test.describe('GDPR policy conditional sections', () => {
     await clickNext(page);
     await expectStep(page, 8);
 
-    await page.locator('button.card-footer-item').filter({ hasText: 'Privacy Policy' }).click();
+    await page.locator('button.wizard-doc-card').filter({ hasText: 'Privacy Policy' }).click();
     await page.waitForTimeout(500);
     const content = await page.locator('#privacy_gdpr_content').innerText();
     expect(content).toContain('AI');
@@ -111,7 +111,7 @@ test.describe('GDPR policy conditional sections', () => {
     await clickNext(page);
     await expectStep(page, 8);
 
-    await page.locator('button.card-footer-item').filter({ hasText: 'Privacy Policy' }).click();
+    await page.locator('button.wizard-doc-card').filter({ hasText: 'Privacy Policy' }).click();
     await page.waitForTimeout(500);
     const content = await page.locator('#privacy_gdpr_content').innerText();
     expect(content).toContain('deletion');
@@ -139,7 +139,7 @@ test.describe('GDPR policy conditional sections', () => {
     await clickNext(page);
     await expectStep(page, 8);
 
-    await page.locator('button.card-footer-item').filter({ hasText: 'Privacy Policy' }).click();
+    await page.locator('button.wizard-doc-card').filter({ hasText: 'Privacy Policy' }).click();
     await page.waitForTimeout(500);
     const content = await page.locator('#privacy_gdpr_content').innerText();
     // Children section should still be present
@@ -170,7 +170,7 @@ test.describe('GDPR policy conditional sections', () => {
     await clickNext(page);
     await expectStep(page, 8);
 
-    await page.locator('button.card-footer-item').filter({ hasText: 'Privacy Policy' }).click();
+    await page.locator('button.wizard-doc-card').filter({ hasText: 'Privacy Policy' }).click();
     await page.waitForTimeout(500);
     const content = await page.locator('#privacy_gdpr_content').innerText();
     expect(content).toContain('children');
@@ -197,7 +197,7 @@ test.describe('GDPR policy conditional sections', () => {
     await clickNext(page);
     await expectStep(page, 8);
 
-    await page.locator('button.card-footer-item').filter({ hasText: 'Privacy Policy' }).click();
+    await page.locator('button.wizard-doc-card').filter({ hasText: 'Privacy Policy' }).click();
     await page.waitForTimeout(500);
     const content = await page.locator('#privacy_gdpr_content').innerText();
     expect(content).toContain('456 Berlin Ave');
@@ -224,7 +224,7 @@ test.describe('GDPR policy conditional sections', () => {
     await clickNext(page);
     await expectStep(page, 8);
 
-    await page.locator('button.card-footer-item').filter({ hasText: 'Privacy Policy' }).click();
+    await page.locator('button.wizard-doc-card').filter({ hasText: 'Privacy Policy' }).click();
     await page.waitForTimeout(500);
     await expect(page.locator('#privacy_gdpr_content')).toContainText('Address: 456 Berlin Ave');
 

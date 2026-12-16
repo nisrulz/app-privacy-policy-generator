@@ -30,18 +30,6 @@ test.describe('Platform Selection', () => {
     await expect(page.locator('#platform-web')).toBeChecked();
   });
 
-  test('selected platforms label updates', async ({ page }) => {
-    await navigateToStep5(page);
-
-    const label = page.locator('#step-5 .tag.is-primary.is-light');
-    const initialText = await label.textContent();
-
-    await page.locator('label[for="platform-ios"]').click();
-    const updatedText = await label.textContent();
-    expect(updatedText).not.toBe(initialText);
-    expect(updatedText).toContain('iOS');
-  });
-
   test('can uncheck Android', async ({ page }) => {
     await navigateToStep5(page);
 
@@ -84,7 +72,7 @@ test.describe('Platform Selection', () => {
     await clickNext(page);
     await expectStep(page, 8);
 
-    await page.locator('button.card-footer-item').filter({ hasText: 'Privacy Policy' }).click();
+    await page.locator('button.wizard-doc-card').filter({ hasText: 'Privacy Policy' }).click();
     await expect(page.locator('.modal.is-active')).toBeVisible();
 
     const content = await page.locator('#privacy_simple_content').textContent();

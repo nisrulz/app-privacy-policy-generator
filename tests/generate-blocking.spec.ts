@@ -13,7 +13,7 @@ test.describe('Generate Blocking', () => {
     });
     await page.waitForTimeout(200);
 
-    await page.locator('.card-footer-item').filter({ hasText: 'Privacy Policy' }).click({ force: true });
+    await page.locator('.wizard-doc-card').filter({ hasText: 'Privacy Policy' }).click({ force: true });
     await page.waitForTimeout(500);
     await expect(page.locator('.modal.is-active')).not.toBeVisible();
   });
@@ -29,7 +29,7 @@ test.describe('Generate Blocking', () => {
     });
     await page.waitForTimeout(200);
 
-    await page.locator('.card-footer-item').filter({ hasText: 'Terms & Conditions' }).click({ force: true });
+    await page.locator('.wizard-doc-card').filter({ hasText: 'Terms & Conditions' }).click({ force: true });
     await page.waitForTimeout(500);
     await expect(page.locator('.modal.is-active')).not.toBeVisible();
   });
@@ -37,7 +37,7 @@ test.describe('Generate Blocking', () => {
   test('modal opens when all required fields are filled', async ({ page }) => {
     await completeWizard(page);
 
-    await page.locator('.card-footer-item').filter({ hasText: 'Privacy Policy' }).click();
+    await page.locator('.wizard-doc-card').filter({ hasText: 'Privacy Policy' }).click();
     await expect(page.locator('.modal.is-active')).toBeVisible();
   });
 
@@ -52,7 +52,7 @@ test.describe('Generate Blocking', () => {
       Object.keys(proxy.platforms).forEach((platform) => { proxy.platforms[platform] = false; });
     });
 
-    await page.locator('.card-footer-item').filter({ hasText: 'Privacy Policy' }).click({ force: true });
+    await page.locator('.wizard-doc-card').filter({ hasText: 'Privacy Policy' }).click({ force: true });
     await expect(page.locator('.modal.is-active')).not.toBeVisible();
   });
 });

@@ -10,6 +10,7 @@ test('applies security headers to clean hosting routes', async () => {
 
   expect(headers['Content-Security-Policy']).toContain("base-uri 'none'");
   expect(headers['Content-Security-Policy']).toContain("frame-ancestors 'none'");
+  expect(headers['Content-Security-Policy']).toContain("script-src-attr 'none'");
   expect(headers['Content-Security-Policy']).not.toContain("'unsafe-inline'");
   expect(headers['X-Content-Type-Options']).toBe('nosniff');
   expect(headers['X-Frame-Options']).toBe('DENY');
@@ -17,9 +18,21 @@ test('applies security headers to clean hosting routes', async () => {
   expect(headers['Permissions-Policy']).toContain('camera=()');
   expect(headers['Strict-Transport-Security']).toContain('max-age=31536000');
   expect(headers['Cross-Origin-Opener-Policy']).toBe('same-origin');
+  expect(headers['Cross-Origin-Resource-Policy']).toBe('same-origin');
+  expect(headers['X-Permitted-Cross-Domain-Policies']).toBe('none');
+
+  const reviewsEntry = config.hosting.headers.find((entry: any) => entry.source === '/reviews.html');
+  const reviewsHeaders = Object.fromEntries(reviewsEntry.headers.map((header: any) => [header.key, header.value]));
+  expect(reviewsHeaders['Content-Security-Policy']).toContain("script-src 'self'");
+  expect(reviewsHeaders['Content-Security-Policy']).not.toContain("'unsafe-eval'");
+  expect(reviewsHeaders['Content-Security-Policy']).toContain("form-action 'none'");
 
   const htmlEntry = config.hosting.headers.find((entry: any) => entry.regex);
   expect(htmlEntry.headers).toContainEqual({ key: 'Cache-Control', value: 'no-cache, no-transform' });
+  const imageEntry = config.hosting.headers.find(
+    (entry: any) => entry.source === '**/*.{webp,png,svg,jpg,jpeg,ico}'
+  );
+  expect(imageEntry.headers).toContainEqual({ key: 'Cache-Control', value: 'public, max-age=86400' });
   expect(config.hosting.ignore).toContain('tmp/**');
 });
 
@@ -28,6 +41,7 @@ test('generated pages use external scripts and valid document structure', async 
 
   await expect(page.locator('script:not([src])')).toHaveCount(0);
   await expect(page.locator('[onclick], [onerror], [onload]')).toHaveCount(0);
+  await expect(page.locator('[v-html]')).toHaveCount(0);
   expect(await page.evaluate(() => document.documentElement.getAttribute('data-markdown-src'))).toMatch(/\?v=[a-f0-9]+$/);
   expect(await page.evaluate(() => document.documentElement.contains(document.head))).toBe(true);
   expect(await page.evaluate(() => document.documentElement.contains(document.body))).toBe(true);
@@ -36,7 +50,7 @@ test('generated pages use external scripts and valid document structure', async 
 test('serves the reviews page under the production CSP without violations', async ({ page }) => {
   const config = JSON.parse(await readFile('firebase.json', 'utf8'));
   const csp = config.hosting.headers
-    .find((entry: any) => entry.source === '**')
+    .find((entry: any) => entry.source === '/reviews.html')
     .headers.find((header: any) => header.key === 'Content-Security-Policy').value;
 
   await page.addInitScript(() => {

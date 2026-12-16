@@ -4,7 +4,7 @@ import { completeWizard } from './helpers';
 test.describe('HTML/Markdown export structure', () => {
   test('HTML export contains complete document structure', async ({ page }) => {
     await completeWizard(page);
-    await page.locator('button.card-footer-item').filter({ hasText: 'Privacy Policy' }).click();
+    await page.locator('button.wizard-doc-card').filter({ hasText: 'Privacy Policy' }).click();
     await page.waitForTimeout(500);
     await expect(page.locator('.modal.is-active')).toBeVisible();
 
@@ -19,13 +19,15 @@ test.describe('HTML/Markdown export structure', () => {
     expect(html).toContain('<title>');
     expect(html).toContain('<style>');
     expect(html).toContain('<body>');
+    expect(html).toContain('\n  <strong>');
+    expect(html).toContain('\n  <p>');
     expect(html).toContain('</body>');
     expect(html).toContain('</html>');
   });
 
   test('Markdown export contains valid markdown formatting', async ({ page }) => {
     await completeWizard(page);
-    await page.locator('button.card-footer-item').filter({ hasText: 'Privacy Policy' }).click();
+    await page.locator('button.wizard-doc-card').filter({ hasText: 'Privacy Policy' }).click();
     await page.waitForTimeout(500);
     await expect(page.locator('.modal.is-active')).toBeVisible();
 
@@ -34,16 +36,18 @@ test.describe('HTML/Markdown export structure', () => {
     await page.waitForTimeout(300);
 
     const md = await page.locator('#privacy_simple_txtarea').inputValue();
-    // Markdown should contain bold markers or list markers
+    // Markdown should contain structured headings, lists, and clean spacing
     expect(md.length).toBeGreaterThan(50);
-    // Should have some markdown structure (bold, lists, or headers)
-    const hasMarkdown = md.includes('**') || md.includes('- ') || md.includes('#');
-    expect(hasMarkdown).toBeTruthy();
+    expect(md.startsWith('# Privacy Policy\n\n')).toBeTruthy();
+    expect(md).toContain('\n\n## Information Collection and Use\n\n');
+    expect(md).toContain('\n- ');
+    expect(md).not.toMatch(/[ \t]+$/m);
+    expect(md).not.toContain('\n\n\n');
   });
 
   test('T&C HTML export contains complete document structure', async ({ page }) => {
     await completeWizard(page);
-    await page.locator('button.card-footer-item').filter({ hasText: 'Terms' }).click();
+    await page.locator('button.wizard-doc-card').filter({ hasText: 'Terms' }).click();
     await page.waitForTimeout(500);
     await expect(page.locator('.modal.is-active')).toBeVisible();
 

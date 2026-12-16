@@ -15,7 +15,7 @@ test.describe('Special characters in form inputs', () => {
     await clickNext(page);
     await clickNext(page);
 
-    await page.locator('button.card-footer-item').filter({ hasText: 'Privacy Policy' }).click();
+    await page.locator('button.wizard-doc-card').filter({ hasText: 'Privacy Policy' }).click();
     const modal = page.locator('.modal.is-active');
     await expect(modal).toBeVisible();
     await expect(modal.locator('img[src="x"], script')).toHaveCount(0);
@@ -51,7 +51,7 @@ test.describe('Special characters in form inputs', () => {
     await clickNext(page);
     await expectStep(page, 8);
 
-    await page.locator('button.card-footer-item').filter({ hasText: 'Privacy Policy' }).click();
+    await page.locator('button.wizard-doc-card').filter({ hasText: 'Privacy Policy' }).click();
     await page.waitForTimeout(500);
     await expect(page.locator('.modal.is-active')).toBeVisible();
     const content = await page.locator('#privacy_simple_content').innerText();
@@ -76,7 +76,7 @@ test.describe('Special characters in form inputs', () => {
     await clickNext(page);
     await expectStep(page, 8);
 
-    await page.locator('button.card-footer-item').filter({ hasText: 'Privacy Policy' }).click();
+    await page.locator('button.wizard-doc-card').filter({ hasText: 'Privacy Policy' }).click();
     await page.waitForTimeout(500);
     await expect(page.locator('.modal.is-active')).toBeVisible();
     const content = await page.locator('#privacy_simple_content').innerText();
@@ -101,7 +101,7 @@ test.describe('Special characters in form inputs', () => {
     await clickNext(page);
     await expectStep(page, 8);
 
-    await page.locator('button.card-footer-item').filter({ hasText: 'Privacy Policy' }).click();
+    await page.locator('button.wizard-doc-card').filter({ hasText: 'Privacy Policy' }).click();
     await page.waitForTimeout(500);
     await expect(page.locator('.modal.is-active')).toBeVisible();
     const content = await page.locator('#privacy_simple_content').innerText();
@@ -127,7 +127,7 @@ test.describe('Special characters in form inputs', () => {
     await clickNext(page);
     await expectStep(page, 8);
 
-    await page.locator('button.card-footer-item').filter({ hasText: 'Privacy Policy' }).click();
+    await page.locator('button.wizard-doc-card').filter({ hasText: 'Privacy Policy' }).click();
     await page.waitForTimeout(500);
     await expect(page.locator('.modal.is-active')).toBeVisible();
     const content = await page.locator('#privacy_simple_content').innerText();

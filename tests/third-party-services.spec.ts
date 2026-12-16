@@ -53,7 +53,7 @@ test.describe('Third-Party Services', () => {
     await clickNext(page);
     await expectStep(page, 8);
 
-    await page.locator('button.card-footer-item').filter({ hasText: 'Privacy Policy' }).click();
+    await page.locator('button.wizard-doc-card').filter({ hasText: 'Privacy Policy' }).click();
     await expect(page.locator('.modal.is-active')).toBeVisible();
 
     const content = await page.locator('#privacy_simple_content').textContent();

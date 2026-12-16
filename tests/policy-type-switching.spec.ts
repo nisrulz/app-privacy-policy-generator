@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import { gotoApp, clickStart, clickNext, expectStep, navigateToStep2, fillStep2 } from './helpers';
+import { gotoApp, clickStart, clickNext, clickSideStep, expectStep, navigateToStep2, fillStep2 } from './helpers';
 
 test.describe('Policy type switching mid-wizard', () => {
   test('switching from Simple to GDPR changes which modal appears at step 8', async ({ page }) => {
@@ -21,7 +21,7 @@ test.describe('Policy type switching mid-wizard', () => {
     await expectStep(page, 8);
 
     // Verify Simple Privacy Policy modal is available
-    await page.locator('button.card-footer-item').filter({ hasText: 'Privacy Policy' }).click();
+    await page.locator('button.wizard-doc-card').filter({ hasText: 'Privacy Policy' }).click();
     await page.waitForTimeout(500);
     await expect(page.locator('.modal.is-active')).toBeVisible();
     await expect(page.locator('#privacy_simple_content')).toBeVisible();
@@ -30,18 +30,8 @@ test.describe('Policy type switching mid-wizard', () => {
     await page.locator('.modal.is-active button.delete[aria-label="close"]').click();
     await page.waitForTimeout(300);
 
-    // Go back to step 2 and switch to GDPR
-    await page.locator('button.card-footer-item').filter({ hasText: 'Previous' }).click();
-    await expectStep(page, 7);
-    await page.locator('button.card-footer-item').filter({ hasText: 'Previous' }).click();
-    await expectStep(page, 6);
-    await page.locator('button.card-footer-item').filter({ hasText: 'Previous' }).click();
-    await expectStep(page, 5);
-    await page.locator('button.card-footer-item').filter({ hasText: 'Previous' }).click();
-    await expectStep(page, 4);
-    await page.locator('button.card-footer-item').filter({ hasText: 'Previous' }).click();
-    await expectStep(page, 3);
-    await page.locator('button.card-footer-item').filter({ hasText: 'Previous' }).click();
+    // Go back to step 2 via the step sidebar and switch to GDPR
+    await clickSideStep(page, 2);
     await expectStep(page, 2);
 
     // Switch to GDPR
@@ -61,7 +51,7 @@ test.describe('Policy type switching mid-wizard', () => {
     await expectStep(page, 8);
 
     // Now GDPR Privacy Policy modal should be available
-    await page.locator('button.card-footer-item').filter({ hasText: 'Privacy Policy' }).click();
+    await page.locator('button.wizard-doc-card').filter({ hasText: 'Privacy Policy' }).click();
     await page.waitForTimeout(500);
     await expect(page.locator('.modal.is-active')).toBeVisible();
     await expect(page.locator('#privacy_gdpr_content')).toBeVisible();
@@ -85,11 +75,8 @@ test.describe('Policy type switching mid-wizard', () => {
     await clickNext(page);
     await expectStep(page, 8);
 
-    // Go back to step 2
-    for (let i = 0; i < 6; i++) {
-      await page.locator('button.card-footer-item').filter({ hasText: 'Previous' }).click();
-      await page.waitForTimeout(100);
-    }
+    // Go back to step 2 via the step sidebar
+    await clickSideStep(page, 2);
     await expectStep(page, 2);
 
     // Switch to No Tracking
@@ -106,7 +93,7 @@ test.describe('Policy type switching mid-wizard', () => {
     await expectStep(page, 8);
 
     // No Tracking Privacy Policy modal should be available
-    await page.locator('button.card-footer-item').filter({ hasText: 'Privacy Policy' }).click();
+    await page.locator('button.wizard-doc-card').filter({ hasText: 'Privacy Policy' }).click();
     await page.waitForTimeout(500);
     await expect(page.locator('.modal.is-active')).toBeVisible();
     await expect(page.locator('#privacy_notrack_content')).toBeVisible();

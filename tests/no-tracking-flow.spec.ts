@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import { gotoApp, clickStart, clickNext, clickPrevious, expectStep, fillStep2, completeWizardNoTracking } from './helpers';
+import { gotoApp, clickStart, clickNext, clickSideStep, expectStep, fillStep2, completeWizardNoTracking } from './helpers';
 
 test.describe('No Tracking Flow', () => {
   test('navigates full wizard with No Tracking policy', async ({ page }) => {
@@ -46,7 +46,7 @@ test.describe('No Tracking Flow', () => {
     await expectStep(page, 8);
     await expect(page.locator('#step-7')).not.toBeVisible();
 
-    await clickPrevious(page);
+    await clickSideStep(page, 6);
     await expectStep(page, 6);
   });
 
@@ -85,7 +85,7 @@ test.describe('No Tracking Flow', () => {
   test('opens No Tracking privacy policy modal', async ({ page }) => {
     await completeWizardNoTracking(page);
 
-    await page.locator('button.card-footer-item').filter({ hasText: 'Privacy Policy' }).click();
+    await page.locator('button.wizard-doc-card').filter({ hasText: 'Privacy Policy' }).click();
     await expect(page.locator('.modal.is-active')).toBeVisible();
 
     const content = page.locator('#privacy_notrack_content');
@@ -98,7 +98,7 @@ test.describe('No Tracking Flow', () => {
   test('No Tracking privacy policy has HTML and Markdown export', async ({ page }) => {
     await completeWizardNoTracking(page);
 
-    await page.locator('button.card-footer-item').filter({ hasText: 'Privacy Policy' }).click();
+    await page.locator('button.wizard-doc-card').filter({ hasText: 'Privacy Policy' }).click();
     await expect(page.locator('.modal.is-active')).toBeVisible();
 
     await expect(page.locator('.modal.is-active').getByRole('button', { name: 'HTML' })).toBeVisible();

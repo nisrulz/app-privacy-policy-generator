@@ -19,15 +19,12 @@ test.describe('App Type and Feature Flags', () => {
       await expect(page.locator('input[type="radio"][value="Free"]')).toBeChecked();
     });
 
-    test('can select different app types and tag updates', async ({ page }) => {
+    test('can select different app types', async ({ page }) => {
       await navigateToStep4(page);
 
       await page.locator('input[type="radio"][value="Commercial"]').check();
       await expect(page.locator('input[type="radio"][value="Commercial"]')).toBeChecked();
       await expect(page.locator('input[type="radio"][value="Free"]')).not.toBeChecked();
-
-      const tag = page.locator('#step-4 .tag.is-primary.is-light');
-      await expect(tag).toContainText('Commercial');
     });
 
     test('app type affects platform description in policy', async ({ page }) => {
@@ -51,7 +48,7 @@ test.describe('App Type and Feature Flags', () => {
       await clickNext(page);
       await expectStep(page, 8);
 
-      await page.locator('button.card-footer-item').filter({ hasText: 'Privacy Policy' }).click();
+      await page.locator('button.wizard-doc-card').filter({ hasText: 'Privacy Policy' }).click();
       await expect(page.locator('.modal.is-active')).toBeVisible();
 
       const content = await page.locator('#privacy_simple_content').textContent();
@@ -109,7 +106,7 @@ test.describe('App Type and Feature Flags', () => {
       await clickNext(page);
       await expectStep(page, 8);
 
-      await page.locator('button.card-footer-item').filter({ hasText: 'Privacy Policy' }).click();
+      await page.locator('button.wizard-doc-card').filter({ hasText: 'Privacy Policy' }).click();
       await expect(page.locator('.modal.is-active')).toBeVisible();
 
       const content = await page.locator('#privacy_simple_content').textContent();
@@ -137,7 +134,7 @@ test.describe('App Type and Feature Flags', () => {
       await clickNext(page);
       await expectStep(page, 8);
 
-      await page.locator('button.card-footer-item').filter({ hasText: 'Privacy Policy' }).click();
+      await page.locator('button.wizard-doc-card').filter({ hasText: 'Privacy Policy' }).click();
       await expect(page.locator('.modal.is-active')).toBeVisible();
 
       const content = await page.locator('#privacy_simple_content').textContent();
@@ -165,7 +162,7 @@ test.describe('App Type and Feature Flags', () => {
       await clickNext(page);
       await expectStep(page, 8);
 
-      await page.locator('button.card-footer-item').filter({ hasText: 'Privacy Policy' }).click();
+      await page.locator('button.wizard-doc-card').filter({ hasText: 'Privacy Policy' }).click();
       await expect(page.locator('.modal.is-active')).toBeVisible();
 
       const content = await page.locator('#privacy_simple_content').textContent();

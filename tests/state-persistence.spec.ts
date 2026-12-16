@@ -1,5 +1,5 @@
 import { test, expect, type Page } from '@playwright/test';
-import { gotoApp, clickStart, expectStep } from './helpers';
+import { gotoApp, clickStart, clickSideStep, expectStep } from './helpers';
 
 async function fillStep2(page: Page) {
   await page.locator('#appName').fill('Persisted App');
@@ -31,9 +31,10 @@ test.describe('Wizard state persistence', () => {
     await expectStep(page, 2);
     await fillStep2(page);
 
-    await page.locator('#step-2 button.card-footer-item').first().click();
+    await clickSideStep(page, 1);
     await expectStep(page, 1);
-    await page.locator('select.locale-dropdown').selectOption('de');
+    await page.locator('.locale-trigger').click();
+    await page.locator('.locale-option').filter({ hasText: 'DE' }).click();
     await expect(page.locator('html')).toHaveAttribute('lang', 'de');
 
     await clickStart(page);

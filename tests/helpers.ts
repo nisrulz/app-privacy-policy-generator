@@ -9,8 +9,8 @@ export async function clickNext(page: Page) {
   await page.locator('button.card-footer-item').filter({ hasText: 'Next' }).click();
 }
 
-export async function clickPrevious(page: Page) {
-  await page.locator('button.card-footer-item').filter({ hasText: 'Previous' }).click();
+export async function clickSideStep(page: Page, step: number) {
+  await page.locator(`.wizard-side-nav .wizard-side-item:nth-child(${step})`).click();
 }
 
 export async function clickStart(page: Page) {
@@ -140,4 +140,14 @@ export async function completeWizardGDPR(page: Page, opts?: { businessAddress?: 
   await expectStep(page, 7);
   await clickNext(page);
   await expectStep(page, 8);
+}
+
+export async function openSettings(page: Page) {
+  await page.locator('.topbar-settings').click();
+  await expect(page.locator('#modal-settings')).toBeVisible();
+}
+
+export async function closeSettings(page: Page) {
+  await page.locator('#modal-settings .delete').click();
+  await expect(page.locator('#modal-settings')).toBeHidden();
 }

@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import { gotoApp, clickStart, clickNext, clickPrevious, expectStep, fillStep2 } from './helpers';
+import { gotoApp, clickStart, clickNext, clickSideStep, expectStep, fillStep2, completeWizard, navigateToStep2 } from './helpers';
 
 test.describe('Wizard Flow', () => {
   test.beforeEach(async ({ page }) => {
@@ -59,11 +59,11 @@ test.describe('Wizard Flow', () => {
     await expectStep(page, 8);
   });
 
-  test('can navigate backwards between steps', async ({ page }) => {
+  test('can navigate backwards via the step sidebar', async ({ page }) => {
     await clickStart(page);
     await expectStep(page, 2);
 
-    await clickPrevious(page);
+    await clickSideStep(page, 1);
     await expectStep(page, 1);
 
     await clickStart(page);
@@ -103,5 +103,47 @@ test.describe('Wizard Flow', () => {
 
     await page.locator('#devName').fill('Test Dev');
     await expect(nextBtn).toBeEnabled();
+  });
+
+  test('sidebar disables next steps while the current step has errors', async ({ page }) => {
+    await navigateToStep2(page);
+    const sideItems = page.locator('.wizard-side-item');
+
+    // Step 2 is invalid (no data yet): forward steps disabled, current/back enabled
+    await expect(sideItems.nth(2)).toBeDisabled();
+    await expect(sideItems.nth(3)).toBeDisabled();
+    await expect(sideItems.nth(0)).toBeEnabled();
+
+    await fillStep2(page);
+
+    // Valid step: forward navigation unlocks
+    await expect(sideItems.nth(2)).toBeEnabled();
+    await expect(sideItems.nth(3)).toBeEnabled();
+  });
+
+  test('sidebar blocks jumping past missing required steps', async ({ page }) => {
+    await navigateToStep2(page);
+    await fillStep2(page);
+    const sideItems = page.locator('.wizard-side-item');
+
+    await expect(sideItems.nth(7)).toBeDisabled();
+
+    await clickSideStep(page, 6);
+    await expectStep(page, 6);
+    await expect(sideItems.nth(7)).toBeDisabled();
+
+    await page.locator('#devName').fill('Test Dev');
+    await expect(sideItems.nth(7)).toBeEnabled();
+  });
+
+  test('start over resets data and lands on step 2', async ({ page }) => {
+    await completeWizard(page);
+
+    page.on('dialog', dialog => dialog.accept());
+    await page.locator('button.link-button', { hasText: 'Start over' }).click();
+
+    await expectStep(page, 2);
+    await expect(page.locator('#appName')).toHaveValue('');
+    await expect(page.locator('#appContact')).toHaveValue('');
   });
 });

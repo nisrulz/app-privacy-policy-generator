@@ -30,7 +30,7 @@ test.describe('GDPR Fields', () => {
     test('EU representative appears in GDPR policy output', async ({ page }) => {
       await completeWizardGDPR(page, { euRepresentative: 'EU Rep GmbH' });
 
-      await page.locator('button.card-footer-item').filter({ hasText: 'Privacy Policy' }).click();
+      await page.locator('button.wizard-doc-card').filter({ hasText: 'Privacy Policy' }).click();
       await expect(page.locator('.modal.is-active')).toBeVisible();
 
       const content = await page.locator('#privacy_gdpr_content').textContent();
@@ -73,7 +73,7 @@ test.describe('GDPR Fields', () => {
     test('business address appears in GDPR policy output', async ({ page }) => {
       await completeWizardGDPR(page, { businessAddress: '456 GDPR Lane, Munich' });
 
-      await page.locator('button.card-footer-item').filter({ hasText: 'Privacy Policy' }).click();
+      await page.locator('button.wizard-doc-card').filter({ hasText: 'Privacy Policy' }).click();
       await expect(page.locator('.modal.is-active')).toBeVisible();
 
       const content = await page.locator('#privacy_gdpr_content').textContent();

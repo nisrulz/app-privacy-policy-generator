@@ -38,7 +38,7 @@ test.describe('Company Developer Flow', () => {
   test('company name appears in generated privacy policy', async ({ page }) => {
     await completeWizardCompany(page);
 
-    await page.locator('button.card-footer-item').filter({ hasText: 'Privacy Policy' }).click();
+    await page.locator('button.wizard-doc-card').filter({ hasText: 'Privacy Policy' }).click();
     await expect(page.locator('.modal.is-active')).toBeVisible();
 
     const content = await page.locator('#privacy_simple_content').textContent();
@@ -49,7 +49,7 @@ test.describe('Company Developer Flow', () => {
   test('company name appears in Terms & Conditions', async ({ page }) => {
     await completeWizardCompany(page);
 
-    await page.locator('button.card-footer-item').filter({ hasText: 'Terms & Conditions' }).click();
+    await page.locator('button.wizard-doc-card').filter({ hasText: 'Terms & Conditions' }).click();
     await expect(page.locator('.modal.is-active')).toBeVisible();
 
     const content = await page.locator('#tandc_content').textContent();
