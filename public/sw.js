@@ -3,7 +3,7 @@
   Caches static assets for offline use and reduced server load.
 */
 
-const CACHE_NAME = "app-privacy-policy-v8";
+const CACHE_NAME = "app-privacy-policy-v11";
 
 const PRECACHE_URLS = [
   "/index.html",
@@ -11,6 +11,8 @@ const PRECACHE_URLS = [
   "/de/index.html",
   "/css/style.min.css",
   "/css/404.min.css",
+  "/js/boot.min.js",
+  "/js/a11y.min.js",
   "/js/main.min.js",
   "/js/themeToggle.min.js",
   "/js/swRegister.min.js",
@@ -27,7 +29,8 @@ const PRECACHE_URLS = [
   "/android-chrome-512x512.png",
   "/apple-touch-icon.png",
   "/site.webmanifest",
-  "/images/side_image/side_image.webp",
+  "/images/app_graphics/girl_img.png",
+  "/images/app_graphics/girl_img_dark.png",
   "/images/app_graphics/404.svg",
   "/images/app_icons/disclaimer.svg"
 ];
@@ -65,12 +68,20 @@ self.addEventListener("fetch", (event) => {
   if (request.method !== "GET") return;
   if (url.pathname.startsWith("/cdn-cgi/")) return;
 
-  if (request.mode === "navigate" || url.pathname === "/reviews-data.json") {
+  if (
+    request.mode === "navigate" ||
+    request.destination === "script" ||
+    request.destination === "style"
+  ) {
     event.respondWith(networkFirst(request));
   } else {
     event.respondWith(staleWhileRevalidate(event));
   }
 });
+
+function isCacheableResponse(response) {
+  return response.status === 200 && response.type === "basic";
+}
 
 async function staleWhileRevalidate(event) {
   const { request } = event;
@@ -78,7 +89,7 @@ async function staleWhileRevalidate(event) {
   const cached = await cache.match(request);
 
   const fetchPromise = fetch(request).then(async (response) => {
-    if (response.ok) {
+    if (isCacheableResponse(response)) {
       try {
         await cache.put(request, response.clone());
       } catch (_) {}
@@ -105,15 +116,17 @@ async function networkFirst(request) {
 
   try {
     const response = await fetch(request);
-    if (response.ok) {
+    if (isCacheableResponse(response)) {
       await cache.put(cacheKey, response.clone());
     }
     return response;
   } catch {
     const cached = await cache.match(cacheKey);
     if (cached) return cached;
-    const offlineShell = await cache.match("/index.html");
-    if (offlineShell) return offlineShell;
+    if (request.mode === "navigate") {
+      const offlineShell = await cache.match("/index.html");
+      if (offlineShell) return offlineShell;
+    }
     return new Response("Offline", { status: 503 });
   }
 }
