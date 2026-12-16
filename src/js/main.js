@@ -986,4 +986,23 @@ function switchLocale(localeCode) {
 
 app.config.globalProperties.switchLocale = switchLocale;
 
-app.mount("#app");
+var gateQuery = window.matchMedia(MOBILE_GATE_QUERY);
+var appMounted = false;
+
+themeToggle.updateLogos();
+
+function mountAppOnce() {
+  if (appMounted) return;
+  app.mount("#app");
+  document.getElementById("app").removeAttribute("v-cloak");
+  appMounted = true;
+}
+
+if (!gateQuery.matches) mountAppOnce();
+
+function onGateChange(event) {
+  if (!event.matches) mountAppOnce();
+}
+
+if (gateQuery.addEventListener) gateQuery.addEventListener("change", onGateChange);
+else gateQuery.addListener(onGateChange);

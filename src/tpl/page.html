@@ -9,8 +9,12 @@
 	</head>
 
 	<body class="bg-pattern">
-		<main class="container" id="app">
+		<main class="container" id="app" v-cloak>
 			{{ template "content" . }}</main>
+		<div class="boot-spinner" aria-hidden="true">
+			<span class="boot-spinner-ring"></span>
+		</div>
+		{{ template "mobileGate" . }}
 		{{ template "footer" . }}
 	</body>
 

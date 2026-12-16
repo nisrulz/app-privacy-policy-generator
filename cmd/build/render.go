@@ -18,8 +18,15 @@ type pageData struct {
 	Gdpr        bool
 	ThemeToggle bool
 	Meta        pageMeta
+	Mobile      pageMobile
 	Alternates  []alternateLink
 	DefaultURL  string
+}
+
+type pageMobile struct {
+	Kicker   string
+	Headline string
+	Body     string
 }
 
 type alternateLink struct {
@@ -48,6 +55,13 @@ func localeURL(lang string) string {
 		return siteBaseURL + "/"
 	}
 	return siteBaseURL + "/" + lang + "/"
+}
+
+func localeOrKey(locale LocaleData, key string) string {
+	if value, ok := locale[key]; ok && value != "" {
+		return value
+	}
+	return key
 }
 
 func pageMetaFor(lang string, locale LocaleData) pageMeta {
@@ -117,11 +131,7 @@ func parsePageTemplates() (*template.Template, error) {
 	return tmpl, nil
 }
 
-func renderHTML(lang, outDir string, locale LocaleData) error {
-	tmpl, err := parsePageTemplates()
-	if err != nil {
-		return err
-	}
+func renderHTML(tmpl *template.Template, lang, outDir string, locale LocaleData) error {
 	alternates, err := alternateLinks()
 	if err != nil {
 		return err
@@ -134,8 +144,13 @@ func renderHTML(lang, outDir string, locale LocaleData) error {
 		Gdpr:        true,
 		ThemeToggle: true,
 		Meta:        pageMetaFor(lang, locale),
-		Alternates:  alternates,
-		DefaultURL:  localeURL("en"),
+		Mobile: pageMobile{
+			Kicker:   localeOrKey(locale, "mobile.kicker"),
+			Headline: localeOrKey(locale, "mobile.headline"),
+			Body:     localeOrKey(locale, "mobile.body"),
+		},
+		Alternates: alternates,
+		DefaultURL: localeURL("en"),
 	}
 
 	var buf bytes.Buffer

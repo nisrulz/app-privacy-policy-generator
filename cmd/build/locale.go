@@ -94,16 +94,21 @@ func buildLocalesRegistry() error {
 }
 
 func buildLocales(langs []string) error {
+	tmpl, err := parsePageTemplates()
+	if err != nil {
+		return err
+	}
+
 	for _, lang := range langs {
 		lang = strings.TrimSpace(lang)
-		if err := buildSingleLocale(lang); err != nil {
+		if err := buildSingleLocale(tmpl, lang); err != nil {
 			return fmt.Errorf("build locale %s: %w", lang, err)
 		}
 	}
 	return nil
 }
 
-func buildSingleLocale(lang string) error {
+func buildSingleLocale(tmpl *template.Template, lang string) error {
 	outDir := outputDirFor(lang)
 
 	if err := ensureDir(outDir); err != nil {
@@ -131,7 +136,7 @@ func buildSingleLocale(lang string) error {
 		return fmt.Errorf("write locale js for %s: %w", lang, err)
 	}
 
-	if err := renderHTML(lang, outDir, locale); err != nil {
+	if err := renderHTML(tmpl, lang, outDir, locale); err != nil {
 		return fmt.Errorf("render %s: %w", lang, err)
 	}
 
