@@ -1,5 +1,5 @@
 import { test, expect, type Page } from '@playwright/test';
-import { gotoApp, clickStart, clickSideStep, expectStep } from './helpers';
+import { gotoApp, clickStart, clickNext, clickSideStep, expectStep } from './helpers';
 
 async function fillStep2(page: Page) {
   await page.locator('#appName').fill('Persisted App');
@@ -40,6 +40,36 @@ test.describe('Wizard state persistence', () => {
     await clickStart(page);
     await expectStep(page, 2);
     await expect(page.locator('#appName')).toHaveValue('Persisted App');
+  });
+
+  test('restores the next visible step when the saved step is skipped', async ({ page }) => {
+    await gotoApp(page);
+    await clickStart(page);
+    await expectStep(page, 2);
+    await page.locator('#appName').fill('Persisted App');
+    await page.locator('#appContact').fill('persist@example.com');
+    await page.locator('input[type="radio"][value="2"]').check();
+    await expect
+      .poll(() => page.evaluate(() => sessionStorage.getItem('appPrivacyPolicyState') || ''))
+      .toContain('"typeOfPolicyInt":2');
+    await clickNext(page);
+    await expectStep(page, 3);
+    await clickNext(page);
+    await expectStep(page, 4);
+    await clickNext(page);
+    await expectStep(page, 6);
+
+    await page.evaluate(() => {
+      const key = 'appPrivacyPolicyStep';
+      const raw = sessionStorage.getItem(key);
+      const envelope = raw ? JSON.parse(raw) : { savedAt: Date.now(), payload: 5 };
+      envelope.payload = 5;
+      envelope.savedAt = Date.now();
+      sessionStorage.setItem(key, JSON.stringify(envelope));
+    });
+
+    await page.reload();
+    await expectStep(page, 6);
   });
 
   test('discards saved input after the expiry window', async ({ page }) => {

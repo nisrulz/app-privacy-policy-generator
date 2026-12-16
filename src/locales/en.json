@@ -135,8 +135,6 @@
   "wizard.step9.readFaq": "Read FAQ",
   "wizard.step9.disclaimerNote": "The accuracy of the generated privacy policy and terms & conditions on this website is not legally binding. Use at your own risk.",
   "wizard.step9.readDisclaimer": "Read the full Disclaimer here",
-  "wizard.step9.next": "Next",
-  "wizard.step9.previous": "Previous",
   "wizard.step9.privacyPolicy": "Privacy Policy",
   "wizard.step9.docDesc": "Preview, copy, or download the generated document.",
   "wizard.step9.termsConditions": "Terms & Conditions",

@@ -1,6 +1,5 @@
 {{ define "wizardStep8" }}
 <section class="wizard-step" id="step-8" v-if="wizardStep==8">
-	<wizard-side-nav :current="wizardStep" :steps="visibleSteps" @navigate="goToStep"></wizard-side-nav>
 	<div class="wizard-main">
 		<div class="wizard-scroll wizard-scroll--fixed">
 			<h2 class="wizard-title">[[ translate('wizard.step8.title') ]]</h2>
@@ -25,7 +24,7 @@
 				</div>
 			</div>
 		</div>
-		<wizard-dock :value="88">
+		<wizard-dock :value="progress">
 			<button type="button" class="card-footer-item" @click="nextStep" :disabled="!canAdvance">[[
 				translate('wizard.step8.next') ]]
 			</button>

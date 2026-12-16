@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import { gotoApp, clickStart, clickNext, expectStep, fillStep2, completeWizard } from './helpers';
+import { gotoApp, clickStart, clickNext, expectStep, fillStep2, completeWizard, completeWizardNoTracking } from './helpers';
 
 test.describe('Progress Bar', () => {
   test('step 2 shows progress bar', async ({ page }) => {
@@ -42,5 +42,13 @@ test.describe('Progress Bar', () => {
 
     const progress = page.locator('#step-9 progress.progress');
     await expect(progress).toHaveClass(/is-primary/);
+  });
+
+  test('progress bar reaches 100 for No Tracking on step 9', async ({ page }) => {
+    await completeWizardNoTracking(page);
+
+    const progress = page.locator('#step-9 progress.progress');
+    await expect(progress).toBeVisible();
+    expect(Number(await progress.getAttribute('value'))).toBe(100);
   });
 });

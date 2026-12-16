@@ -68,11 +68,20 @@ var GDPR_POLICY = 3;
 var ALLOWED_POLICY_TYPES = [SIMPLE_POLICY, NO_TRACKING_POLICY, GDPR_POLICY];
 var MIN_AGE_OF_CONSENT = 13;
 var MAX_AGE_OF_CONSENT = 18;
-var LAST_STEP = 9;
-var DATA_STEP = 5;
-var THIRD_PARTY_STEP = 8;
-var NO_TRACKING_SKIPPED_STEPS = [DATA_STEP, THIRD_PARTY_STEP];
-var REQUIRED_STEPS = [2, 3, 6, 7];
+var STEPS = {
+  START: 1,
+  BASICS: 2,
+  POLICY_DETAILS: 3,
+  APP_TYPE: 4,
+  DATA: 5,
+  PLATFORMS: 6,
+  OWNER: 7,
+  SERVICES: 8,
+  EXPORT: 9,
+};
+var LAST_STEP = STEPS.EXPORT;
+var NO_TRACKING_SKIPPED_STEPS = [STEPS.DATA, STEPS.SERVICES];
+var REQUIRED_STEPS = [STEPS.BASICS, STEPS.POLICY_DETAILS, STEPS.PLATFORMS, STEPS.OWNER];
 
 function isValidAge(value) {
   return (
@@ -209,7 +218,7 @@ function resetApp() {
   if (!window.confirm(translate("misc.startOverConfirm"))) return;
   clearPersisted(PERSIST_KEY);
   clearPersisted(STEP_KEY);
-  savePersisted(STEP_KEY, 2);
+  savePersisted(STEP_KEY, STEPS.BASICS);
   window.location.reload();
 }
 
@@ -308,22 +317,27 @@ function shouldSkipStep(step, state) {
 }
 
 function nextVisibleStep(step, state) {
-  var target = step;
-  while (target < LAST_STEP && shouldSkipStep(target, state)) target += 1;
-  return target;
+  for (var target = step; target <= LAST_STEP; target += 1) {
+    if (!shouldSkipStep(target, state)) return target;
+  }
+  return LAST_STEP;
 }
 
 function previousVisibleStep(step, state) {
-  var target = step;
-  while (target > 1 && shouldSkipStep(target, state)) target -= 1;
-  return target;
+  for (var target = step; target >= STEPS.START; target -= 1) {
+    if (!shouldSkipStep(target, state)) return target;
+  }
+  return STEPS.START;
+}
+
+function resolveVisibleStep(step, state) {
+  return shouldSkipStep(step, state) ? nextVisibleStep(step, state) : step;
 }
 
 function restoredStep(state) {
   var saved = Number(readPersisted(STEP_KEY));
-  if (!Number.isInteger(saved) || saved < 1 || saved > LAST_STEP) return 1;
-  if (shouldSkipStep(saved, state)) return nextVisibleStep(saved, state);
-  return saved;
+  if (!Number.isInteger(saved) || saved < STEPS.START || saved > LAST_STEP) return STEPS.START;
+  return resolveVisibleStep(saved, state);
 }
 
 function useWizard(state) {
@@ -331,7 +345,6 @@ function useWizard(state) {
 
   var wizard = reactive({
     wizardStep: restoredStep(state),
-    totalWizardSteps: 9,
     contentRenderType: 1,
     exportFormat: "",
     deviceType: "",
@@ -395,11 +408,19 @@ function useWizard(state) {
   });
   wizard.visibleSteps = computed(function () {
     var steps = [];
-    for (var step = 1; step <= LAST_STEP; step++) {
+    for (var step = STEPS.START; step <= LAST_STEP; step++) {
       if (shouldSkipStep(step, state)) continue;
       steps.push({ n: step, key: "wizard.step" + step + ".title" });
     }
     return steps;
+  });
+  wizard.progress = computed(function () {
+    var steps = wizard.visibleSteps;
+    var index = steps.findIndex(function (item) {
+      return item.n === wizard.wizardStep;
+    });
+    if (index === -1) return 0;
+    return Math.round(((index + 1) / steps.length) * 100);
   });
 
   wizard.preview = function () {
@@ -412,14 +433,14 @@ function useWizard(state) {
   };
 
   wizard.prevStep = function () {
-    if (wizard.wizardStep <= 1) return;
+    if (wizard.wizardStep <= STEPS.START) return;
     wizard.wizardStep = previousVisibleStep(wizard.wizardStep - 1, state);
   };
 
   wizard.canGoToStep = function (step) {
-    var target = Number(step);
-    if (!Number.isInteger(target) || target < 1 || target > LAST_STEP) return false;
-    if (shouldSkipStep(target, state)) target = nextVisibleStep(target, state);
+    var raw = Number(step);
+    if (!Number.isInteger(raw) || raw < STEPS.START || raw > LAST_STEP) return false;
+    var target = resolveVisibleStep(raw, state);
     if (target <= wizard.wizardStep) return true;
     if (!wizard.canAdvance) return false;
     return REQUIRED_STEPS.every(function (required) {
@@ -428,10 +449,9 @@ function useWizard(state) {
   };
 
   wizard.goToStep = function (step) {
-    var target = Number(step);
-    if (!wizard.canGoToStep(target)) return;
-    if (shouldSkipStep(target, state)) target = nextVisibleStep(target, state);
-    wizard.wizardStep = target;
+    var raw = Number(step);
+    if (!wizard.canGoToStep(raw)) return;
+    wizard.wizardStep = resolveVisibleStep(raw, state);
   };
 
   wizard.isAppOpenSource = function () {
@@ -455,13 +475,13 @@ function useWizard(state) {
 
   wizard.isStepValid = function (step) {
     switch (step) {
-      case 2:
+      case STEPS.BASICS:
         return wizard.isNonEmpty(state.appName) && wizard.isEmailValid(state.appContact);
-      case 3:
+      case STEPS.POLICY_DETAILS:
         return isPolicyDetailsStepValid();
-      case 6:
+      case STEPS.PLATFORMS:
         return hasSelectedPlatform();
-      case 7:
+      case STEPS.OWNER:
         return isDeveloperStepValid();
       default:
         return true;
@@ -470,9 +490,9 @@ function useWizard(state) {
 
   function isPolicyDetailsStepValid() {
     return (
-      (state.typeOfPolicyInt !== GDPR_POLICY || wizard.isNonEmpty(state.businessAddress)) &&
-      wizard.isDateValid(state.effectiveFromDate) &&
-      wizard.isAgeValid(state.ageOfDigitalConsent)
+      !wizard.isBusinessAddressInvalid &&
+      !wizard.isEffectiveDateInvalid &&
+      !wizard.isAgeInvalid
     );
   }
 
@@ -942,7 +962,7 @@ function registerWizardComponents(app) {
       '    <img src="/images/app_graphics/girl_img.png" :data-theme-logo="true" alt="">',
       '  </div>',
       '  <nav class="wizard-side-nav">',
-      '    <button v-for="s in steps" :key="s.n" type="button" class="wizard-side-item"',
+      '    <button v-for="s in steps" :key="s.n" :data-step="s.n" type="button" class="wizard-side-item"',
       '      :class="s.n < current ? \'is-done\' : (s.n === current ? \'is-active\' : \'is-upcoming\')"',
       '      :disabled="!canGoToStep(s.n)"',
       '      @click="$emit(\'navigate\', s.n)">',

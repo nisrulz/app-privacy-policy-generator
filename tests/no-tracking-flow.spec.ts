@@ -47,7 +47,51 @@ test.describe('No Tracking Flow', () => {
     await expectStep(page, 9);
     await expect(page.locator('#step-8')).not.toBeVisible();
 
-    await clickSideStep(page, 6);
+    await clickSideStep(page, 7);
+    await expectStep(page, 7);
+  });
+
+  test('No Tracking hides skipped steps in the sidebar', async ({ page }) => {
+    await gotoApp(page);
+    await clickStart(page);
+    await expectStep(page, 2);
+
+    await page.locator('#appName').fill('Test App');
+    await page.locator('#appContact').fill('test@example.com');
+    await page.locator('input[type="radio"][value="2"]').check();
+
+    await expect(page.locator('.wizard-side-item')).toHaveCount(7);
+    await expect(page.locator('.wizard-side-item[data-step="5"]')).toHaveCount(0);
+    await expect(page.locator('.wizard-side-item[data-step="8"]')).toHaveCount(0);
+  });
+
+  test('No Tracking back navigation skips hidden steps', async ({ page }) => {
+    await gotoApp(page);
+    await clickStart(page);
+    await expectStep(page, 2);
+
+    await page.locator('#appName').fill('Test App');
+    await page.locator('#appContact').fill('test@example.com');
+    await page.locator('input[type="radio"][value="2"]').check();
+    await clickNext(page);
+    await expectStep(page, 3);
+    await clickNext(page);
+    await expectStep(page, 4);
+    await clickNext(page);
+    await expectStep(page, 6);
+
+    await clickSideStep(page, 4);
+    await expectStep(page, 4);
+
+    await clickNext(page);
+    await expectStep(page, 6);
+    await clickNext(page);
+    await expectStep(page, 7);
+    await page.locator('#devName').fill('John Doe');
+    await clickNext(page);
+    await expectStep(page, 9);
+
+    await clickSideStep(page, 7);
     await expectStep(page, 7);
   });
 

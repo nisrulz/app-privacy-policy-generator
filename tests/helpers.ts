@@ -10,7 +10,7 @@ export async function clickNext(page: Page) {
 }
 
 export async function clickSideStep(page: Page, step: number) {
-  await page.locator(`.wizard-side-nav .wizard-side-item:nth-child(${step})`).click();
+  await page.locator(`.wizard-side-nav .wizard-side-item[data-step="${step}"]`).click();
 }
 
 export async function clickStart(page: Page) {
@@ -74,11 +74,8 @@ export async function completeWizard(page: Page) {
 }
 
 export async function completeWizardNoTracking(page: Page) {
-  await gotoApp(page);
-  await clickStart(page);
-  await expectStep(page, 2);
-  await page.locator('#appName').fill('Test App');
-  await page.locator('#appContact').fill('test@example.com');
+  await navigateToStep2(page);
+  await fillStep2(page);
   await page.locator('input[type="radio"][value="2"]').check();
   await clickNext(page);
   await expectStep(page, 3);
@@ -94,21 +91,7 @@ export async function completeWizardNoTracking(page: Page) {
 }
 
 export async function completeWizardCompany(page: Page) {
-  await gotoApp(page);
-  await clickStart(page);
-  await expectStep(page, 2);
-  await page.locator('#appName').fill('Test App');
-  await page.locator('#appContact').fill('test@example.com');
-  await clickNext(page);
-  await expectStep(page, 3);
-  await clickNext(page);
-  await expectStep(page, 4);
-  await clickNext(page);
-  await expectStep(page, 5);
-  await clickNext(page);
-  await expectStep(page, 6);
-  await clickNext(page);
-  await expectStep(page, 7);
+  await navigateToStep7(page);
   await page.locator('input[type="radio"][value="Company"]').check();
   await page.locator('#companyName').fill('Acme Corp');
   await clickNext(page);

@@ -2,14 +2,19 @@
 <div class="wizard-sheet">
 	{{ template "wizardTopbar" . }}
 	{{ template "wizardStep1" . }}
-	{{ template "wizardStep2" . }}
-	{{ template "wizardStep3" . }}
-	{{ template "wizardStep4" . }}
-	{{ template "wizardStep5" . }}
-	{{ template "wizardStep6" . }}
-	{{ template "wizardStep7" . }}
-	{{ template "wizardStep8" . }}
-	{{ template "wizardStep9" . }}
+	<div class="wizard-stage" v-if="wizardStep>1">
+		<wizard-side-nav :current="wizardStep" :steps="visibleSteps" @navigate="goToStep"></wizard-side-nav>
+		<div class="wizard-stage-body">
+			{{ template "wizardStep2" . }}
+			{{ template "wizardStep3" . }}
+			{{ template "wizardStep4" . }}
+			{{ template "wizardStep5" . }}
+			{{ template "wizardStep6" . }}
+			{{ template "wizardStep7" . }}
+			{{ template "wizardStep8" . }}
+			{{ template "wizardStep9" . }}
+		</div>
+	</div>
 </div>
 {{ template "privacyPolicies" . }}
 {{ template "tncs" . }}

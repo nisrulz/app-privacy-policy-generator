@@ -135,8 +135,6 @@
   "wizard.step9.readFaq": "FAQ lesen",
   "wizard.step9.disclaimerNote": "Die Richtigkeit der generierten Datenschutzerklärung und der AGB auf dieser Website ist rechtlich nicht bindend. Nutzung auf eigene Gefahr.",
   "wizard.step9.readDisclaimer": "Lies den vollständigen Haftungsausschluss hier",
-  "wizard.step9.next": "Weiter",
-  "wizard.step9.previous": "Zurück",
   "wizard.step9.privacyPolicy": "Datenschutzerklärung",
   "wizard.step9.docDesc": "Vorschau, Kopie oder Download des erstellten Dokuments.",
   "wizard.step9.termsConditions": "AGB",
