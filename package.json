@@ -9,6 +9,6 @@
     "url": "https://github.com/nisrulz/app-privacy-policy-generator"
   },
   "devDependencies": {
-    "@playwright/test": "^1.61.1"
+    "@playwright/test": "^1.66.0"
   }
 }
