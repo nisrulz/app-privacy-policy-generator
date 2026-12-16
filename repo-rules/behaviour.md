@@ -1,6 +1,6 @@
 # Behaviour notes
 
-- Validation: `wizard.isStepValid` checks steps 2, 3, 5, and 6. It covers the app name, email syntax, effective date, consent age 13-18, at least one platform, and the owner name. `generate()` re-runs the same checks.
+- Validation: `wizard.isStepValid` checks steps 2, 3, 6, and 7. It covers the app name, email syntax, effective date, consent age 13-18, at least one platform, and the owner name. `generate()` re-runs the same checks.
 - Export: `getHtml` and `getMarkdown` fill a text area. HTML export is pretty-printed with indented block elements. Markdown export uses headings, clean list markers, and normalized spacing. The icon-only copy action shows a temporary toast through `exportStatus`. Markdown conversion loads on demand.
 - Persistence: the wizard input and current step are saved to `sessionStorage` under `appPrivacyPolicyState` and `appPrivacyPolicyStep`. Each value is an envelope with a `savedAt` time. Saved input expires after 24 hours. Malformed or expired envelopes are cleared. Restored fields are validated by type before use. Both keys are restored after a reload or locale switch. Start over clears both keys. Derived text is recalculated in `generate()`.
 - Modals: each dialog has `role="dialog"`, `aria-modal="true"`, and a labelled title. Escape closes it, Tab stays inside it through `dialogA11y.trapTabKey`, and focus returns to the trigger. An open dialog adds `has-open-modal` to `<body>` to lock scrolling. The reviews welcome dialog uses the same helper.
@@ -10,4 +10,4 @@
 - Reviews: the page normalizes JSON records, checks `response.ok`, and sanitizes review markup before rendering. The sanitizer uses a tag allowlist, strips all attributes, allows only HTTP and HTTPS links with `noopener noreferrer`, and allows only same-origin images under `/downloaded_images/` with safe extensions.
 - Locale switching: `switchLocale` accepts only locale codes that match `^[a-z]{2}(?:-[A-Za-z]{2})?$` and exist in the locale registry.
 - `public/sw.js`: cache name `app-privacy-policy-v11`. Navigation, scripts, and styles use network-first with a cache fallback for offline. Other same-origin assets, including `/reviews-data.json`, use stale-while-revalidate. The precache holds the app shell only. Only complete same-origin 200 responses are cached.
-- No Tracking skips wizard step 7 (third-party services) and hides the Services entry in the step sidebar.
+- No Tracking skips the Data step (5) and the Services step (8) and hides both entries in the step sidebar.

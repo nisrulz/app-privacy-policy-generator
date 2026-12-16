@@ -11,6 +11,7 @@ test.describe('Special characters in form inputs', () => {
     await clickNext(page);
     await clickNext(page);
     await clickNext(page);
+    await clickNext(page);
     await page.locator('#devName').fill(payload);
     await clickNext(page);
     await clickNext(page);
@@ -45,11 +46,13 @@ test.describe('Special characters in form inputs', () => {
     await expectStep(page, 5);
     await clickNext(page);
     await expectStep(page, 6);
-    await page.locator('#devName').fill('John Doe');
     await clickNext(page);
     await expectStep(page, 7);
+    await page.locator('#devName').fill('John Doe');
     await clickNext(page);
     await expectStep(page, 8);
+    await clickNext(page);
+    await expectStep(page, 9);
 
     await page.locator('button.wizard-doc-card').filter({ hasText: 'Privacy Policy' }).click();
     await page.waitForTimeout(500);
@@ -70,11 +73,13 @@ test.describe('Special characters in form inputs', () => {
     await expectStep(page, 5);
     await clickNext(page);
     await expectStep(page, 6);
-    await page.locator('#devName').fill('Dev "Script" & Co');
     await clickNext(page);
     await expectStep(page, 7);
+    await page.locator('#devName').fill('Dev "Script" & Co');
     await clickNext(page);
     await expectStep(page, 8);
+    await clickNext(page);
+    await expectStep(page, 9);
 
     await page.locator('button.wizard-doc-card').filter({ hasText: 'Privacy Policy' }).click();
     await page.waitForTimeout(500);
@@ -95,11 +100,13 @@ test.describe('Special characters in form inputs', () => {
     await expectStep(page, 5);
     await clickNext(page);
     await expectStep(page, 6);
-    await page.locator('#devName').fill('John Doe');
     await clickNext(page);
     await expectStep(page, 7);
+    await page.locator('#devName').fill('John Doe');
     await clickNext(page);
     await expectStep(page, 8);
+    await clickNext(page);
+    await expectStep(page, 9);
 
     await page.locator('button.wizard-doc-card').filter({ hasText: 'Privacy Policy' }).click();
     await page.waitForTimeout(500);
@@ -121,11 +128,13 @@ test.describe('Special characters in form inputs', () => {
     await expectStep(page, 5);
     await clickNext(page);
     await expectStep(page, 6);
-    await page.locator('#devName').fill('John Doe');
     await clickNext(page);
     await expectStep(page, 7);
+    await page.locator('#devName').fill('John Doe');
     await clickNext(page);
     await expectStep(page, 8);
+    await clickNext(page);
+    await expectStep(page, 9);
 
     await page.locator('button.wizard-doc-card').filter({ hasText: 'Privacy Policy' }).click();
     await page.waitForTimeout(500);

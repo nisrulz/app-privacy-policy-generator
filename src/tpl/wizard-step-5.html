@@ -1,38 +1,28 @@
 {{ define "wizardStep5" }}
 <section class="wizard-step" id="step-5" v-if="wizardStep==5">
-	<wizard-side-nav :current="5" :forward-locked="!canAdvance" :skip-services="typeOfPolicyInt === 2" @navigate="goToStep"></wizard-side-nav>
+	<wizard-side-nav :current="wizardStep" :steps="visibleSteps" @navigate="goToStep"></wizard-side-nav>
 	<div class="wizard-main">
 		<div class="wizard-scroll">
 			<h2 class="wizard-title">[[ translate('wizard.step5.title') ]]</h2>
+			<p class="wizard-subtitle wizard-heading-help">[[ translate('wizard.step5.subtitle') ]]</p>
 			<div class="control">
 				<div class="wizard-choices">
-					<wizard-check-card v-model="platforms.Android" input-id="platform-android"
-						:aria-invalid="!isStepValid(5)" aria-describedby="platform-error">[[
-						translate('wizard.step5.android') ]]
+					<wizard-check-card v-model="isLocationTracked" input-id="locationcheckbox"><strong>[[
+							translate('wizard.step5.locationTracked') ]]
+						</strong>
 					</wizard-check-card>
-					<wizard-check-card v-model="platforms.iOS" input-id="platform-ios"
-						:aria-invalid="!isStepValid(5)" aria-describedby="platform-error">[[
-						translate('wizard.step5.ios') ]]
+					<wizard-check-card v-model="isAIUsed" input-id="aicheckbox"><strong>[[
+							translate('wizard.step5.aiUsed') ]]
+						</strong>
 					</wizard-check-card>
-					<wizard-check-card v-model="platforms.KaiOS" input-id="platform-kaios"
-						:aria-invalid="!isStepValid(5)" aria-describedby="platform-error">[[
-						translate('wizard.step5.kaios') ]]
-					</wizard-check-card>
-					<wizard-check-card v-model="platforms.Windows" input-id="platform-windows"
-						:aria-invalid="!isStepValid(5)" aria-describedby="platform-error">[[
-						translate('wizard.step5.windows') ]]
-					</wizard-check-card>
-					<wizard-check-card v-model="platforms.Web" input-id="platform-web"
-						:aria-invalid="!isStepValid(5)" aria-describedby="platform-error">[[
-						translate('wizard.step5.web') ]]
+					<wizard-check-card v-model="hasDataDeletion" input-id="datadeletioncheckbox"><strong>[[
+							translate('wizard.step5.dataDeletion') ]]
+						</strong>
 					</wizard-check-card>
 				</div>
-				<p class="help is-danger" id="platform-error" v-show="!isStepValid(5)">[[
-					translate('wizard.step5.platformRequired') ]]
-				</p>
 			</div>
 		</div>
-		<wizard-dock :value="56">
+		<wizard-dock :value="52">
 			<button type="button" class="card-footer-item" @click="nextStep" :disabled="!canAdvance">[[
 				translate('wizard.step5.next') ]]
 			</button>

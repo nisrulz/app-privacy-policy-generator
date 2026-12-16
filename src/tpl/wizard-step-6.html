@@ -1,57 +1,39 @@
 {{ define "wizardStep6" }}
 <section class="wizard-step" id="step-6" v-if="wizardStep==6">
-	<wizard-side-nav :current="6" :forward-locked="!canAdvance" :skip-services="typeOfPolicyInt === 2" @navigate="goToStep"></wizard-side-nav>
+	<wizard-side-nav :current="wizardStep" :steps="visibleSteps" @navigate="goToStep"></wizard-side-nav>
 	<div class="wizard-main">
 		<div class="wizard-scroll">
 			<h2 class="wizard-title">[[ translate('wizard.step6.title') ]]</h2>
+			<p class="wizard-subtitle wizard-heading-help">[[ translate('wizard.step6.subtitle') ]]</p>
 			<div class="control">
 				<div class="wizard-choices">
-					<wizard-choice-card v-model="typeOfDev" value="Individual">[[
-						translate('wizard.step6.individual') ]]
-					</wizard-choice-card>
-					<wizard-choice-card v-model="typeOfDev" value="Company">[[
-						translate('wizard.step6.company') ]]
-					</wizard-choice-card>
+					<wizard-check-card v-model="platforms.Android" input-id="platform-android"
+						:aria-invalid="isPlatformMissing" aria-describedby="platform-error">[[
+						translate('wizard.step6.android') ]]
+					</wizard-check-card>
+					<wizard-check-card v-model="platforms.iOS" input-id="platform-ios"
+						:aria-invalid="isPlatformMissing" aria-describedby="platform-error">[[
+						translate('wizard.step6.ios') ]]
+					</wizard-check-card>
+					<wizard-check-card v-model="platforms.KaiOS" input-id="platform-kaios"
+						:aria-invalid="isPlatformMissing" aria-describedby="platform-error">[[
+						translate('wizard.step6.kaios') ]]
+					</wizard-check-card>
+					<wizard-check-card v-model="platforms.Windows" input-id="platform-windows"
+						:aria-invalid="isPlatformMissing" aria-describedby="platform-error">[[
+						translate('wizard.step6.windows') ]]
+					</wizard-check-card>
+					<wizard-check-card v-model="platforms.Web" input-id="platform-web"
+						:aria-invalid="isPlatformMissing" aria-describedby="platform-error">[[
+						translate('wizard.step6.web') ]]
+					</wizard-check-card>
 				</div>
-			</div>
-			<div class="control" v-if="typeOfDev=='Company'">
-				<div class="field"><label class="label" for="companyName">[[ translate('wizard.step6.companyName')
-						]]
-					</label>
-					<div class="control">
-						<input class="input" id="companyName"
-							v-bind:class="{ 'is-danger': !isNonEmpty(companyName) }"
-							:aria-invalid="!isNonEmpty(companyName)" aria-describedby="companyName-error"
-							:placeholder="translate('wizard.step6.companyNamePlaceholder')" v-model="companyName"
-							required="" type="text">
-					</div>
-					<p class="help" id="companyName-error"
-						v-bind:class="{ 'is-danger': !isNonEmpty(companyName) }"
-						v-show="!isNonEmpty(companyName)">[[
-						translate('wizard.step6.companyNameRequired') ]]
-					</p>
-				</div>
-			</div>
-			<div class="control" v-if="typeOfDev=='Individual'">
-				<div class="field"><label class="label" for="devName">[[ translate('wizard.step6.devName')
-						]]
-					</label>
-					<div class="control">
-						<input class="input" id="devName"
-							v-bind:class="{ 'is-danger': !isNonEmpty(devName) }"
-							:aria-invalid="!isNonEmpty(devName)" aria-describedby="devName-error"
-							:placeholder="translate('wizard.step6.devNamePlaceholder')" v-model="devName"
-							required="" type="text">
-					</div>
-					<p class="help" id="devName-error"
-						v-bind:class="{ 'is-danger': !isNonEmpty(devName) }"
-						v-show="!isNonEmpty(devName)">[[
-						translate('wizard.step6.devNameRequired') ]]
-					</p>
-				</div>
+				<p class="help is-danger" id="platform-error" v-show="isPlatformMissing">[[
+					translate('wizard.step6.platformRequired') ]]
+				</p>
 			</div>
 		</div>
-		<wizard-dock :value="70">
+		<wizard-dock :value="64">
 			<button type="button" class="card-footer-item" @click="nextStep" :disabled="!canAdvance">[[
 				translate('wizard.step6.next') ]]
 			</button>

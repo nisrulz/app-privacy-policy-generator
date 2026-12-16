@@ -86,8 +86,8 @@ along with this program.  If not, see
 <link rel="stylesheet" href="/css/vendor/bulma.min.css?v=3c1331086b9d37af">
 <link rel="preload" as="image" href="/images/app_graphics/girl_img.png" media="(min-width: 1024px)" fetchpriority="high">
 <link rel="preload" as="script" href="/js/vendor/vue.global.prod.js?v=fc75657124c97f32" media="(min-width: 1024px)">
-<link rel="preload" as="script" href="/js/main.min.js?v=63371f3109c60f53" media="(min-width: 1024px)">
-<link rel="stylesheet" href="/css/style.min.css?v=cf74af95de055303">
+<link rel="preload" as="script" href="/js/main.min.js?v=891857355971a9f6" media="(min-width: 1024px)">
+<link rel="stylesheet" href="/css/style.min.css?v=8f8d5e8b449e006d">
 
 
 	</head>
@@ -153,10 +153,11 @@ along with this program.  If not, see
 
 	
 <section class="wizard-step" id="step-2" v-if="wizardStep==2">
-	<wizard-side-nav :current="2" :forward-locked="!canAdvance" :skip-services="typeOfPolicyInt === 2" @navigate="goToStep"></wizard-side-nav>
+	<wizard-side-nav :current="wizardStep" :steps="visibleSteps" @navigate="goToStep"></wizard-side-nav>
 	<div class="wizard-main">
 		<div class="wizard-scroll">
 			<h2 class="wizard-title">[[ translate('wizard.step2.title') ]]</h2>
+			<p class="wizard-subtitle wizard-heading-help">[[ translate('wizard.step2.subtitle') ]]</p>
 			<div class="control">
 				<p class="wizard-subtitle">[[ translate('wizard.step2.type') ]]</p>
 				<div class="wizard-choices">
@@ -172,60 +173,60 @@ along with this program.  If not, see
 						</wizard-choice-card>
 					
 				</div>
-				<p class="help has-text-grey" v-if="typeOfPolicyInt===1">[[ translate('wizard.step2.simpleHelp') ]]</p>
-				<p class="help has-text-grey" v-if="typeOfPolicyInt===2">[[ translate('wizard.step2.noTrackingHelp') ]]</p>
-				<p class="help has-text-grey" v-if="typeOfPolicyInt===3">[[ translate('wizard.step2.gdprHelp') ]]</p>
+				<p class="help has-text-grey">[[ policyTypeHelp ]]</p>
 			</div>
-			<div class="control">
-				<div class="field"><label class="label" for="appName">[[ translate('wizard.step2.appName')
-						]]
-					</label>
-					<div class="control">
-						<input class="input" id="appName" v-bind:class="{ 'is-danger': !isNonEmpty(appName) }"
-							:aria-invalid="!isNonEmpty(appName)" aria-describedby="appName-error"
-							:placeholder="translate('wizard.step2.appNamePlaceholder')" v-model="appName"
-							required="" type="text">
+			<div class="wizard-field-grid">
+				<div class="control">
+					<div class="field"><label class="label" for="appName">[[ translate('wizard.step2.appName')
+							]]
+						</label>
+						<div class="control">
+							<input class="input" id="appName" v-bind:class="{ 'is-danger': !isNonEmpty(appName) }"
+								:aria-invalid="!isNonEmpty(appName)" aria-describedby="appName-error"
+								:placeholder="translate('wizard.step2.appNamePlaceholder')" v-model="appName"
+								required="" type="text">
+						</div>
+						<p class="help has-text-grey" v-show="isNonEmpty(appName)">[[
+							translate('wizard.step2.appNameHelp') ]]
+						</p>
+						<p class="help" id="appName-error" v-bind:class="{ 'is-danger': !isNonEmpty(appName) }"
+							v-show="!isNonEmpty(appName)">[[ translate('wizard.step2.appNameRequired') ]]</p>
 					</div>
-					<p class="help has-text-grey" v-show="isNonEmpty(appName)">[[
-						translate('wizard.step2.appNameHelp') ]]
-					</p>
-					<p class="help" id="appName-error" v-bind:class="{ 'is-danger': !isNonEmpty(appName) }"
-						v-show="!isNonEmpty(appName)">[[ translate('wizard.step2.appNameRequired') ]]</p>
 				</div>
-			</div>
-			<div class="control">
-				<div class="field"><label class="label" for="appContact">[[ translate('wizard.step2.contactInfo')
-						]]
-					</label>
-					<div class="control">
-						<input class="input" id="appContact"
-							v-bind:class="{ 'is-danger': !isEmailValid(appContact) }"
-							:aria-invalid="!isEmailValid(appContact)" aria-describedby="appContact-required-error appContact-invalid-error"
-							:placeholder="translate('wizard.step2.contactPlaceholder')" v-model="appContact"
-							required="" type="email">
+				<div class="control">
+					<div class="field"><label class="label" for="appContact">[[ translate('wizard.step2.contactInfo')
+							]]
+						</label>
+						<div class="control">
+							<input class="input" id="appContact"
+								v-bind:class="{ 'is-danger': !isEmailValid(appContact) }"
+								:aria-invalid="!isEmailValid(appContact)" aria-describedby="appContact-required-error appContact-invalid-error"
+								:placeholder="translate('wizard.step2.contactPlaceholder')" v-model="appContact"
+								required="" type="email">
+						</div>
+						<p class="help has-text-grey" v-show="isEmailValid(appContact)">[[
+							translate('wizard.step2.contactHelp') ]]
+						</p>
+						<p class="help is-danger" id="appContact-required-error" v-show="!isNonEmpty(appContact)">[[
+							translate('wizard.step2.contactRequired') ]]
+						</p>
+						<p class="help is-danger" id="appContact-invalid-error"
+							v-show="isNonEmpty(appContact) &amp;&amp; !isEmailValid(appContact)">[[
+							translate('wizard.step2.contactInvalid') ]]
+						</p>
 					</div>
-					<p class="help has-text-grey" v-show="isEmailValid(appContact)">[[
-						translate('wizard.step2.contactHelp') ]]
-					</p>
-					<p class="help is-danger" id="appContact-required-error" v-show="!isNonEmpty(appContact)">[[
-						translate('wizard.step2.contactRequired') ]]
-					</p>
-					<p class="help is-danger" id="appContact-invalid-error"
-						v-show="isNonEmpty(appContact) &amp;&amp; !isEmailValid(appContact)">[[
-						translate('wizard.step2.contactInvalid') ]]
-					</p>
 				</div>
-			</div>
-			<div class="control" v-show="typeOfPolicyInt==3">
-				<div class="field"><label class="label" for="euRepresentative">[[
-						translate('wizard.step2.euRepresentative') ]]
-					</label>
-					<div class="control">
-						<input class="input" id="euRepresentative"
-							:placeholder="translate('wizard.step2.euRepresentativePlaceholder')"
-							v-model="euRepresentative" type="text">
+				<div class="control" v-show="isGdprPolicy">
+					<div class="field"><label class="label" for="euRepresentative">[[
+							translate('wizard.step2.euRepresentative') ]]
+						</label>
+						<div class="control">
+							<input class="input" id="euRepresentative"
+								:placeholder="translate('wizard.step2.euRepresentativePlaceholder')"
+								v-model="euRepresentative" type="text">
+						</div>
+						<p class="help has-text-grey">[[ translate('wizard.step2.euRepresentativeHelp') ]]</p>
 					</div>
-					<p class="help has-text-grey">[[ translate('wizard.step2.euRepresentativeHelp') ]]</p>
 				</div>
 			</div>
 		</div>
@@ -239,76 +240,81 @@ along with this program.  If not, see
 
 	
 <section class="wizard-step" id="step-3" v-if="wizardStep==3">
-	<wizard-side-nav :current="3" :forward-locked="!canAdvance" :skip-services="typeOfPolicyInt === 2" @navigate="goToStep"></wizard-side-nav>
+	<wizard-side-nav :current="wizardStep" :steps="visibleSteps" @navigate="goToStep"></wizard-side-nav>
 	<div class="wizard-main">
 		<div class="wizard-scroll">
 			<h2 class="wizard-title">[[ translate('wizard.step3.title') ]]</h2>
-			<div class="control" v-show="typeOfPolicyInt==3">
-				<div class="field"><label class="label" for="businessAddress">[[
-						translate('wizard.step3.businessAddress') ]]
-					</label>
-					<div class="control">
-						<input class="input" id="businessAddress"
-							v-bind:class="{ 'is-danger': (typeOfPolicyInt==3 &amp;&amp; businessAddress.length == 0) }"
-							:aria-invalid="typeOfPolicyInt==3 &amp;&amp; !isNonEmpty(businessAddress)"
-							aria-describedby="businessAddress-error"
-							:placeholder="translate('wizard.step3.businessAddressPlaceholder')"
-							v-model="businessAddress" type="text">
+			<p class="wizard-subtitle wizard-heading-help">[[ translate('wizard.step3.subtitle') ]]</p>
+			<div class="wizard-field-grid">
+				<div class="control is-full" v-show="isGdprPolicy">
+					<div class="field"><label class="label" for="businessAddress">[[
+							translate('wizard.step3.businessAddress') ]]
+						</label>
+						<div class="control">
+							<input class="input" id="businessAddress"
+								v-bind:class="{ 'is-danger': isBusinessAddressInvalid }"
+								:aria-invalid="isBusinessAddressInvalid"
+								aria-describedby="businessAddress-error"
+								:placeholder="translate('wizard.step3.businessAddressPlaceholder')"
+								v-model="businessAddress" type="text">
+						</div>
+						<p class="help has-text-grey" v-show="!isBusinessAddressInvalid">[[
+							translate('wizard.step3.businessAddressHelp') ]]
+						</p>
+						<p class="help is-danger" id="businessAddress-error"
+							v-show="isBusinessAddressInvalid">
+							[[ translate('wizard.step3.businessAddressRequired') ]]
+						</p>
 					</div>
-					<p class="help has-text-grey"
-						v-show="!(typeOfPolicyInt==3 &amp;&amp; businessAddress.length == 0)">[[
-						translate('wizard.step3.businessAddressHelp') ]]
-					</p>
-					<p class="help is-danger" id="businessAddress-error"
-						v-show="(typeOfPolicyInt==3 &amp;&amp; businessAddress.length == 0)">
-						[[ translate('wizard.step3.businessAddressRequired') ]]
-					</p>
 				</div>
-			</div>
-			<div class="control">
-				<div class="field"><label class="label" for="effectiveFromDate">[[
-						translate('wizard.step3.effectiveDate') ]]
-					</label>
-					<div class="control">
-						<input class="input is-primary" id="effectiveFromDate"
-							v-bind:class="{ 'is-danger': !isDateValid(effectiveFromDate) }"
-							:aria-invalid="!isDateValid(effectiveFromDate)" aria-describedby="effectiveFromDate-error"
-							v-model="effectiveFromDate" required="" type="date">
+				<div class="control">
+					<div class="field"><label class="label" for="effectiveFromDate">[[
+							translate('wizard.step3.effectiveDate') ]]
+						</label>
+						<div class="control">
+							<input class="input is-primary" id="effectiveFromDate"
+								v-bind:class="{ 'is-danger': isEffectiveDateInvalid }"
+								:aria-invalid="isEffectiveDateInvalid" aria-describedby="effectiveFromDate-error"
+								v-model="effectiveFromDate" required="" type="date">
+						</div>
+						<p class="help has-text-grey" v-show="!isEffectiveDateInvalid">[[
+							translate('wizard.step3.effectiveDateHelp') ]]
+						</p>
+						<p class="help is-danger" id="effectiveFromDate-error" v-show="isEffectiveDateInvalid">[[
+							translate('wizard.step3.effectiveDateRequired') ]]
+						</p>
 					</div>
-					<p class="help is-danger" id="effectiveFromDate-error" v-show="!isDateValid(effectiveFromDate)">[[
-						translate('wizard.step3.effectiveDateRequired') ]]
-					</p>
 				</div>
-			</div>
-			<div class="control" v-show="typeOfPolicyInt!=2">
-				<div class="field"><label class="label" for="pidInfoIn">[[ translate('wizard.step3.pidInfo')
-						]]
-					</label>
-					<div class="control">
-						<input class="input" id="pidInfoIn"
-							:placeholder="translate('wizard.step3.pidInfoPlaceholder')" v-model="pidInfoIn"
-							type="text">
+				<div class="control">
+					<div class="field"><label class="label" for="ageOfDigitalConsent">[[
+							translate('wizard.step3.ageOfConsent') ]]
+						</label>
+						<div class="control">
+							<input class="input" id="ageOfDigitalConsent"
+								v-bind:class="{ 'is-danger': isAgeInvalid }"
+								:aria-invalid="isAgeInvalid" aria-describedby="ageOfDigitalConsent-error"
+								:placeholder="translate('wizard.step3.ageOfConsentPlaceholder')"
+								v-model.number="ageOfDigitalConsent" type="number" min="13" max="18">
+						</div>
+						<p class="help has-text-grey" v-show="!isAgeInvalid">[[
+							translate('wizard.step3.ageOfConsentHelp') ]]
+						</p>
+						<p class="help is-danger" id="ageOfDigitalConsent-error" v-show="isAgeInvalid">[[
+							translate('wizard.step3.ageOfConsentInvalid') ]]
+						</p>
 					</div>
-					<p class="help has-text-grey">[[ translate('wizard.step3.pidInfoHelp') ]]</p>
 				</div>
-			</div>
-			<div class="control">
-				<div class="field"><label class="label" for="ageOfDigitalConsent">[[
-						translate('wizard.step3.ageOfConsent') ]]
-					</label>
-					<div class="control">
-						<input class="input" id="ageOfDigitalConsent"
-							v-bind:class="{ 'is-danger': !isAgeValid(ageOfDigitalConsent) }"
-							:aria-invalid="!isAgeValid(ageOfDigitalConsent)" aria-describedby="ageOfDigitalConsent-error"
-							:placeholder="translate('wizard.step3.ageOfConsentPlaceholder')"
-							v-model.number="ageOfDigitalConsent" type="number" min="13" max="18">
+				<div class="control is-full" v-show="showPidInfo">
+					<div class="field"><label class="label" for="pidInfoIn">[[ translate('wizard.step3.pidInfo')
+							]]
+						</label>
+						<div class="control">
+							<input class="input" id="pidInfoIn"
+								:placeholder="translate('wizard.step3.pidInfoPlaceholder')" v-model="pidInfoIn"
+								type="text">
+						</div>
+						<p class="help has-text-grey">[[ translate('wizard.step3.pidInfoHelp') ]]</p>
 					</div>
-					<p class="help has-text-grey" v-show="isAgeValid(ageOfDigitalConsent)">[[
-						translate('wizard.step3.ageOfConsentHelp') ]]
-					</p>
-					<p class="help is-danger" id="ageOfDigitalConsent-error" v-show="!isAgeValid(ageOfDigitalConsent)">[[
-						translate('wizard.step3.ageOfConsentInvalid') ]]
-					</p>
 				</div>
 			</div>
 		</div>
@@ -322,10 +328,11 @@ along with this program.  If not, see
 
 	
 <section class="wizard-step" id="step-4" v-if="wizardStep==4">
-	<wizard-side-nav :current="4" :forward-locked="!canAdvance" :skip-services="typeOfPolicyInt === 2" @navigate="goToStep"></wizard-side-nav>
+	<wizard-side-nav :current="wizardStep" :steps="visibleSteps" @navigate="goToStep"></wizard-side-nav>
 	<div class="wizard-main">
 		<div class="wizard-scroll">
 			<h2 class="wizard-title">[[ translate('wizard.step4.title') ]]</h2>
+			<p class="wizard-subtitle wizard-heading-help">[[ translate('wizard.step4.subtitle') ]]</p>
 			<div class="control">
 				<div class="wizard-choices">
 					<wizard-choice-card v-model="typeOfApp" value="Free">[[
@@ -345,21 +352,8 @@ along with this program.  If not, see
 					</wizard-choice-card>
 				</div>
 			</div>
-			<div class="control" v-show="typeOfPolicyInt!=2">
-				<div class="wizard-choices">
-					<wizard-check-card v-model="isLocationTracked" input-id="locationcheckbox"><span
-							class="checkbox-logo">📍</span><strong>[[ translate('wizard.step4.locationTracked') ]]</strong>
-					</wizard-check-card>
-					<wizard-check-card v-model="isAIUsed" input-id="aicheckbox"><span
-							class="checkbox-logo">🤖</span><strong>[[ translate('wizard.step4.aiUsed') ]]</strong>
-					</wizard-check-card>
-					<wizard-check-card v-model="hasDataDeletion" input-id="datadeletioncheckbox"><span
-							class="checkbox-logo">🗑️</span><strong>[[ translate('wizard.step4.dataDeletion') ]]</strong>
-					</wizard-check-card>
-				</div>
-			</div>
 		</div>
-		<wizard-dock :value="42">
+		<wizard-dock :value="40">
 			<button type="button" class="card-footer-item" @click="nextStep" :disabled="!canAdvance">[[
 				translate('wizard.step4.next') ]]
 			</button>
@@ -369,39 +363,29 @@ along with this program.  If not, see
 
 	
 <section class="wizard-step" id="step-5" v-if="wizardStep==5">
-	<wizard-side-nav :current="5" :forward-locked="!canAdvance" :skip-services="typeOfPolicyInt === 2" @navigate="goToStep"></wizard-side-nav>
+	<wizard-side-nav :current="wizardStep" :steps="visibleSteps" @navigate="goToStep"></wizard-side-nav>
 	<div class="wizard-main">
 		<div class="wizard-scroll">
 			<h2 class="wizard-title">[[ translate('wizard.step5.title') ]]</h2>
+			<p class="wizard-subtitle wizard-heading-help">[[ translate('wizard.step5.subtitle') ]]</p>
 			<div class="control">
 				<div class="wizard-choices">
-					<wizard-check-card v-model="platforms.Android" input-id="platform-android"
-						:aria-invalid="!isStepValid(5)" aria-describedby="platform-error">[[
-						translate('wizard.step5.android') ]]
+					<wizard-check-card v-model="isLocationTracked" input-id="locationcheckbox"><strong>[[
+							translate('wizard.step5.locationTracked') ]]
+						</strong>
 					</wizard-check-card>
-					<wizard-check-card v-model="platforms.iOS" input-id="platform-ios"
-						:aria-invalid="!isStepValid(5)" aria-describedby="platform-error">[[
-						translate('wizard.step5.ios') ]]
+					<wizard-check-card v-model="isAIUsed" input-id="aicheckbox"><strong>[[
+							translate('wizard.step5.aiUsed') ]]
+						</strong>
 					</wizard-check-card>
-					<wizard-check-card v-model="platforms.KaiOS" input-id="platform-kaios"
-						:aria-invalid="!isStepValid(5)" aria-describedby="platform-error">[[
-						translate('wizard.step5.kaios') ]]
-					</wizard-check-card>
-					<wizard-check-card v-model="platforms.Windows" input-id="platform-windows"
-						:aria-invalid="!isStepValid(5)" aria-describedby="platform-error">[[
-						translate('wizard.step5.windows') ]]
-					</wizard-check-card>
-					<wizard-check-card v-model="platforms.Web" input-id="platform-web"
-						:aria-invalid="!isStepValid(5)" aria-describedby="platform-error">[[
-						translate('wizard.step5.web') ]]
+					<wizard-check-card v-model="hasDataDeletion" input-id="datadeletioncheckbox"><strong>[[
+							translate('wizard.step5.dataDeletion') ]]
+						</strong>
 					</wizard-check-card>
 				</div>
-				<p class="help is-danger" id="platform-error" v-show="!isStepValid(5)">[[
-					translate('wizard.step5.platformRequired') ]]
-				</p>
 			</div>
 		</div>
-		<wizard-dock :value="56">
+		<wizard-dock :value="52">
 			<button type="button" class="card-footer-item" @click="nextStep" :disabled="!canAdvance">[[
 				translate('wizard.step5.next') ]]
 			</button>
@@ -411,58 +395,40 @@ along with this program.  If not, see
 
 	
 <section class="wizard-step" id="step-6" v-if="wizardStep==6">
-	<wizard-side-nav :current="6" :forward-locked="!canAdvance" :skip-services="typeOfPolicyInt === 2" @navigate="goToStep"></wizard-side-nav>
+	<wizard-side-nav :current="wizardStep" :steps="visibleSteps" @navigate="goToStep"></wizard-side-nav>
 	<div class="wizard-main">
 		<div class="wizard-scroll">
 			<h2 class="wizard-title">[[ translate('wizard.step6.title') ]]</h2>
+			<p class="wizard-subtitle wizard-heading-help">[[ translate('wizard.step6.subtitle') ]]</p>
 			<div class="control">
 				<div class="wizard-choices">
-					<wizard-choice-card v-model="typeOfDev" value="Individual">[[
-						translate('wizard.step6.individual') ]]
-					</wizard-choice-card>
-					<wizard-choice-card v-model="typeOfDev" value="Company">[[
-						translate('wizard.step6.company') ]]
-					</wizard-choice-card>
+					<wizard-check-card v-model="platforms.Android" input-id="platform-android"
+						:aria-invalid="isPlatformMissing" aria-describedby="platform-error">[[
+						translate('wizard.step6.android') ]]
+					</wizard-check-card>
+					<wizard-check-card v-model="platforms.iOS" input-id="platform-ios"
+						:aria-invalid="isPlatformMissing" aria-describedby="platform-error">[[
+						translate('wizard.step6.ios') ]]
+					</wizard-check-card>
+					<wizard-check-card v-model="platforms.KaiOS" input-id="platform-kaios"
+						:aria-invalid="isPlatformMissing" aria-describedby="platform-error">[[
+						translate('wizard.step6.kaios') ]]
+					</wizard-check-card>
+					<wizard-check-card v-model="platforms.Windows" input-id="platform-windows"
+						:aria-invalid="isPlatformMissing" aria-describedby="platform-error">[[
+						translate('wizard.step6.windows') ]]
+					</wizard-check-card>
+					<wizard-check-card v-model="platforms.Web" input-id="platform-web"
+						:aria-invalid="isPlatformMissing" aria-describedby="platform-error">[[
+						translate('wizard.step6.web') ]]
+					</wizard-check-card>
 				</div>
-			</div>
-			<div class="control" v-if="typeOfDev=='Company'">
-				<div class="field"><label class="label" for="companyName">[[ translate('wizard.step6.companyName')
-						]]
-					</label>
-					<div class="control">
-						<input class="input" id="companyName"
-							v-bind:class="{ 'is-danger': !isNonEmpty(companyName) }"
-							:aria-invalid="!isNonEmpty(companyName)" aria-describedby="companyName-error"
-							:placeholder="translate('wizard.step6.companyNamePlaceholder')" v-model="companyName"
-							required="" type="text">
-					</div>
-					<p class="help" id="companyName-error"
-						v-bind:class="{ 'is-danger': !isNonEmpty(companyName) }"
-						v-show="!isNonEmpty(companyName)">[[
-						translate('wizard.step6.companyNameRequired') ]]
-					</p>
-				</div>
-			</div>
-			<div class="control" v-if="typeOfDev=='Individual'">
-				<div class="field"><label class="label" for="devName">[[ translate('wizard.step6.devName')
-						]]
-					</label>
-					<div class="control">
-						<input class="input" id="devName"
-							v-bind:class="{ 'is-danger': !isNonEmpty(devName) }"
-							:aria-invalid="!isNonEmpty(devName)" aria-describedby="devName-error"
-							:placeholder="translate('wizard.step6.devNamePlaceholder')" v-model="devName"
-							required="" type="text">
-					</div>
-					<p class="help" id="devName-error"
-						v-bind:class="{ 'is-danger': !isNonEmpty(devName) }"
-						v-show="!isNonEmpty(devName)">[[
-						translate('wizard.step6.devNameRequired') ]]
-					</p>
-				</div>
+				<p class="help is-danger" id="platform-error" v-show="isPlatformMissing">[[
+					translate('wizard.step6.platformRequired') ]]
+				</p>
 			</div>
 		</div>
-		<wizard-dock :value="70">
+		<wizard-dock :value="64">
 			<button type="button" class="card-footer-item" @click="nextStep" :disabled="!canAdvance">[[
 				translate('wizard.step6.next') ]]
 			</button>
@@ -472,17 +438,87 @@ along with this program.  If not, see
 
 	
 <section class="wizard-step" id="step-7" v-if="wizardStep==7">
-	<wizard-side-nav :current="7" :forward-locked="!canAdvance" :skip-services="typeOfPolicyInt === 2" @navigate="goToStep"></wizard-side-nav>
+	<wizard-side-nav :current="wizardStep" :steps="visibleSteps" @navigate="goToStep"></wizard-side-nav>
+	<div class="wizard-main">
+		<div class="wizard-scroll">
+			<h2 class="wizard-title">[[ translate('wizard.step7.title') ]]</h2>
+			<p class="wizard-subtitle wizard-heading-help">[[ translate('wizard.step7.subtitle') ]]</p>
+			<div class="control">
+				<div class="wizard-choices">
+					<wizard-choice-card v-model="typeOfDev" value="Individual">[[
+						translate('wizard.step7.individual') ]]
+					</wizard-choice-card>
+					<wizard-choice-card v-model="typeOfDev" value="Company">[[
+						translate('wizard.step7.company') ]]
+					</wizard-choice-card>
+				</div>
+			</div>
+			<div class="wizard-field-grid">
+				<div class="control" v-if="isCompanyOwner">
+					<div class="field"><label class="label" for="companyName">[[ translate('wizard.step7.companyName')
+							]]
+						</label>
+						<div class="control">
+							<input class="input" id="companyName"
+								v-bind:class="{ 'is-danger': !isNonEmpty(companyName) }"
+								:aria-invalid="!isNonEmpty(companyName)" aria-describedby="companyName-error"
+								:placeholder="translate('wizard.step7.companyNamePlaceholder')" v-model="companyName"
+								required="" type="text">
+						</div>
+						<p class="help has-text-grey" v-show="isNonEmpty(companyName)">[[
+							translate('wizard.step7.companyNameHelp') ]]
+						</p>
+						<p class="help" id="companyName-error"
+							v-bind:class="{ 'is-danger': !isNonEmpty(companyName) }"
+							v-show="!isNonEmpty(companyName)">[[
+							translate('wizard.step7.companyNameRequired') ]]
+						</p>
+					</div>
+				</div>
+				<div class="control" v-if="isIndividualOwner">
+					<div class="field"><label class="label" for="devName">[[ translate('wizard.step7.devName')
+							]]
+						</label>
+						<div class="control">
+							<input class="input" id="devName"
+								v-bind:class="{ 'is-danger': !isNonEmpty(devName) }"
+								:aria-invalid="!isNonEmpty(devName)" aria-describedby="devName-error"
+								:placeholder="translate('wizard.step7.devNamePlaceholder')" v-model="devName"
+								required="" type="text">
+						</div>
+						<p class="help has-text-grey" v-show="isNonEmpty(devName)">[[
+							translate('wizard.step7.devNameHelp') ]]
+						</p>
+						<p class="help" id="devName-error"
+							v-bind:class="{ 'is-danger': !isNonEmpty(devName) }"
+							v-show="!isNonEmpty(devName)">[[
+							translate('wizard.step7.devNameRequired') ]]
+						</p>
+					</div>
+				</div>
+			</div>
+		</div>
+		<wizard-dock :value="76">
+			<button type="button" class="card-footer-item" @click="nextStep" :disabled="!canAdvance">[[
+				translate('wizard.step7.next') ]]
+			</button>
+		</wizard-dock>
+	</div>
+</section>
+
+	
+<section class="wizard-step" id="step-8" v-if="wizardStep==8">
+	<wizard-side-nav :current="wizardStep" :steps="visibleSteps" @navigate="goToStep"></wizard-side-nav>
 	<div class="wizard-main">
 		<div class="wizard-scroll wizard-scroll--fixed">
-			<h2 class="wizard-title">[[ translate('wizard.step7.title') ]]</h2>
+			<h2 class="wizard-title">[[ translate('wizard.step8.title') ]]</h2>
 			<div class="thirdparty-section">
-				<p class="wizard-subtitle"><b>[[ translate('wizard.step7.includeLinks') ]]</b></p>
+				<p class="wizard-subtitle wizard-heading-help"><b>[[ translate('wizard.step8.includeLinks') ]]</b></p>
 				<input id="thirdPartySearch" class="input" v-model.trim="thirdPartySearch" type="search"
-					:placeholder="translate('wizard.step7.searchPlaceholder')"
-					:aria-label="translate('wizard.step7.searchPlaceholder')">
+					:placeholder="translate('wizard.step8.searchPlaceholder')"
+					:aria-label="translate('wizard.step8.searchPlaceholder')">
 				<p class="help is-danger" v-if="thirdPartySearch && filteredThirdPartyServices.length === 0">
-					[[ translate('wizard.step7.noMatches') ]]
+					[[ translate('wizard.step8.noMatches') ]]
 				</p>
 				<div class="scrollable-thirdparty content">
 					<div v-for="item in filteredThirdPartyServices" :key="item.name">
@@ -497,65 +533,65 @@ along with this program.  If not, see
 				</div>
 			</div>
 		</div>
-		<wizard-dock :value="84">
+		<wizard-dock :value="88">
 			<button type="button" class="card-footer-item" @click="nextStep" :disabled="!canAdvance">[[
-				translate('wizard.step7.next') ]]
+				translate('wizard.step8.next') ]]
 			</button>
 		</wizard-dock>
 	</div>
 </section>
 
 	
-<section class="wizard-step" id="step-8" v-if="wizardStep==8">
-	<wizard-side-nav :current="8" :forward-locked="!canAdvance" :skip-services="typeOfPolicyInt === 2" @navigate="goToStep"></wizard-side-nav>
+<section class="wizard-step" id="step-9" v-if="wizardStep==9">
+	<wizard-side-nav :current="wizardStep" :steps="visibleSteps" @navigate="goToStep"></wizard-side-nav>
 	<div class="wizard-main">
 		<div class="wizard-scroll">
-			<h2 class="wizard-title">[[ translate('wizard.step8.title') ]]</h2>
-			<p class="wizard-subtitle">[[ translate('wizard.step8.chooseDoc') ]]</p>
+			<h2 class="wizard-title">[[ translate('wizard.step9.title') ]]</h2>
+			<p class="wizard-subtitle wizard-heading-help">[[ translate('wizard.step9.chooseDoc') ]]</p>
 			<div class="wizard-doc-cards">
-				<button type="button" class="wizard-doc-card" v-if="typeOfPolicyInt==1" @click="togglePrivacyModalVisibility">
+				<button type="button" class="wizard-doc-card" v-if="isSimplePolicy" @click="togglePrivacyModalVisibility">
 					<span class="wizard-doc-icon" aria-hidden="true"></span>
-					<span class="wizard-doc-title">[[ translate('wizard.step8.privacyPolicy') ]]</span>
-					<span class="wizard-doc-desc">[[ translate('wizard.step8.docDesc') ]]</span>
+					<span class="wizard-doc-title">[[ translate('wizard.step9.privacyPolicy') ]]</span>
+					<span class="wizard-doc-desc">[[ translate('wizard.step9.docDesc') ]]</span>
 				</button>
-				<button type="button" class="wizard-doc-card" v-if="typeOfPolicyInt==2"
+				<button type="button" class="wizard-doc-card" v-if="isNoTrackingPolicy"
 						@click="toggleNoTrackingPrivacyPolicyModalVisibility">
 						<span class="wizard-doc-icon" aria-hidden="true"></span>
-						<span class="wizard-doc-title">[[ translate('wizard.step8.privacyPolicy') ]]</span>
-						<span class="wizard-doc-desc">[[ translate('wizard.step8.docDesc') ]]</span>
+						<span class="wizard-doc-title">[[ translate('wizard.step9.privacyPolicy') ]]</span>
+						<span class="wizard-doc-desc">[[ translate('wizard.step9.docDesc') ]]</span>
 					</button>
 				
-				<button type="button" class="wizard-doc-card" v-if="typeOfPolicyInt==3"
+				<button type="button" class="wizard-doc-card" v-if="isGdprPolicy"
 						@click="toggleGDPRPrivacyModalVisibility">
 						<span class="wizard-doc-icon" aria-hidden="true"></span>
-						<span class="wizard-doc-title">[[ translate('wizard.step8.privacyPolicy') ]]</span>
-						<span class="wizard-doc-desc">[[ translate('wizard.step8.docDesc') ]]</span>
+						<span class="wizard-doc-title">[[ translate('wizard.step9.privacyPolicy') ]]</span>
+						<span class="wizard-doc-desc">[[ translate('wizard.step9.docDesc') ]]</span>
 					</button>
 				
 				<button type="button" class="wizard-doc-card" @click="toggleTermsModalVisibility">
 					<span class="wizard-doc-icon" aria-hidden="true"></span>
-					<span class="wizard-doc-title">[[ translate('wizard.step8.termsConditions') ]]</span>
-					<span class="wizard-doc-desc">[[ translate('wizard.step8.docDesc') ]]</span>
+					<span class="wizard-doc-title">[[ translate('wizard.step9.termsConditions') ]]</span>
+					<span class="wizard-doc-desc">[[ translate('wizard.step9.docDesc') ]]</span>
 				</button>
 			</div>
-			<p class="wizard-footnote is-highlight">[[ translate('wizard.step8.supportTitle') ]]<a rel="noopener noreferrer" target="_blank"
-					href="https://github.com/sponsors/nisrulz">[[ translate('wizard.step8.sponsor') ]]</a>,
+			<p class="wizard-footnote is-highlight">[[ translate('wizard.step9.supportTitle') ]]<a rel="noopener noreferrer" target="_blank"
+					href="https://github.com/sponsors/nisrulz">[[ translate('wizard.step9.sponsor') ]]</a>,
 				<a rel="noopener noreferrer" target="_blank" href="https://ko-fi.com/nisrulz">[[
-					translate('wizard.step8.buyMeCoffee') ]]
+					translate('wizard.step9.buyMeCoffee') ]]
 				</a>,
 				<a rel="noopener noreferrer" target="_blank" href="https://app-privacy-policy-generator.nisrulz.com/">[[
-					translate('wizard.step8.shareIt') ]]
+					translate('wizard.step9.shareIt') ]]
 				</a>, or
 				<a href="/reviews.html" target="_blank" rel="noopener noreferrer">[[
-					translate('wizard.step8.leaveReview') ]]
+					translate('wizard.step9.leaveReview') ]]
 				</a>.
 			</p>
-			<p class="wizard-footnote is-highlight-warn">[[ translate('wizard.step8.disclaimerNote') ]] <button type="button"
+			<p class="wizard-footnote is-highlight-warn">[[ translate('wizard.step9.disclaimerNote') ]] <button type="button"
 					class="link-button wizard-quiet-link" @click="toggleDisclaimerModalVisibility">[[
-					translate('wizard.step8.readDisclaimer') ]]
+					translate('wizard.step9.readDisclaimer') ]]
 				</button> · <button type="button"
 					class="link-button wizard-quiet-link" @click="toggleFaqModalVisibility">[[
-					translate('wizard.step8.readFaq') ]]
+					translate('wizard.step9.readFaq') ]]
 				</button>
 			</p>
 		</div>
@@ -566,7 +602,7 @@ along with this program.  If not, see
 </div>
 
 
-<div class="modal" id="modal-privacy-simple" role="dialog" aria-modal="true" aria-labelledby="privacy-simple-title" tabindex="-1" v-bind:class="{'is-active': showPrivacyModal}" v-show="typeOfPolicyInt==1">
+<div class="modal" id="modal-privacy-simple" role="dialog" aria-modal="true" aria-labelledby="privacy-simple-title" tabindex="-1" v-bind:class="{'is-active': showPrivacyModal}" v-show="isSimplePolicy">
 	<div class="modal-background" @click="togglePrivacyModalVisibility"></div>
 	<div class="modal-card">
 		<header class="modal-card-head">
@@ -746,7 +782,7 @@ along with this program.  If not, see
 
 
 	
-<div class="modal" id="modal-privacy-no-tracking" role="dialog" aria-modal="true" aria-labelledby="privacy-no-tracking-title" tabindex="-1" v-bind:class="{'is-active': showNoTrackingPrivacyPolicyModal}" v-show="typeOfPolicyInt==2">
+<div class="modal" id="modal-privacy-no-tracking" role="dialog" aria-modal="true" aria-labelledby="privacy-no-tracking-title" tabindex="-1" v-bind:class="{'is-active': showNoTrackingPrivacyPolicyModal}" v-show="isNoTrackingPolicy">
 	<div class="modal-background" @click="toggleNoTrackingPrivacyPolicyModalVisibility"></div>
 	<div class="modal-card">
 		<header class="modal-card-head">
@@ -856,7 +892,7 @@ along with this program.  If not, see
 
 
 	
-<div class="modal" id="modal-privacy-gdpr" role="dialog" aria-modal="true" aria-labelledby="privacy-gdpr-title" tabindex="-1" v-bind:class="{'is-active': showGDPRPrivacyModal}" v-show="typeOfPolicyInt==3">
+<div class="modal" id="modal-privacy-gdpr" role="dialog" aria-modal="true" aria-labelledby="privacy-gdpr-title" tabindex="-1" v-bind:class="{'is-active': showGDPRPrivacyModal}" v-show="isGdprPolicy">
 	<div class="modal-background" @click="toggleGDPRPrivacyModalVisibility"></div>
 	<div class="modal-card">
 		<header class="modal-card-head">
@@ -1399,7 +1435,7 @@ along with this program.  If not, see
 </div>
 
 		
-<script src="/js/boot.min.js?v=a2032d615f54c12b" data-app-scripts="/js/vendor/vue.global.prod.js?v=fc75657124c97f32,/js/locale.min.js?v=6011f5728d1b4eb1,/js/locales.min.js?v=01bd114a2f401120,/js/thirdpartyservices.min.js?v=b19d8998970841ac,/js/utils.min.js?v=8c6c247b0f030104,/js/a11y.min.js?v=ec5e69117c07c462,/js/main.min.js?v=63371f3109c60f53,/js/flycricket.min.js?v=c93c04816d448420"></script>
+<script src="/js/boot.min.js?v=a2032d615f54c12b" data-app-scripts="/js/vendor/vue.global.prod.js?v=fc75657124c97f32,/js/locale.min.js?v=02b8f70f3acab784,/js/locales.min.js?v=01bd114a2f401120,/js/thirdpartyservices.min.js?v=b19d8998970841ac,/js/utils.min.js?v=14e9b4b317c36f02,/js/a11y.min.js?v=ec5e69117c07c462,/js/main.min.js?v=891857355971a9f6,/js/flycricket.min.js?v=c93c04816d448420"></script>
 <script src="/js/swRegister.min.js?v=e0f13e3d0fe28476"></script>
 
 	</body>

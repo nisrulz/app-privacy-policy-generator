@@ -1,75 +1,80 @@
 {{ define "wizardStep3" }}
 <section class="wizard-step" id="step-3" v-if="wizardStep==3">
-	<wizard-side-nav :current="3" :forward-locked="!canAdvance" :skip-services="typeOfPolicyInt === 2" @navigate="goToStep"></wizard-side-nav>
+	<wizard-side-nav :current="wizardStep" :steps="visibleSteps" @navigate="goToStep"></wizard-side-nav>
 	<div class="wizard-main">
 		<div class="wizard-scroll">
 			<h2 class="wizard-title">[[ translate('wizard.step3.title') ]]</h2>
-			<div class="control" v-show="typeOfPolicyInt==3">
-				<div class="field"><label class="label" for="businessAddress">[[
-						translate('wizard.step3.businessAddress') ]]
-					</label>
-					<div class="control">
-						<input class="input" id="businessAddress"
-							v-bind:class="{ 'is-danger': (typeOfPolicyInt==3 &amp;&amp; businessAddress.length == 0) }"
-							:aria-invalid="typeOfPolicyInt==3 &amp;&amp; !isNonEmpty(businessAddress)"
-							aria-describedby="businessAddress-error"
-							:placeholder="translate('wizard.step3.businessAddressPlaceholder')"
-							v-model="businessAddress" type="text">
+			<p class="wizard-subtitle wizard-heading-help">[[ translate('wizard.step3.subtitle') ]]</p>
+			<div class="wizard-field-grid">
+				<div class="control is-full" v-show="isGdprPolicy">
+					<div class="field"><label class="label" for="businessAddress">[[
+							translate('wizard.step3.businessAddress') ]]
+						</label>
+						<div class="control">
+							<input class="input" id="businessAddress"
+								v-bind:class="{ 'is-danger': isBusinessAddressInvalid }"
+								:aria-invalid="isBusinessAddressInvalid"
+								aria-describedby="businessAddress-error"
+								:placeholder="translate('wizard.step3.businessAddressPlaceholder')"
+								v-model="businessAddress" type="text">
+						</div>
+						<p class="help has-text-grey" v-show="!isBusinessAddressInvalid">[[
+							translate('wizard.step3.businessAddressHelp') ]]
+						</p>
+						<p class="help is-danger" id="businessAddress-error"
+							v-show="isBusinessAddressInvalid">
+							[[ translate('wizard.step3.businessAddressRequired') ]]
+						</p>
 					</div>
-					<p class="help has-text-grey"
-						v-show="!(typeOfPolicyInt==3 &amp;&amp; businessAddress.length == 0)">[[
-						translate('wizard.step3.businessAddressHelp') ]]
-					</p>
-					<p class="help is-danger" id="businessAddress-error"
-						v-show="(typeOfPolicyInt==3 &amp;&amp; businessAddress.length == 0)">
-						[[ translate('wizard.step3.businessAddressRequired') ]]
-					</p>
 				</div>
-			</div>
-			<div class="control">
-				<div class="field"><label class="label" for="effectiveFromDate">[[
-						translate('wizard.step3.effectiveDate') ]]
-					</label>
-					<div class="control">
-						<input class="input is-primary" id="effectiveFromDate"
-							v-bind:class="{ 'is-danger': !isDateValid(effectiveFromDate) }"
-							:aria-invalid="!isDateValid(effectiveFromDate)" aria-describedby="effectiveFromDate-error"
-							v-model="effectiveFromDate" required="" type="date">
+				<div class="control">
+					<div class="field"><label class="label" for="effectiveFromDate">[[
+							translate('wizard.step3.effectiveDate') ]]
+						</label>
+						<div class="control">
+							<input class="input is-primary" id="effectiveFromDate"
+								v-bind:class="{ 'is-danger': isEffectiveDateInvalid }"
+								:aria-invalid="isEffectiveDateInvalid" aria-describedby="effectiveFromDate-error"
+								v-model="effectiveFromDate" required="" type="date">
+						</div>
+						<p class="help has-text-grey" v-show="!isEffectiveDateInvalid">[[
+							translate('wizard.step3.effectiveDateHelp') ]]
+						</p>
+						<p class="help is-danger" id="effectiveFromDate-error" v-show="isEffectiveDateInvalid">[[
+							translate('wizard.step3.effectiveDateRequired') ]]
+						</p>
 					</div>
-					<p class="help is-danger" id="effectiveFromDate-error" v-show="!isDateValid(effectiveFromDate)">[[
-						translate('wizard.step3.effectiveDateRequired') ]]
-					</p>
 				</div>
-			</div>
-			<div class="control" v-show="typeOfPolicyInt!=2">
-				<div class="field"><label class="label" for="pidInfoIn">[[ translate('wizard.step3.pidInfo')
-						]]
-					</label>
-					<div class="control">
-						<input class="input" id="pidInfoIn"
-							:placeholder="translate('wizard.step3.pidInfoPlaceholder')" v-model="pidInfoIn"
-							type="text">
+				<div class="control">
+					<div class="field"><label class="label" for="ageOfDigitalConsent">[[
+							translate('wizard.step3.ageOfConsent') ]]
+						</label>
+						<div class="control">
+							<input class="input" id="ageOfDigitalConsent"
+								v-bind:class="{ 'is-danger': isAgeInvalid }"
+								:aria-invalid="isAgeInvalid" aria-describedby="ageOfDigitalConsent-error"
+								:placeholder="translate('wizard.step3.ageOfConsentPlaceholder')"
+								v-model.number="ageOfDigitalConsent" type="number" min="13" max="18">
+						</div>
+						<p class="help has-text-grey" v-show="!isAgeInvalid">[[
+							translate('wizard.step3.ageOfConsentHelp') ]]
+						</p>
+						<p class="help is-danger" id="ageOfDigitalConsent-error" v-show="isAgeInvalid">[[
+							translate('wizard.step3.ageOfConsentInvalid') ]]
+						</p>
 					</div>
-					<p class="help has-text-grey">[[ translate('wizard.step3.pidInfoHelp') ]]</p>
 				</div>
-			</div>
-			<div class="control">
-				<div class="field"><label class="label" for="ageOfDigitalConsent">[[
-						translate('wizard.step3.ageOfConsent') ]]
-					</label>
-					<div class="control">
-						<input class="input" id="ageOfDigitalConsent"
-							v-bind:class="{ 'is-danger': !isAgeValid(ageOfDigitalConsent) }"
-							:aria-invalid="!isAgeValid(ageOfDigitalConsent)" aria-describedby="ageOfDigitalConsent-error"
-							:placeholder="translate('wizard.step3.ageOfConsentPlaceholder')"
-							v-model.number="ageOfDigitalConsent" type="number" min="13" max="18">
+				<div class="control is-full" v-show="showPidInfo">
+					<div class="field"><label class="label" for="pidInfoIn">[[ translate('wizard.step3.pidInfo')
+							]]
+						</label>
+						<div class="control">
+							<input class="input" id="pidInfoIn"
+								:placeholder="translate('wizard.step3.pidInfoPlaceholder')" v-model="pidInfoIn"
+								type="text">
+						</div>
+						<p class="help has-text-grey">[[ translate('wizard.step3.pidInfoHelp') ]]</p>
 					</div>
-					<p class="help has-text-grey" v-show="isAgeValid(ageOfDigitalConsent)">[[
-						translate('wizard.step3.ageOfConsentHelp') ]]
-					</p>
-					<p class="help is-danger" id="ageOfDigitalConsent-error" v-show="!isAgeValid(ageOfDigitalConsent)">[[
-						translate('wizard.step3.ageOfConsentInvalid') ]]
-					</p>
 				</div>
 			</div>
 		</div>

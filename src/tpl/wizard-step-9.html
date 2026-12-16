@@ -1,0 +1,58 @@
+{{ define "wizardStep9" }}
+<section class="wizard-step" id="step-9" v-if="wizardStep==9">
+	<wizard-side-nav :current="wizardStep" :steps="visibleSteps" @navigate="goToStep"></wizard-side-nav>
+	<div class="wizard-main">
+		<div class="wizard-scroll">
+			<h2 class="wizard-title">[[ translate('wizard.step9.title') ]]</h2>
+			<p class="wizard-subtitle wizard-heading-help">[[ translate('wizard.step9.chooseDoc') ]]</p>
+			<div class="wizard-doc-cards">
+				<button type="button" class="wizard-doc-card" v-if="isSimplePolicy" @click="togglePrivacyModalVisibility">
+					<span class="wizard-doc-icon" aria-hidden="true"></span>
+					<span class="wizard-doc-title">[[ translate('wizard.step9.privacyPolicy') ]]</span>
+					<span class="wizard-doc-desc">[[ translate('wizard.step9.docDesc') ]]</span>
+				</button>
+				{{ if $.NoTracking }}<button type="button" class="wizard-doc-card" v-if="isNoTrackingPolicy"
+						@click="toggleNoTrackingPrivacyPolicyModalVisibility">
+						<span class="wizard-doc-icon" aria-hidden="true"></span>
+						<span class="wizard-doc-title">[[ translate('wizard.step9.privacyPolicy') ]]</span>
+						<span class="wizard-doc-desc">[[ translate('wizard.step9.docDesc') ]]</span>
+					</button>
+				{{ end }}
+				{{ if $.Gdpr }}<button type="button" class="wizard-doc-card" v-if="isGdprPolicy"
+						@click="toggleGDPRPrivacyModalVisibility">
+						<span class="wizard-doc-icon" aria-hidden="true"></span>
+						<span class="wizard-doc-title">[[ translate('wizard.step9.privacyPolicy') ]]</span>
+						<span class="wizard-doc-desc">[[ translate('wizard.step9.docDesc') ]]</span>
+					</button>
+				{{ end }}
+				<button type="button" class="wizard-doc-card" @click="toggleTermsModalVisibility">
+					<span class="wizard-doc-icon" aria-hidden="true"></span>
+					<span class="wizard-doc-title">[[ translate('wizard.step9.termsConditions') ]]</span>
+					<span class="wizard-doc-desc">[[ translate('wizard.step9.docDesc') ]]</span>
+				</button>
+			</div>
+			<p class="wizard-footnote is-highlight">[[ translate('wizard.step9.supportTitle') ]]<a rel="noopener noreferrer" target="_blank"
+					href="https://github.com/sponsors/nisrulz">[[ translate('wizard.step9.sponsor') ]]</a>,
+				<a rel="noopener noreferrer" target="_blank" href="https://ko-fi.com/nisrulz">[[
+					translate('wizard.step9.buyMeCoffee') ]]
+				</a>,
+				<a rel="noopener noreferrer" target="_blank" href="https://app-privacy-policy-generator.nisrulz.com/">[[
+					translate('wizard.step9.shareIt') ]]
+				</a>, or
+				<a href="/reviews.html" target="_blank" rel="noopener noreferrer">[[
+					translate('wizard.step9.leaveReview') ]]
+				</a>.
+			</p>
+			<p class="wizard-footnote is-highlight-warn">[[ translate('wizard.step9.disclaimerNote') ]] <button type="button"
+					class="link-button wizard-quiet-link" @click="toggleDisclaimerModalVisibility">[[
+					translate('wizard.step9.readDisclaimer') ]]
+				</button> · <button type="button"
+					class="link-button wizard-quiet-link" @click="toggleFaqModalVisibility">[[
+					translate('wizard.step9.readFaq') ]]
+				</button>
+			</p>
+		</div>
+		<wizard-dock :value="100"></wizard-dock>
+	</div>
+</section>
+{{ end }}

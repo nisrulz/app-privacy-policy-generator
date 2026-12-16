@@ -1,9 +1,10 @@
 {{ define "wizardStep2" }}
 <section class="wizard-step" id="step-2" v-if="wizardStep==2">
-	<wizard-side-nav :current="2" :forward-locked="!canAdvance" :skip-services="typeOfPolicyInt === 2" @navigate="goToStep"></wizard-side-nav>
+	<wizard-side-nav :current="wizardStep" :steps="visibleSteps" @navigate="goToStep"></wizard-side-nav>
 	<div class="wizard-main">
 		<div class="wizard-scroll">
 			<h2 class="wizard-title">[[ translate('wizard.step2.title') ]]</h2>
+			<p class="wizard-subtitle wizard-heading-help">[[ translate('wizard.step2.subtitle') ]]</p>
 			<div class="control">
 				<p class="wizard-subtitle">[[ translate('wizard.step2.type') ]]</p>
 				<div class="wizard-choices">
@@ -19,60 +20,60 @@
 						</wizard-choice-card>
 					{{ end }}
 				</div>
-				<p class="help has-text-grey" v-if="typeOfPolicyInt===1">[[ translate('wizard.step2.simpleHelp') ]]</p>
-				<p class="help has-text-grey" v-if="typeOfPolicyInt===2">[[ translate('wizard.step2.noTrackingHelp') ]]</p>
-				<p class="help has-text-grey" v-if="typeOfPolicyInt===3">[[ translate('wizard.step2.gdprHelp') ]]</p>
+				<p class="help has-text-grey">[[ policyTypeHelp ]]</p>
 			</div>
-			<div class="control">
-				<div class="field"><label class="label" for="appName">[[ translate('wizard.step2.appName')
-						]]
-					</label>
-					<div class="control">
-						<input class="input" id="appName" v-bind:class="{ 'is-danger': !isNonEmpty(appName) }"
-							:aria-invalid="!isNonEmpty(appName)" aria-describedby="appName-error"
-							:placeholder="translate('wizard.step2.appNamePlaceholder')" v-model="appName"
-							required="" type="text">
+			<div class="wizard-field-grid">
+				<div class="control">
+					<div class="field"><label class="label" for="appName">[[ translate('wizard.step2.appName')
+							]]
+						</label>
+						<div class="control">
+							<input class="input" id="appName" v-bind:class="{ 'is-danger': !isNonEmpty(appName) }"
+								:aria-invalid="!isNonEmpty(appName)" aria-describedby="appName-error"
+								:placeholder="translate('wizard.step2.appNamePlaceholder')" v-model="appName"
+								required="" type="text">
+						</div>
+						<p class="help has-text-grey" v-show="isNonEmpty(appName)">[[
+							translate('wizard.step2.appNameHelp') ]]
+						</p>
+						<p class="help" id="appName-error" v-bind:class="{ 'is-danger': !isNonEmpty(appName) }"
+							v-show="!isNonEmpty(appName)">[[ translate('wizard.step2.appNameRequired') ]]</p>
 					</div>
-					<p class="help has-text-grey" v-show="isNonEmpty(appName)">[[
-						translate('wizard.step2.appNameHelp') ]]
-					</p>
-					<p class="help" id="appName-error" v-bind:class="{ 'is-danger': !isNonEmpty(appName) }"
-						v-show="!isNonEmpty(appName)">[[ translate('wizard.step2.appNameRequired') ]]</p>
 				</div>
-			</div>
-			<div class="control">
-				<div class="field"><label class="label" for="appContact">[[ translate('wizard.step2.contactInfo')
-						]]
-					</label>
-					<div class="control">
-						<input class="input" id="appContact"
-							v-bind:class="{ 'is-danger': !isEmailValid(appContact) }"
-							:aria-invalid="!isEmailValid(appContact)" aria-describedby="appContact-required-error appContact-invalid-error"
-							:placeholder="translate('wizard.step2.contactPlaceholder')" v-model="appContact"
-							required="" type="email">
+				<div class="control">
+					<div class="field"><label class="label" for="appContact">[[ translate('wizard.step2.contactInfo')
+							]]
+						</label>
+						<div class="control">
+							<input class="input" id="appContact"
+								v-bind:class="{ 'is-danger': !isEmailValid(appContact) }"
+								:aria-invalid="!isEmailValid(appContact)" aria-describedby="appContact-required-error appContact-invalid-error"
+								:placeholder="translate('wizard.step2.contactPlaceholder')" v-model="appContact"
+								required="" type="email">
+						</div>
+						<p class="help has-text-grey" v-show="isEmailValid(appContact)">[[
+							translate('wizard.step2.contactHelp') ]]
+						</p>
+						<p class="help is-danger" id="appContact-required-error" v-show="!isNonEmpty(appContact)">[[
+							translate('wizard.step2.contactRequired') ]]
+						</p>
+						<p class="help is-danger" id="appContact-invalid-error"
+							v-show="isNonEmpty(appContact) &amp;&amp; !isEmailValid(appContact)">[[
+							translate('wizard.step2.contactInvalid') ]]
+						</p>
 					</div>
-					<p class="help has-text-grey" v-show="isEmailValid(appContact)">[[
-						translate('wizard.step2.contactHelp') ]]
-					</p>
-					<p class="help is-danger" id="appContact-required-error" v-show="!isNonEmpty(appContact)">[[
-						translate('wizard.step2.contactRequired') ]]
-					</p>
-					<p class="help is-danger" id="appContact-invalid-error"
-						v-show="isNonEmpty(appContact) &amp;&amp; !isEmailValid(appContact)">[[
-						translate('wizard.step2.contactInvalid') ]]
-					</p>
 				</div>
-			</div>
-			<div class="control" v-show="typeOfPolicyInt==3">
-				<div class="field"><label class="label" for="euRepresentative">[[
-						translate('wizard.step2.euRepresentative') ]]
-					</label>
-					<div class="control">
-						<input class="input" id="euRepresentative"
-							:placeholder="translate('wizard.step2.euRepresentativePlaceholder')"
-							v-model="euRepresentative" type="text">
+				<div class="control" v-show="isGdprPolicy">
+					<div class="field"><label class="label" for="euRepresentative">[[
+							translate('wizard.step2.euRepresentative') ]]
+						</label>
+						<div class="control">
+							<input class="input" id="euRepresentative"
+								:placeholder="translate('wizard.step2.euRepresentativePlaceholder')"
+								v-model="euRepresentative" type="text">
+						</div>
+						<p class="help has-text-grey">[[ translate('wizard.step2.euRepresentativeHelp') ]]</p>
 					</div>
-					<p class="help has-text-grey">[[ translate('wizard.step2.euRepresentativeHelp') ]]</p>
 				</div>
 			</div>
 		</div>

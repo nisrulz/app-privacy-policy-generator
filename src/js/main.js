@@ -62,13 +62,17 @@ var PERSIST_TTL_MS = 24 * 60 * 60 * 1000;
 var STRING_FIELDS = ["iOrWe", "typeOfApp", "typeOfDev", "appName", "appContact", "businessAddress",
   "euRepresentative", "devName", "companyName", "pidInfoIn", "effectiveFromDate"];
 var BOOLEAN_FIELDS = ["isLocationTracked", "isAIUsed", "hasDataDeletion"];
-var ALLOWED_POLICY_TYPES = [1, 2, 3];
+var SIMPLE_POLICY = 1;
+var NO_TRACKING_POLICY = 2;
+var GDPR_POLICY = 3;
+var ALLOWED_POLICY_TYPES = [SIMPLE_POLICY, NO_TRACKING_POLICY, GDPR_POLICY];
 var MIN_AGE_OF_CONSENT = 13;
 var MAX_AGE_OF_CONSENT = 18;
-var LAST_STEP = 8;
-var THIRD_PARTY_STEP = 7;
-var NO_TRACKING_POLICY = 2;
-var REQUIRED_STEPS = [2, 3, 5, 6];
+var LAST_STEP = 9;
+var DATA_STEP = 5;
+var THIRD_PARTY_STEP = 8;
+var NO_TRACKING_SKIPPED_STEPS = [DATA_STEP, THIRD_PARTY_STEP];
+var REQUIRED_STEPS = [2, 3, 6, 7];
 
 function isValidAge(value) {
   return (
@@ -296,14 +300,29 @@ function useAppState() {
   return state;
 }
 
-function skipsThirdPartyStep(state) {
-  return state.typeOfPolicyInt === NO_TRACKING_POLICY;
+function shouldSkipStep(step, state) {
+  return (
+    state.typeOfPolicyInt === NO_TRACKING_POLICY &&
+    NO_TRACKING_SKIPPED_STEPS.indexOf(step) !== -1
+  );
+}
+
+function nextVisibleStep(step, state) {
+  var target = step;
+  while (target < LAST_STEP && shouldSkipStep(target, state)) target += 1;
+  return target;
+}
+
+function previousVisibleStep(step, state) {
+  var target = step;
+  while (target > 1 && shouldSkipStep(target, state)) target -= 1;
+  return target;
 }
 
 function restoredStep(state) {
   var saved = Number(readPersisted(STEP_KEY));
   if (!Number.isInteger(saved) || saved < 1 || saved > LAST_STEP) return 1;
-  if (saved === THIRD_PARTY_STEP && skipsThirdPartyStep(state)) return LAST_STEP;
+  if (shouldSkipStep(saved, state)) return nextVisibleStep(saved, state);
   return saved;
 }
 
@@ -312,7 +331,7 @@ function useWizard(state) {
 
   var wizard = reactive({
     wizardStep: restoredStep(state),
-    totalWizardSteps: 8,
+    totalWizardSteps: 9,
     contentRenderType: 1,
     exportFormat: "",
     deviceType: "",
@@ -339,32 +358,68 @@ function useWizard(state) {
   wizard.isPhoneOs = computed(function () {
     return wizard.isMobileApp;
   });
+  wizard.isSimplePolicy = computed(function () {
+    return state.typeOfPolicyInt === SIMPLE_POLICY;
+  });
+  wizard.isNoTrackingPolicy = computed(function () {
+    return state.typeOfPolicyInt === NO_TRACKING_POLICY;
+  });
+  wizard.isGdprPolicy = computed(function () {
+    return state.typeOfPolicyInt === GDPR_POLICY;
+  });
+  wizard.showPidInfo = computed(function () {
+    return !wizard.isNoTrackingPolicy;
+  });
+  wizard.policyTypeHelp = computed(function () {
+    if (wizard.isNoTrackingPolicy) return translate("wizard.step2.noTrackingHelp");
+    if (wizard.isGdprPolicy) return translate("wizard.step2.gdprHelp");
+    return translate("wizard.step2.simpleHelp");
+  });
+  wizard.isBusinessAddressInvalid = computed(function () {
+    return wizard.isGdprPolicy && !wizard.isNonEmpty(state.businessAddress);
+  });
+  wizard.isEffectiveDateInvalid = computed(function () {
+    return !wizard.isDateValid(state.effectiveFromDate);
+  });
+  wizard.isAgeInvalid = computed(function () {
+    return !wizard.isAgeValid(state.ageOfDigitalConsent);
+  });
+  wizard.isPlatformMissing = computed(function () {
+    return !hasSelectedPlatform();
+  });
+  wizard.isCompanyOwner = computed(function () {
+    return state.typeOfDev === "Company";
+  });
+  wizard.isIndividualOwner = computed(function () {
+    return state.typeOfDev === "Individual";
+  });
+  wizard.visibleSteps = computed(function () {
+    var steps = [];
+    for (var step = 1; step <= LAST_STEP; step++) {
+      if (shouldSkipStep(step, state)) continue;
+      steps.push({ n: step, key: "wizard.step" + step + ".title" });
+    }
+    return steps;
+  });
 
   wizard.preview = function () {
     wizard.contentRenderType = 1;
   };
 
   wizard.nextStep = function () {
-    if (!wizard.canAdvance) return;
-    if (wizard.wizardStep === THIRD_PARTY_STEP - 1 && skipsThirdPartyStep(state)) {
-      wizard.wizardStep = LAST_STEP;
-      return;
-    }
-    wizard.wizardStep += 1;
+    if (!wizard.canAdvance || wizard.wizardStep >= LAST_STEP) return;
+    wizard.wizardStep = nextVisibleStep(wizard.wizardStep + 1, state);
   };
 
   wizard.prevStep = function () {
-    if (wizard.wizardStep === LAST_STEP && skipsThirdPartyStep(state)) {
-      wizard.wizardStep = THIRD_PARTY_STEP - 1;
-      return;
-    }
-    wizard.wizardStep -= 1;
+    if (wizard.wizardStep <= 1) return;
+    wizard.wizardStep = previousVisibleStep(wizard.wizardStep - 1, state);
   };
 
   wizard.canGoToStep = function (step) {
     var target = Number(step);
     if (!Number.isInteger(target) || target < 1 || target > LAST_STEP) return false;
-    if (target === THIRD_PARTY_STEP && skipsThirdPartyStep(state)) target = LAST_STEP;
+    if (shouldSkipStep(target, state)) target = nextVisibleStep(target, state);
     if (target <= wizard.wizardStep) return true;
     if (!wizard.canAdvance) return false;
     return REQUIRED_STEPS.every(function (required) {
@@ -375,7 +430,7 @@ function useWizard(state) {
   wizard.goToStep = function (step) {
     var target = Number(step);
     if (!wizard.canGoToStep(target)) return;
-    if (target === THIRD_PARTY_STEP && skipsThirdPartyStep(state)) target = LAST_STEP;
+    if (shouldSkipStep(target, state)) target = nextVisibleStep(target, state);
     wizard.wizardStep = target;
   };
 
@@ -404,9 +459,9 @@ function useWizard(state) {
         return wizard.isNonEmpty(state.appName) && wizard.isEmailValid(state.appContact);
       case 3:
         return isPolicyDetailsStepValid();
-      case 5:
-        return hasSelectedPlatform();
       case 6:
+        return hasSelectedPlatform();
+      case 7:
         return isDeveloperStepValid();
       default:
         return true;
@@ -415,7 +470,7 @@ function useWizard(state) {
 
   function isPolicyDetailsStepValid() {
     return (
-      (state.typeOfPolicyInt !== 3 || wizard.isNonEmpty(state.businessAddress)) &&
+      (state.typeOfPolicyInt !== GDPR_POLICY || wizard.isNonEmpty(state.businessAddress)) &&
       wizard.isDateValid(state.effectiveFromDate) &&
       wizard.isAgeValid(state.ageOfDigitalConsent)
     );
@@ -426,8 +481,8 @@ function useWizard(state) {
   }
 
   function isDeveloperStepValid() {
-    if (state.typeOfDev === "Individual") return wizard.isNonEmpty(state.devName);
-    if (state.typeOfDev === "Company") return wizard.isNonEmpty(state.companyName);
+    if (wizard.isIndividualOwner) return wizard.isNonEmpty(state.devName);
+    if (wizard.isCompanyOwner) return wizard.isNonEmpty(state.companyName);
     return false;
   }
 
@@ -878,22 +933,9 @@ function registerWizardComponents(app) {
   app.component("wizard-side-nav", {
     props: {
       current: { type: Number, required: true },
-      skipServices: { type: Boolean, default: false },
-      forwardLocked: { type: Boolean, default: false },
+      steps: { type: Array, required: true },
     },
     emits: ["navigate"],
-    setup: function (props) {
-      var steps = Vue.computed(function () {
-        var visible = [1, 2, 3, 4, 5, 6, 7, 8];
-        if (props.skipServices) {
-          visible = visible.filter(function (n) { return n !== 7; });
-        }
-        return visible.map(function (n) {
-          return { n: n, key: "wizard.step" + n + ".title" };
-        });
-      });
-      return { steps: steps };
-    },
     template: [
       '<aside class="wizard-side">',
       '  <div class="wizard-side-mascot">',
@@ -902,7 +944,7 @@ function registerWizardComponents(app) {
       '  <nav class="wizard-side-nav">',
       '    <button v-for="s in steps" :key="s.n" type="button" class="wizard-side-item"',
       '      :class="s.n < current ? \'is-done\' : (s.n === current ? \'is-active\' : \'is-upcoming\')"',
-      '      :disabled="forwardLocked && s.n > current || !canGoToStep(s.n)"',
+      '      :disabled="!canGoToStep(s.n)"',
       '      @click="$emit(\'navigate\', s.n)">',
       '      <span class="wizard-side-label">[[ translate(s.key) ]]</span>',
       '      <span v-if="s.n < current" class="wizard-side-num"></span>',

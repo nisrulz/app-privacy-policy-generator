@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import { gotoApp, clickStart, clickNext, expectStep, navigateToStep6 } from './helpers';
+import { gotoApp, clickStart, clickNext, expectStep, navigateToStep7 } from './helpers';
 
 test.describe('Form Validation', () => {
   test('shows error when app name is empty', async ({ page }) => {
@@ -55,20 +55,20 @@ test.describe('Form Validation', () => {
     await expect(page.getByText('Enter a valid email address.')).toBeHidden();
   });
 
-  test('step 6 shows error for empty dev name (Individual)', async ({ page }) => {
-    await navigateToStep6(page);
-    await expectStep(page, 6);
+  test('step 7 shows error for empty dev name (Individual)', async ({ page }) => {
+    await navigateToStep7(page);
+    await expectStep(page, 7);
 
     const devNameInput = page.locator('#devName');
     await devNameInput.fill('');
     await devNameInput.blur();
 
-    await expect(page.locator('#step-6 .help.is-danger').first()).toBeVisible();
+    await expect(page.locator('#step-7 .help.is-danger').first()).toBeVisible();
   });
 
-  test('step 6 shows error for empty company name (Company)', async ({ page }) => {
-    await navigateToStep6(page);
-    await expectStep(page, 6);
+  test('step 7 shows error for empty company name (Company)', async ({ page }) => {
+    await navigateToStep7(page);
+    await expectStep(page, 7);
 
     await page.locator('input[type="radio"][value="Company"]').check();
 
@@ -76,7 +76,7 @@ test.describe('Form Validation', () => {
     await companyNameInput.fill('');
     await companyNameInput.blur();
 
-    await expect(page.locator('#step-6 .help.is-danger').first()).toBeVisible();
+    await expect(page.locator('#step-7 .help.is-danger').first()).toBeVisible();
   });
 
   test('GDPR policy shows business address field as required', async ({ page }) => {

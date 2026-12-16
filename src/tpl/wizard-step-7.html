@@ -1,31 +1,66 @@
 {{ define "wizardStep7" }}
 <section class="wizard-step" id="step-7" v-if="wizardStep==7">
-	<wizard-side-nav :current="7" :forward-locked="!canAdvance" :skip-services="typeOfPolicyInt === 2" @navigate="goToStep"></wizard-side-nav>
+	<wizard-side-nav :current="wizardStep" :steps="visibleSteps" @navigate="goToStep"></wizard-side-nav>
 	<div class="wizard-main">
-		<div class="wizard-scroll wizard-scroll--fixed">
+		<div class="wizard-scroll">
 			<h2 class="wizard-title">[[ translate('wizard.step7.title') ]]</h2>
-			<div class="thirdparty-section">
-				<p class="wizard-subtitle"><b>[[ translate('wizard.step7.includeLinks') ]]</b></p>
-				<input id="thirdPartySearch" class="input" v-model.trim="thirdPartySearch" type="search"
-					:placeholder="translate('wizard.step7.searchPlaceholder')"
-					:aria-label="translate('wizard.step7.searchPlaceholder')">
-				<p class="help is-danger" v-if="thirdPartySearch && filteredThirdPartyServices.length === 0">
-					[[ translate('wizard.step7.noMatches') ]]
-				</p>
-				<div class="scrollable-thirdparty content">
-					<div v-for="item in filteredThirdPartyServices" :key="item.name">
-						<input v-model="item.enabled" :id="'list-switch-' + item.name" type="checkbox"><label
-							:for="'list-switch-' + item.name">
-							<img class="checkbox-logo" :class="'logo-tone-' + (item.logoTone || 'color')" :alt="tpsName(item)"
-								:src="item.logo" loading="lazy" decoding="async"><span>[[ tpsName(item)
-								]]
-							</span>
+			<p class="wizard-subtitle wizard-heading-help">[[ translate('wizard.step7.subtitle') ]]</p>
+			<div class="control">
+				<div class="wizard-choices">
+					<wizard-choice-card v-model="typeOfDev" value="Individual">[[
+						translate('wizard.step7.individual') ]]
+					</wizard-choice-card>
+					<wizard-choice-card v-model="typeOfDev" value="Company">[[
+						translate('wizard.step7.company') ]]
+					</wizard-choice-card>
+				</div>
+			</div>
+			<div class="wizard-field-grid">
+				<div class="control" v-if="isCompanyOwner">
+					<div class="field"><label class="label" for="companyName">[[ translate('wizard.step7.companyName')
+							]]
 						</label>
+						<div class="control">
+							<input class="input" id="companyName"
+								v-bind:class="{ 'is-danger': !isNonEmpty(companyName) }"
+								:aria-invalid="!isNonEmpty(companyName)" aria-describedby="companyName-error"
+								:placeholder="translate('wizard.step7.companyNamePlaceholder')" v-model="companyName"
+								required="" type="text">
+						</div>
+						<p class="help has-text-grey" v-show="isNonEmpty(companyName)">[[
+							translate('wizard.step7.companyNameHelp') ]]
+						</p>
+						<p class="help" id="companyName-error"
+							v-bind:class="{ 'is-danger': !isNonEmpty(companyName) }"
+							v-show="!isNonEmpty(companyName)">[[
+							translate('wizard.step7.companyNameRequired') ]]
+						</p>
+					</div>
+				</div>
+				<div class="control" v-if="isIndividualOwner">
+					<div class="field"><label class="label" for="devName">[[ translate('wizard.step7.devName')
+							]]
+						</label>
+						<div class="control">
+							<input class="input" id="devName"
+								v-bind:class="{ 'is-danger': !isNonEmpty(devName) }"
+								:aria-invalid="!isNonEmpty(devName)" aria-describedby="devName-error"
+								:placeholder="translate('wizard.step7.devNamePlaceholder')" v-model="devName"
+								required="" type="text">
+						</div>
+						<p class="help has-text-grey" v-show="isNonEmpty(devName)">[[
+							translate('wizard.step7.devNameHelp') ]]
+						</p>
+						<p class="help" id="devName-error"
+							v-bind:class="{ 'is-danger': !isNonEmpty(devName) }"
+							v-show="!isNonEmpty(devName)">[[
+							translate('wizard.step7.devNameRequired') ]]
+						</p>
 					</div>
 				</div>
 			</div>
 		</div>
-		<wizard-dock :value="84">
+		<wizard-dock :value="76">
 			<button type="button" class="card-footer-item" @click="nextStep" :disabled="!canAdvance">[[
 				translate('wizard.step7.next') ]]
 			</button>

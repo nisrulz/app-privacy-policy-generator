@@ -77,19 +77,21 @@ test.describe('Policy Output', () => {
     await page.locator('#businessAddress').fill('123 Test Street, Berlin, Germany');
     await clickNext(page);
     await expectStep(page, 4);
-
     await clickNext(page);
     await expectStep(page, 5);
 
     await clickNext(page);
     await expectStep(page, 6);
 
-    await page.locator('#devName').fill('Test Dev');
     await clickNext(page);
     await expectStep(page, 7);
 
+    await page.locator('#devName').fill('Test Dev');
     await clickNext(page);
     await expectStep(page, 8);
+
+    await clickNext(page);
+    await expectStep(page, 9);
 
     await page.locator('button.wizard-doc-card').filter({ hasText: 'Privacy Policy' }).click();
     await expect(page.locator('.modal.is-active')).toBeVisible();

@@ -1,10 +1,10 @@
 import { test, expect } from '@playwright/test';
-import { gotoApp, clickStart, clickNext, expectStep, fillStep2, navigateToStep6, completeWizardCompany } from './helpers';
+import { gotoApp, clickStart, clickNext, expectStep, fillStep2, navigateToStep7, completeWizardCompany } from './helpers';
 
 test.describe('Company Developer Flow', () => {
-  test('step 6 shows company name field when Company is selected', async ({ page }) => {
-    await navigateToStep6(page);
-    await expectStep(page, 6);
+  test('step 7 shows company name field when Company is selected', async ({ page }) => {
+    await navigateToStep7(page);
+    await expectStep(page, 7);
 
     await page.locator('input[type="radio"][value="Company"]').check();
 
@@ -12,9 +12,9 @@ test.describe('Company Developer Flow', () => {
     await expect(page.locator('#devName')).not.toBeVisible();
   });
 
-  test('step 6 shows dev name field when Individual is selected', async ({ page }) => {
-    await navigateToStep6(page);
-    await expectStep(page, 6);
+  test('step 7 shows dev name field when Individual is selected', async ({ page }) => {
+    await navigateToStep7(page);
+    await expectStep(page, 7);
 
     await page.locator('input[type="radio"][value="Individual"]').check();
 
@@ -22,9 +22,9 @@ test.describe('Company Developer Flow', () => {
     await expect(page.locator('#companyName')).not.toBeVisible();
   });
 
-  test('step 6 blocks advancement without company name when Company selected', async ({ page }) => {
-    await navigateToStep6(page);
-    await expectStep(page, 6);
+  test('step 7 blocks advancement without company name when Company selected', async ({ page }) => {
+    await navigateToStep7(page);
+    await expectStep(page, 7);
 
     await page.locator('input[type="radio"][value="Company"]').check();
 

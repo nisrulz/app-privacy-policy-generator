@@ -47,7 +47,7 @@
 {{ end }}
 
 {{ define "privacyNoTrackingModal" }}
-<div class="modal" id="modal-privacy-no-tracking" role="dialog" aria-modal="true" aria-labelledby="privacy-no-tracking-title" tabindex="-1" v-bind:class="{'is-active': showNoTrackingPrivacyPolicyModal}" v-show="typeOfPolicyInt==2">
+<div class="modal" id="modal-privacy-no-tracking" role="dialog" aria-modal="true" aria-labelledby="privacy-no-tracking-title" tabindex="-1" v-bind:class="{'is-active': showNoTrackingPrivacyPolicyModal}" v-show="isNoTrackingPolicy">
 	<div class="modal-background" @click="toggleNoTrackingPrivacyPolicyModalVisibility"></div>
 	<div class="modal-card">
 		<header class="modal-card-head">

@@ -32,33 +32,6 @@ export async function fillStep2(page: Page) {
   await page.locator('#appContact').fill('test@example.com');
 }
 
-export async function navigateToStep6(page: Page) {
-  await navigateToStep2(page);
-  await fillStep2(page);
-  await clickNext(page);
-  await expectStep(page, 3);
-  await clickNext(page);
-  await expectStep(page, 4);
-  await clickNext(page);
-  await expectStep(page, 5);
-  await clickNext(page);
-  await expectStep(page, 6);
-}
-
-export async function navigateToStep7(page: Page) {
-  await navigateToStep6(page);
-  await page.locator('input[type="radio"][value="Individual"]').check();
-  await page.locator('#devName').fill('John Doe');
-  await clickNext(page);
-  await expectStep(page, 7);
-}
-
-export async function completeWizard(page: Page) {
-  await navigateToStep7(page);
-  await clickNext(page);
-  await expectStep(page, 8);
-}
-
 export async function navigateToStep4(page: Page) {
   await navigateToStep2(page);
   await fillStep2(page);
@@ -74,6 +47,32 @@ export async function navigateToStep5(page: Page) {
   await expectStep(page, 5);
 }
 
+export async function navigateToStep6(page: Page) {
+  await navigateToStep5(page);
+  await clickNext(page);
+  await expectStep(page, 6);
+}
+
+export async function navigateToStep7(page: Page) {
+  await navigateToStep6(page);
+  await clickNext(page);
+  await expectStep(page, 7);
+}
+
+export async function navigateToStep8(page: Page) {
+  await navigateToStep7(page);
+  await page.locator('input[type="radio"][value="Individual"]').check();
+  await page.locator('#devName').fill('John Doe');
+  await clickNext(page);
+  await expectStep(page, 8);
+}
+
+export async function completeWizard(page: Page) {
+  await navigateToStep8(page);
+  await clickNext(page);
+  await expectStep(page, 9);
+}
+
 export async function completeWizardNoTracking(page: Page) {
   await gotoApp(page);
   await clickStart(page);
@@ -86,12 +85,12 @@ export async function completeWizardNoTracking(page: Page) {
   await clickNext(page);
   await expectStep(page, 4);
   await clickNext(page);
-  await expectStep(page, 5);
-  await clickNext(page);
   await expectStep(page, 6);
+  await clickNext(page);
+  await expectStep(page, 7);
   await page.locator('#devName').fill('John Doe');
   await clickNext(page);
-  await expectStep(page, 8);
+  await expectStep(page, 9);
 }
 
 export async function completeWizardCompany(page: Page) {
@@ -108,12 +107,14 @@ export async function completeWizardCompany(page: Page) {
   await expectStep(page, 5);
   await clickNext(page);
   await expectStep(page, 6);
+  await clickNext(page);
+  await expectStep(page, 7);
   await page.locator('input[type="radio"][value="Company"]').check();
   await page.locator('#companyName').fill('Acme Corp');
   await clickNext(page);
-  await expectStep(page, 7);
-  await clickNext(page);
   await expectStep(page, 8);
+  await clickNext(page);
+  await expectStep(page, 9);
 }
 
 export async function completeWizardGDPR(page: Page, opts?: { businessAddress?: string; euRepresentative?: string }) {
@@ -135,11 +136,13 @@ export async function completeWizardGDPR(page: Page, opts?: { businessAddress?: 
   await expectStep(page, 5);
   await clickNext(page);
   await expectStep(page, 6);
-  await page.locator('#devName').fill('GDPR Dev');
   await clickNext(page);
   await expectStep(page, 7);
+  await page.locator('#devName').fill('GDPR Dev');
   await clickNext(page);
   await expectStep(page, 8);
+  await clickNext(page);
+  await expectStep(page, 9);
 }
 
 export async function openSettings(page: Page) {

@@ -1,9 +1,9 @@
 import { test, expect } from '@playwright/test';
-import { gotoApp, clickStart, clickNext, expectStep, fillStep2, navigateToStep5, completeWizard } from './helpers';
+import { gotoApp, clickStart, clickNext, expectStep, fillStep2, navigateToStep6 } from './helpers';
 
 test.describe('Platform Selection', () => {
-  test('step 5 shows all platform checkboxes', async ({ page }) => {
-    await navigateToStep5(page);
+  test('step 6 shows all platform checkboxes', async ({ page }) => {
+    await navigateToStep6(page);
 
     await expect(page.locator('label[for="platform-android"]')).toBeVisible();
     await expect(page.locator('label[for="platform-ios"]')).toBeVisible();
@@ -13,14 +13,14 @@ test.describe('Platform Selection', () => {
   });
 
   test('Android is checked by default', async ({ page }) => {
-    await navigateToStep5(page);
+    await navigateToStep6(page);
 
     await expect(page.locator('#platform-android')).toBeChecked();
     await expect(page.locator('#platform-ios')).not.toBeChecked();
   });
 
   test('can toggle multiple platforms', async ({ page }) => {
-    await navigateToStep5(page);
+    await navigateToStep6(page);
 
     await page.locator('label[for="platform-ios"]').click();
     await page.locator('label[for="platform-web"]').click();
@@ -31,14 +31,14 @@ test.describe('Platform Selection', () => {
   });
 
   test('can uncheck Android', async ({ page }) => {
-    await navigateToStep5(page);
+    await navigateToStep6(page);
 
     await page.locator('label[for="platform-android"]').click();
     await expect(page.locator('#platform-android')).not.toBeChecked();
   });
 
   test('no platform blocks Next and shows a message', async ({ page }) => {
-    await navigateToStep5(page);
+    await navigateToStep6(page);
 
     await page.locator('label[for="platform-android"]').click();
     await expect(page.getByText('Select at least one platform.')).toBeVisible();
@@ -60,17 +60,19 @@ test.describe('Platform Selection', () => {
     await expectStep(page, 4);
     await clickNext(page);
     await expectStep(page, 5);
+    await clickNext(page);
+    await expectStep(page, 6);
 
     await page.locator('label[for="platform-ios"]').click();
     await page.locator('label[for="platform-web"]').click();
     await clickNext(page);
-    await expectStep(page, 6);
+    await expectStep(page, 7);
 
     await page.locator('#devName').fill('Platform Test');
     await clickNext(page);
-    await expectStep(page, 7);
-    await clickNext(page);
     await expectStep(page, 8);
+    await clickNext(page);
+    await expectStep(page, 9);
 
     await page.locator('button.wizard-doc-card').filter({ hasText: 'Privacy Policy' }).click();
     await expect(page.locator('.modal.is-active')).toBeVisible();

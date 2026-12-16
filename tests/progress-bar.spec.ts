@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import { gotoApp, clickStart, clickNext, expectStep, fillStep2, navigateToStep6 } from './helpers';
+import { gotoApp, clickStart, clickNext, expectStep, fillStep2, completeWizard } from './helpers';
 
 test.describe('Progress Bar', () => {
   test('step 2 shows progress bar', async ({ page }) => {
@@ -29,50 +29,18 @@ test.describe('Progress Bar', () => {
     expect(value3).toBeGreaterThan(value2);
   });
 
-  test('progress bar reaches 100 on step 8', async ({ page }) => {
-    await gotoApp(page);
-    await clickStart(page);
-    await expectStep(page, 2);
-    await fillStep2(page);
-    await clickNext(page);
-    await expectStep(page, 3);
-    await clickNext(page);
-    await expectStep(page, 4);
-    await clickNext(page);
-    await expectStep(page, 5);
-    await clickNext(page);
-    await expectStep(page, 6);
-    await page.locator('#devName').fill('Test');
-    await clickNext(page);
-    await expectStep(page, 7);
-    await clickNext(page);
-    await expectStep(page, 8);
+  test('progress bar reaches 100 on step 9', async ({ page }) => {
+    await completeWizard(page);
 
-    const progress = page.locator('#step-8 progress.progress');
+    const progress = page.locator('#step-9 progress.progress');
     await expect(progress).toBeVisible();
     expect(Number(await progress.getAttribute('value'))).toBe(100);
   });
 
-  test('progress bar uses primary class on step 8', async ({ page }) => {
-    await gotoApp(page);
-    await clickStart(page);
-    await expectStep(page, 2);
-    await fillStep2(page);
-    await clickNext(page);
-    await expectStep(page, 3);
-    await clickNext(page);
-    await expectStep(page, 4);
-    await clickNext(page);
-    await expectStep(page, 5);
-    await clickNext(page);
-    await expectStep(page, 6);
-    await page.locator('#devName').fill('Test');
-    await clickNext(page);
-    await expectStep(page, 7);
-    await clickNext(page);
-    await expectStep(page, 8);
+  test('progress bar uses primary class on step 9', async ({ page }) => {
+    await completeWizard(page);
 
-    const progress = page.locator('#step-8 progress.progress');
+    const progress = page.locator('#step-9 progress.progress');
     await expect(progress).toHaveClass(/is-primary/);
   });
 });

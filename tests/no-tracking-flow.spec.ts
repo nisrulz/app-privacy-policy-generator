@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import { gotoApp, clickStart, clickNext, clickSideStep, expectStep, fillStep2, completeWizardNoTracking } from './helpers';
+import { gotoApp, clickStart, clickNext, clickSideStep, expectStep, completeWizardNoTracking } from './helpers';
 
 test.describe('No Tracking Flow', () => {
   test('navigates full wizard with No Tracking policy', async ({ page }) => {
@@ -17,17 +17,17 @@ test.describe('No Tracking Flow', () => {
     await expectStep(page, 4);
 
     await clickNext(page);
-    await expectStep(page, 5);
+    await expectStep(page, 6);
 
     await clickNext(page);
-    await expectStep(page, 6);
+    await expectStep(page, 7);
 
     await page.locator('#devName').fill('NoTrack Dev');
     await clickNext(page);
-    await expectStep(page, 8);
+    await expectStep(page, 9);
   });
 
-  test('No Tracking skips step 7 and returns to step 6', async ({ page }) => {
+  test('No Tracking skips Data and Services steps and returns to Policy owner', async ({ page }) => {
     await gotoApp(page);
     await clickStart(page);
     await page.locator('#appName').fill('Test App');
@@ -38,16 +38,17 @@ test.describe('No Tracking Flow', () => {
     await clickNext(page);
     await expectStep(page, 4);
     await clickNext(page);
-    await expectStep(page, 5);
-    await clickNext(page);
     await expectStep(page, 6);
+    await expect(page.locator('#step-5')).not.toBeVisible();
+    await clickNext(page);
+    await expectStep(page, 7);
     await page.locator('#devName').fill('Test Dev');
     await clickNext(page);
-    await expectStep(page, 8);
-    await expect(page.locator('#step-7')).not.toBeVisible();
+    await expectStep(page, 9);
+    await expect(page.locator('#step-8')).not.toBeVisible();
 
     await clickSideStep(page, 6);
-    await expectStep(page, 6);
+    await expectStep(page, 7);
   });
 
   test('step 3 hides PID info field for No Tracking', async ({ page }) => {
@@ -64,7 +65,7 @@ test.describe('No Tracking Flow', () => {
     await expect(page.locator('#pidInfoIn')).not.toBeVisible();
   });
 
-  test('step 4 hides feature checkboxes for No Tracking', async ({ page }) => {
+  test('Data step is skipped for No Tracking', async ({ page }) => {
     await gotoApp(page);
     await clickStart(page);
     await expectStep(page, 2);
@@ -76,7 +77,10 @@ test.describe('No Tracking Flow', () => {
     await expectStep(page, 3);
     await clickNext(page);
     await expectStep(page, 4);
+    await clickNext(page);
+    await expectStep(page, 6);
 
+    await expect(page.locator('#step-5')).not.toBeVisible();
     await expect(page.locator('#locationcheckbox')).not.toBeVisible();
     await expect(page.locator('#aicheckbox')).not.toBeVisible();
     await expect(page.locator('#datadeletioncheckbox')).not.toBeVisible();
@@ -118,13 +122,13 @@ test.describe('No Tracking Flow', () => {
     await clickNext(page);
     await expectStep(page, 4);
     await clickNext(page);
-    await expectStep(page, 5);
-    await clickNext(page);
     await expectStep(page, 6);
+    await clickNext(page);
+    await expectStep(page, 7);
     await page.locator('#devName').fill('Test Dev');
     await clickNext(page);
-    await expectStep(page, 8);
+    await expectStep(page, 9);
 
-    await expect(page.locator('#step-7')).not.toBeVisible();
+    await expect(page.locator('#step-8')).not.toBeVisible();
   });
 });

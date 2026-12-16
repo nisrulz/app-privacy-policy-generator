@@ -12,7 +12,7 @@
 - `src/tpl/modals.html` — modal wrappers for privacy simple/no-tracking/GDPR and terms.
 - `src/tpl/privacy-simple.html`, `src/tpl/privacy-no-tracking.html`, `src/tpl/privacy-gdpr.html` — privacy policy bodies. All text via `translate('key')`.
 - `src/tpl/tnc-simple.html` — T&C template. All text via `translate('key')`.
-- `src/tpl/wizard-step-1..8.html` — wizard steps. All labels via `translate('key')`.
+- `src/tpl/wizard-step-1..9.html` — wizard steps. All labels via `translate('key')`.
 - `src/tpl/info-modals.html` — Disclaimer, FAQ, and Settings modals with Vue-controlled visibility. Text via `translate('key')`.
 - `src/tpl/affiliate-flycricket.html` — Flycricket affiliate integration.
 - `src/js/main.js` — Vue app entry point. Creates the app with 3 composables (`useAppState`, `useWizard`, `useContent`) and registers `translate()`, `_updateMeta()`, `switchLocale()`, and dialog actions globally. Validation, storage, modal, and platform helpers stay private and named.

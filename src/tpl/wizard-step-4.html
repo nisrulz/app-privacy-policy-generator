@@ -1,9 +1,10 @@
 {{ define "wizardStep4" }}
 <section class="wizard-step" id="step-4" v-if="wizardStep==4">
-	<wizard-side-nav :current="4" :forward-locked="!canAdvance" :skip-services="typeOfPolicyInt === 2" @navigate="goToStep"></wizard-side-nav>
+	<wizard-side-nav :current="wizardStep" :steps="visibleSteps" @navigate="goToStep"></wizard-side-nav>
 	<div class="wizard-main">
 		<div class="wizard-scroll">
 			<h2 class="wizard-title">[[ translate('wizard.step4.title') ]]</h2>
+			<p class="wizard-subtitle wizard-heading-help">[[ translate('wizard.step4.subtitle') ]]</p>
 			<div class="control">
 				<div class="wizard-choices">
 					<wizard-choice-card v-model="typeOfApp" value="Free">[[
@@ -23,21 +24,8 @@
 					</wizard-choice-card>
 				</div>
 			</div>
-			<div class="control" v-show="typeOfPolicyInt!=2">
-				<div class="wizard-choices">
-					<wizard-check-card v-model="isLocationTracked" input-id="locationcheckbox"><span
-							class="checkbox-logo">📍</span><strong>[[ translate('wizard.step4.locationTracked') ]]</strong>
-					</wizard-check-card>
-					<wizard-check-card v-model="isAIUsed" input-id="aicheckbox"><span
-							class="checkbox-logo">🤖</span><strong>[[ translate('wizard.step4.aiUsed') ]]</strong>
-					</wizard-check-card>
-					<wizard-check-card v-model="hasDataDeletion" input-id="datadeletioncheckbox"><span
-							class="checkbox-logo">🗑️</span><strong>[[ translate('wizard.step4.dataDeletion') ]]</strong>
-					</wizard-check-card>
-				</div>
-			</div>
 		</div>
-		<wizard-dock :value="42">
+		<wizard-dock :value="40">
 			<button type="button" class="card-footer-item" @click="nextStep" :disabled="!canAdvance">[[
 				translate('wizard.step4.next') ]]
 			</button>

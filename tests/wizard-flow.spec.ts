@@ -24,12 +24,15 @@ test.describe('Wizard Flow', () => {
     await clickNext(page);
     await expectStep(page, 6);
 
-    await page.locator('#devName').fill('Test Developer');
     await clickNext(page);
     await expectStep(page, 7);
 
+    await page.locator('#devName').fill('Test Developer');
     await clickNext(page);
     await expectStep(page, 8);
+
+    await clickNext(page);
+    await expectStep(page, 9);
   });
 
   test('navigates through all steps with GDPR policy', async ({ page }) => {
@@ -51,12 +54,15 @@ test.describe('Wizard Flow', () => {
     await clickNext(page);
     await expectStep(page, 6);
 
-    await page.locator('#devName').fill('Test Developer');
     await clickNext(page);
     await expectStep(page, 7);
 
+    await page.locator('#devName').fill('Test Developer');
     await clickNext(page);
     await expectStep(page, 8);
+
+    await clickNext(page);
+    await expectStep(page, 9);
   });
 
   test('can navigate backwards via the step sidebar', async ({ page }) => {
@@ -83,7 +89,7 @@ test.describe('Wizard Flow', () => {
     await expect(nextBtn).toBeEnabled();
   });
 
-  test('step 6 blocks advancement without dev name', async ({ page }) => {
+  test('step 7 blocks advancement without dev name', async ({ page }) => {
     await clickStart(page);
     await fillStep2(page);
     await clickNext(page);
@@ -97,6 +103,9 @@ test.describe('Wizard Flow', () => {
 
     await clickNext(page);
     await expectStep(page, 6);
+
+    await clickNext(page);
+    await expectStep(page, 7);
 
     const nextBtn = page.locator('button.card-footer-item').filter({ hasText: 'Next' });
     await expect(nextBtn).toBeDisabled();
@@ -128,8 +137,8 @@ test.describe('Wizard Flow', () => {
 
     await expect(sideItems.nth(7)).toBeDisabled();
 
-    await clickSideStep(page, 6);
-    await expectStep(page, 6);
+    await clickSideStep(page, 7);
+    await expectStep(page, 7);
     await expect(sideItems.nth(7)).toBeDisabled();
 
     await page.locator('#devName').fill('Test Dev');

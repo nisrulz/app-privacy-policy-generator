@@ -28,7 +28,7 @@ test.describe('canAdvance blocking behavior', () => {
     await expectStep(page, 2);
   });
 
-  test('clicking Next on step 6 with Individual and empty devName does not advance', async ({ page }) => {
+  test('clicking Next on step 7 with Individual and empty devName does not advance', async ({ page }) => {
     await navigateToStep2(page);
     await page.locator('#appName').fill('Test App');
     await page.locator('#appContact').fill('test@example.com');
@@ -40,12 +40,14 @@ test.describe('canAdvance blocking behavior', () => {
     await expectStep(page, 5);
     await clickNext(page);
     await expectStep(page, 6);
+    await clickNext(page);
+    await expectStep(page, 7);
     await page.locator('input[type="radio"][value="Individual"]').check();
     await clickDisabledNext(page);
-    await expectStep(page, 6);
+    await expectStep(page, 7);
   });
 
-  test('clicking Next on step 6 with Company and empty companyName does not advance', async ({ page }) => {
+  test('clicking Next on step 7 with Company and empty companyName does not advance', async ({ page }) => {
     await navigateToStep2(page);
     await page.locator('#appName').fill('Test App');
     await page.locator('#appContact').fill('test@example.com');
@@ -57,9 +59,11 @@ test.describe('canAdvance blocking behavior', () => {
     await expectStep(page, 5);
     await clickNext(page);
     await expectStep(page, 6);
+    await clickNext(page);
+    await expectStep(page, 7);
     await page.locator('input[type="radio"][value="Company"]').check();
     await clickDisabledNext(page);
-    await expectStep(page, 6);
+    await expectStep(page, 7);
   });
 
   test('Next button is disabled when canAdvance is false', async ({ page }) => {

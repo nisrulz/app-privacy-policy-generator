@@ -13,17 +13,19 @@ test.describe('GDPR policy conditional sections', () => {
     await page.locator('#businessAddress').fill('123 EU Street');
     await clickNext(page);
     await expectStep(page, 4);
+    await clickNext(page);
+    await expectStep(page, 5);
     // Enable location tracking
     await page.locator('label[for="locationcheckbox"]').click();
     await clickNext(page);
-    await expectStep(page, 5);
-    await clickNext(page);
     await expectStep(page, 6);
-    await page.locator('#devName').fill('John Doe');
     await clickNext(page);
     await expectStep(page, 7);
+    await page.locator('#devName').fill('John Doe');
     await clickNext(page);
     await expectStep(page, 8);
+    await clickNext(page);
+    await expectStep(page, 9);
 
     await page.locator('button.wizard-doc-card').filter({ hasText: 'Privacy Policy' }).click();
     await page.waitForTimeout(500);
@@ -42,16 +44,18 @@ test.describe('GDPR policy conditional sections', () => {
     await page.locator('#businessAddress').fill('123 EU Street');
     await clickNext(page);
     await expectStep(page, 4);
-    // Leave location tracking unchecked
     await clickNext(page);
     await expectStep(page, 5);
+    // Leave location tracking unchecked
     await clickNext(page);
     await expectStep(page, 6);
-    await page.locator('#devName').fill('John Doe');
     await clickNext(page);
     await expectStep(page, 7);
+    await page.locator('#devName').fill('John Doe');
     await clickNext(page);
     await expectStep(page, 8);
+    await clickNext(page);
+    await expectStep(page, 9);
 
     await page.locator('button.wizard-doc-card').filter({ hasText: 'Privacy Policy' }).click();
     await page.waitForTimeout(500);
@@ -70,17 +74,19 @@ test.describe('GDPR policy conditional sections', () => {
     await page.locator('#businessAddress').fill('123 EU Street');
     await clickNext(page);
     await expectStep(page, 4);
+    await clickNext(page);
+    await expectStep(page, 5);
     // Enable AI
     await page.locator('label[for="aicheckbox"]').click();
     await clickNext(page);
-    await expectStep(page, 5);
-    await clickNext(page);
     await expectStep(page, 6);
-    await page.locator('#devName').fill('John Doe');
     await clickNext(page);
     await expectStep(page, 7);
+    await page.locator('#devName').fill('John Doe');
     await clickNext(page);
     await expectStep(page, 8);
+    await clickNext(page);
+    await expectStep(page, 9);
 
     await page.locator('button.wizard-doc-card').filter({ hasText: 'Privacy Policy' }).click();
     await page.waitForTimeout(500);
@@ -99,17 +105,19 @@ test.describe('GDPR policy conditional sections', () => {
     await page.locator('#businessAddress').fill('123 EU Street');
     await clickNext(page);
     await expectStep(page, 4);
+    await clickNext(page);
+    await expectStep(page, 5);
     // Enable data deletion
     await page.locator('label[for="datadeletioncheckbox"]').click();
     await clickNext(page);
-    await expectStep(page, 5);
-    await clickNext(page);
     await expectStep(page, 6);
-    await page.locator('#devName').fill('John Doe');
     await clickNext(page);
     await expectStep(page, 7);
+    await page.locator('#devName').fill('John Doe');
     await clickNext(page);
     await expectStep(page, 8);
+    await clickNext(page);
+    await expectStep(page, 9);
 
     await page.locator('button.wizard-doc-card').filter({ hasText: 'Privacy Policy' }).click();
     await page.waitForTimeout(500);
@@ -132,12 +140,14 @@ test.describe('GDPR policy conditional sections', () => {
     await expectStep(page, 5);
     await clickNext(page);
     await expectStep(page, 6);
-    await page.locator('#devName').fill('John Doe');
     await clickNext(page);
     await expectStep(page, 7);
-    // Don't enable any services
+    await page.locator('#devName').fill('John Doe');
     await clickNext(page);
     await expectStep(page, 8);
+    // Don't enable any services
+    await clickNext(page);
+    await expectStep(page, 9);
 
     await page.locator('button.wizard-doc-card').filter({ hasText: 'Privacy Policy' }).click();
     await page.waitForTimeout(500);
@@ -161,14 +171,16 @@ test.describe('GDPR policy conditional sections', () => {
     await expectStep(page, 5);
     await clickNext(page);
     await expectStep(page, 6);
-    await page.locator('#devName').fill('John Doe');
     await clickNext(page);
     await expectStep(page, 7);
+    await page.locator('#devName').fill('John Doe');
+    await clickNext(page);
+    await expectStep(page, 8);
     // Enable a service
     const firstLabel = page.locator('.scrollable-thirdparty.content label').first();
     await firstLabel.click();
     await clickNext(page);
-    await expectStep(page, 8);
+    await expectStep(page, 9);
 
     await page.locator('button.wizard-doc-card').filter({ hasText: 'Privacy Policy' }).click();
     await page.waitForTimeout(500);
@@ -191,11 +203,13 @@ test.describe('GDPR policy conditional sections', () => {
     await expectStep(page, 5);
     await clickNext(page);
     await expectStep(page, 6);
-    await page.locator('#devName').fill('John Doe');
     await clickNext(page);
     await expectStep(page, 7);
+    await page.locator('#devName').fill('John Doe');
     await clickNext(page);
     await expectStep(page, 8);
+    await clickNext(page);
+    await expectStep(page, 9);
 
     await page.locator('button.wizard-doc-card').filter({ hasText: 'Privacy Policy' }).click();
     await page.waitForTimeout(500);
@@ -218,11 +232,13 @@ test.describe('GDPR policy conditional sections', () => {
     await expectStep(page, 5);
     await clickNext(page);
     await expectStep(page, 6);
-    await page.locator('#devName').fill('John Doe');
     await clickNext(page);
     await expectStep(page, 7);
+    await page.locator('#devName').fill('John Doe');
     await clickNext(page);
     await expectStep(page, 8);
+    await clickNext(page);
+    await expectStep(page, 9);
 
     await page.locator('button.wizard-doc-card').filter({ hasText: 'Privacy Policy' }).click();
     await page.waitForTimeout(500);

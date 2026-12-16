@@ -490,14 +490,35 @@
   color: var(--wz-text);
 }
 
+.wizard-heading-help {
+  color: var(--wz-muted);
+  font-weight: 500;
+}
+
 .wizard-choices {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(215px, 1fr));
   gap: 0.75rem;
+  max-width: 860px;
   margin-bottom: 0.5rem;
 
   .wizard-check-card {
     margin-bottom: 0;
+  }
+}
+
+.wizard-field-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem 1.5rem;
+  max-width: 860px;
+
+  > .control {
+    margin-bottom: 0;
+  }
+
+  > .is-full {
+    grid-column: 1 / -1;
   }
 }
 
@@ -597,6 +618,7 @@
   min-height: 0;
 
   > .input {
+    max-width: 420px;
     margin-bottom: 0.75rem;
   }
 
@@ -778,6 +800,7 @@
 }
 
 .wizard-footnote {
+  max-width: 860px;
   margin: 0.4rem 0;
   color: var(--wz-muted);
   font-size: 0.95rem;
@@ -834,8 +857,9 @@
 
 .wizard-doc-cards {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
   gap: 0.9rem;
+  max-width: 860px;
   margin: 1.5rem 0 1.75rem;
 }
 
@@ -981,7 +1005,8 @@
     font-size: 1.25rem;
   }
 
-  .wizard-choices {
+  .wizard-choices,
+  .wizard-field-grid {
     grid-template-columns: 1fr;
   }
 
