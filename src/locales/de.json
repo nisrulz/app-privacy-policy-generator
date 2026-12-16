@@ -483,5 +483,11 @@
   "misc.themeToggle": "Helles oder dunkles Design wählen",
   "misc.startOver": "Neu beginnen",
   "misc.startOverConfirm": "Neu beginnen? Alle eingegebenen Daten werden gelöscht.",
-  "misc.locale": "Sprache"
+  "misc.locale": "Sprache",
+  "misc.accentLabel": "Akzentfarbe",
+  "misc.settings": "Einstellungen",
+  "misc.theme": "Design",
+  "misc.accentBlue": "Blauer Akzent",
+  "misc.accentViolet": "Violetter Akzent",
+  "misc.accentTeal": "Türkiser Akzent"
 }

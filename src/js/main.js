@@ -766,22 +766,36 @@ var appWizard = useWizard(appState);
 var appContent = useContent(appState, appWizard);
 translationScopes = [appState, appWizard];
 
+var ACCENT_OPTIONS = [
+  { id: "blue", key: "misc.accentBlue" },
+  { id: "violet", key: "misc.accentViolet" },
+  { id: "teal", key: "misc.accentTeal" }
+];
+var currentAccent = Vue.ref(document.documentElement.getAttribute("data-accent") || "blue");
+
+function setAccent(id) {
+  themeToggle.setAccent(id);
+  currentAccent.value = id;
+}
+
 var app = Vue.createApp({
   delimiters: ['[[', ']]'],
   setup: function () {
-    return Object.assign({}, Vue.toRefs(appState), Vue.toRefs(appWizard), appContent);
+    return Object.assign({}, Vue.toRefs(appState), Vue.toRefs(appWizard), appContent, {
+      accentOptions: ACCENT_OPTIONS,
+      currentAccent: currentAccent,
+      setAccent: setAccent
+    });
   },
   mounted: function () {
     this.$nextTick(function () {
       _updateMeta();
-      themeToggle.updateGlyphs();
       themeToggle.updateLogos();
     });
   },
   watch: {
     wizardStep: function () {
       this.$nextTick(function () {
-        themeToggle.updateGlyphs();
         themeToggle.updateLogos();
       });
     }

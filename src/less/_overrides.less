@@ -1,9 +1,37 @@
-.modal-card-head .delete {
-  background-color: rgba(0, 0, 0, 0.5);
+.modal-card {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  box-shadow: none;
+}
 
-  &::after,
-  &::before {
-    background-color: #fff;
+.modal-card-head {
+  min-height: 0;
+  padding: 1rem 1.4rem 0.75rem;
+  border-bottom: 1px solid var(--color-border);
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+  background: var(--color-bg);
+  box-shadow: none;
+}
+
+.modal-card-title {
+  color: var(--color-text);
+  font-size: 1.05rem;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+.modal-card-head .delete {
+  background: transparent;
+
+  &::before,
+  &::after {
+    background: var(--color-text-muted);
+  }
+
+  &:hover::before,
+  &:hover::after {
+    background: var(--color-text);
   }
 
   &::after {
@@ -11,11 +39,28 @@
   }
 }
 
+.modal-card-body {
+  background: var(--color-surface);
+}
+
 .button {
   margin: 0.5em;
   height: 2.5em;
   padding-left: 1.25em;
   padding-right: 1.25em;
+}
+
+.button.is-primary {
+  border-color: var(--color-accent);
+  background-color: var(--color-accent);
+  color: var(--color-on-accent);
+
+  &:hover,
+  &:focus {
+    border-color: var(--color-accent-hover);
+    background-color: var(--color-accent-hover);
+    color: var(--color-on-accent);
+  }
 }
 
 .checkbox,
@@ -96,32 +141,18 @@ button.card-footer-item {
   justify-content: center;
   height: 32px;
   padding: 0 0.75rem;
-  border: 1px solid @color-border;
-  border-radius: 9999px;
-  background: @color-bg;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface);
   line-height: 1;
   text-decoration: none;
-  color: @color-text;
+  color: var(--color-text-secondary);
   font-size: 0.85rem;
-}
-
-select.locale-dropdown {
-  font-size: 0.85rem;
-  padding: 0.15rem 0.3rem;
-  border: 1px solid @color-border;
-  border-radius: 4px;
-  background: @color-bg;
-  color: inherit;
-  cursor: pointer;
-  vertical-align: middle;
-
-  &:hover {
-    border-color: @color-link;
-  }
 }
 
 #app {
-  padding-top: 2.5em;
+  max-width: none;
+  padding: 2em 1.25em;
 }
 
 input[type="checkbox"] {
@@ -145,7 +176,7 @@ input[type="checkbox"] {
       display: block;
       width: 20px;
       height: 20px;
-      border: 1px solid #6cc0e5;
+      border: 1px solid var(--color-accent-text);
       position: absolute;
       left: 0;
       top: 0;
@@ -185,6 +216,23 @@ body.has-open-modal {
 .modal-card-foot {
   flex-wrap: wrap;
   gap: 0.5rem;
+  border-top: 1px solid var(--color-border);
+  border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+  background: var(--color-surface);
+  box-shadow: none;
+}
+
+.modal-card-foot .button.is-info {
+  border-color: var(--color-accent);
+  background-color: var(--color-accent);
+  color: var(--color-on-accent);
+
+  &:hover,
+  &:focus {
+    border-color: var(--color-accent-hover);
+    background-color: var(--color-accent-hover);
+    color: var(--color-on-accent);
+  }
 }
 
 .export-status {
@@ -194,11 +242,11 @@ body.has-open-modal {
   z-index: 100;
   max-width: calc(100% - 2rem);
   padding: 0.65rem 1rem;
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  border-radius: @border-radius;
-  background: rgba(20, 20, 24, 0.94);
-  box-shadow: 0 0.5rem 1.5rem rgba(0, 0, 0, 0.25);
-  color: #fff;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius);
+  background: var(--color-text);
+  box-shadow: var(--shadow-md);
+  color: var(--color-bg);
   font-size: 0.9rem;
   text-align: center;
   opacity: 0;
@@ -209,20 +257,5 @@ body.has-open-modal {
   &.is-visible {
     opacity: 1;
     transform: translate(-50%, 0);
-  }
-}
-
-.wizard-progress-row {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-
-  .progress {
-    flex: 1;
-    margin: 0;
-  }
-
-  .link-button {
-    white-space: nowrap;
   }
 }

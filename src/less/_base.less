@@ -28,13 +28,13 @@ li {
 
     > .title,
     > .subtitle {
-      color: @color-black;
+      color: var(--color-text);
     }
   }
 }
 
 .hero.is-primary .subtitle a:not(.button) {
-  color: @color-black;
+  color: var(--color-text);
 }
 
 img.social-logo {
@@ -44,14 +44,10 @@ img.social-logo {
   width: 20px;
 }
 
-#app > :nth-child(2) {
-  padding-top: 0;
-}
-
 .help.form-label {
   font-size: 1em;
   font-weight: 600;
-  color: #565656;
+  color: var(--color-text-secondary);
 }
 
 .center-block {
@@ -75,13 +71,19 @@ img.social-logo {
 }
 
 .menu-list li a:hover {
-  background: #d9d9d9;
+  background: var(--color-surface-alt);
 }
 
 .notification a:not(.button):not(.dropdown-item) {
   text-decoration: none;
   font-weight: bolder;
-  color: mediumvioletred;
+  color: var(--color-accent-text);
+}
+
+.notification.is-warning {
+  border: 1px solid var(--color-warning-border);
+  background: var(--color-warning-soft);
+  color: var(--color-warning);
 }
 
 .token.number {
@@ -102,65 +104,15 @@ img.social-logo {
   display: block;
 }
 
-.card-content p:first-child {
-  margin-bottom: 1em;
-  font-size: 1.1em;
-  font-style: italic;
-  font-weight: bolder;
-
-  a {
-    color: #c5c5c5;
-  }
-}
-
 .heart {
   color: @color-danger;
-}
-
-#app > .columns:not(#step-1) {
-  height: calc(100vh - 2.5em);
-  flex-wrap: nowrap;
-}
-
-.column.card {
-  display: flex;
-  flex-direction: column;
-  min-height: 0;
-}
-
-.column.card > .card-footer {
-  flex-shrink: 0;
-}
-
-.card-content {
-  display: flex;
-  flex-direction: column;
-  flex: 1;
-  overflow: hidden;
-}
-
-.scrollable {
-  flex: 1;
-  min-height: 0;
-  display: flex;
-  overflow-y: auto;
-  flex-direction: column;
-  padding: 1em;
-}
-
-.thirdparty-section {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  min-height: 0;
-  overflow: hidden;
 }
 
 .scrollable-thirdparty {
   flex: 1;
   min-height: 0;
   overflow-y: auto;
-  border: solid #f3f3f3 2px;
+  border: solid var(--color-border) 2px;
   border-radius: @border-radius;
   padding: 0.5em;
 
@@ -200,7 +152,7 @@ img.social-logo {
     display: table-cell;
     vertical-align: middle;
     margin: 2em auto;
-    color: @color-muted;
+    color: var(--color-text-muted);
     display: table;
     font-family: sans-serif;
     height: 100%;
@@ -209,7 +161,7 @@ img.social-logo {
   }
 
   h1 {
-    color: @color-bg;
+    color: var(--color-surface);
     font-size: 4em;
     font-weight: 600;
     text-align: center;
@@ -219,7 +171,7 @@ img.social-logo {
     margin: 0 auto;
     width: 50%;
     text-align: center;
-    color: @color-bg;
+    color: var(--color-surface);
     font-size: 2em;
     font-weight: 200;
   }
@@ -250,26 +202,9 @@ img.social-logo {
   }
 }
 
-.hero-image {
-  width: 65%;
-}
-
 .start-btn {
   padding-left: 5em;
   padding-right: 5em;
-}
-
-.column.is-information {
-  .nav-btn {
-    cursor: grab;
-    height: 3em;
-    opacity: 0.8;
-  }
-
-  .sidebar-img {
-    pointer-events: none;
-    margin: 10em 3em 0;
-  }
 }
 
 .subtitle p {

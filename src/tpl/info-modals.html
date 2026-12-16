@@ -13,9 +13,6 @@
 			<p>[[ translate('disclaimer.text4') ]]</p>
 			<p>[[ translate('disclaimer.text5') ]]</p>
 		</section>
-		<footer class="modal-card-foot"><button class="button is-info" aria-label="close"
-				@click="toggleDisclaimerModalVisibility">[[ translate('modal.btn.ok') ]]</button>
-		</footer>
 	</div>
 </div>
 {{ end }}
@@ -41,9 +38,36 @@
 			<br><strong>[[ translate('faq.q6') ]]</strong>
 			<p>[[ translate('faq.a6') ]]</p>
 		</section>
-		<footer class="modal-card-foot"><button class="button is-info" aria-label="close"
-				@click="toggleFaqModalVisibility">[[ translate('modal.btn.ok') ]]</button>
-		</footer>
+	</div>
+</div>
+{{ end }}
+{{ define "settings" }}
+<div class="modal" id="modal-settings" role="dialog" aria-modal="true" aria-labelledby="settings-title" tabindex="-1" v-bind:class="{ 'is-active': showSettingsModal }">
+	<div class="modal-background" @click="toggleSettingsModalVisibility"></div>
+	<div class="modal-card">
+		<header class="modal-card-head">
+			<p class="modal-card-title no-select" id="settings-title">[[ translate('misc.settings') ]]</p>
+			<button class="delete" aria-label="close" @click="toggleSettingsModalVisibility"></button>
+		</header>
+		<section class="modal-card-body">
+			{{ if $.ThemeToggle }}
+				<div class="settings-row">
+					<span class="settings-row-label">[[ translate('misc.theme') ]]</span>
+					<button type="button" class="theme-toggle" :aria-label="translate('misc.themeToggle')"
+						:title="translate('misc.themeToggle')" @click="toggleTheme()">
+						{{ template "themeToggleIcons" }}
+					</button>
+				</div>
+			{{ end }}
+			<div class="settings-row">
+				<span class="settings-row-label">[[ translate('misc.accentLabel') ]]</span>
+				<div class="settings-accents" role="group" :aria-label="translate('misc.accentLabel')">
+					<button v-for="a in accentOptions" :key="a.id" type="button" class="accent-dot"
+						:class="'is-' + a.id" :aria-label="translate(a.key)" :title="translate(a.key)"
+						:aria-pressed="currentAccent === a.id" @click="setAccent(a.id)"></button>
+				</div>
+			</div>
+		</section>
 	</div>
 </div>
 {{ end }}

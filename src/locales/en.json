@@ -483,5 +483,11 @@
   "misc.themeToggle": "Switch light or dark theme",
   "misc.startOver": "Start over",
   "misc.startOverConfirm": "Start over? This clears all entered data.",
-  "misc.locale": "Language"
+  "misc.locale": "Language",
+  "misc.accentLabel": "Accent colour",
+  "misc.settings": "Settings",
+  "misc.theme": "Theme",
+  "misc.accentBlue": "Blue accent",
+  "misc.accentViolet": "Violet accent",
+  "misc.accentTeal": "Teal accent"
 }

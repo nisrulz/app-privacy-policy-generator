@@ -1,11 +1,35 @@
-@color-primary: #0bbdff;
-@color-primary-hover: #65cdf4;
-@color-link: #3273dc;
-@color-border: #dbdbdb;
-@color-bg: white;
-@color-black: black;
-@color-text: #4a4a4a;
-@color-danger: red;
-@color-muted: #888;
+// Compile-time helpers and the Bulma theme bridge.
+// Runtime colours live in _tokens.less.
+
 @font-sans: 'Open Sans', Arial, sans-serif;
 @border-radius: 8px;
+
+@color-black: var(--color-text);
+@color-link: var(--color-accent-text);
+@color-border: var(--color-border);
+@color-bg: var(--color-bg);
+@color-text: var(--color-text);
+@color-danger: var(--color-danger);
+@color-muted: var(--color-text-muted);
+
+:root {
+  --bulma-body-background-color: var(--color-bg);
+  --bulma-scheme-main: var(--color-surface);
+  --bulma-scheme-main-bis: var(--color-surface-alt);
+  --bulma-scheme-main-ter: var(--color-chip);
+  --bulma-text: var(--color-text);
+  --bulma-text-strong: var(--color-text);
+  --bulma-text-weak: var(--color-text-muted);
+  --bulma-border: var(--color-border);
+  --bulma-border-weak: var(--color-border);
+  --bulma-link: var(--color-accent-text);
+  --bulma-link-invert: var(--color-link-invert);
+  --bulma-primary: var(--color-accent);
+  --bulma-primary-invert: var(--color-on-accent);
+  --bulma-danger: var(--color-danger);
+  --bulma-danger-invert: var(--color-danger-invert);
+  --bulma-warning: var(--color-warning);
+  --bulma-warning-invert: var(--color-warning-invert);
+  --bulma-success: var(--color-success);
+  --bulma-success-invert: var(--color-success-invert);
+}
