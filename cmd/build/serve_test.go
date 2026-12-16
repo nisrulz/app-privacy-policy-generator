@@ -3,8 +3,34 @@ package main
 import (
 	"net/http"
 	"net/http/httptest"
+	"strings"
 	"testing"
 )
+
+func TestSecurityHeadersMiddleware(t *testing.T) {
+	handler := securityHeadersMiddleware(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		w.Write([]byte("ok"))
+	}))
+
+	for _, path := range []string{"/", "/reviews.html"} {
+		recorder := httptest.NewRecorder()
+		handler.ServeHTTP(recorder, httptest.NewRequest("GET", path, nil))
+		if got := recorder.Header().Get("X-Content-Type-Options"); got != "nosniff" {
+			t.Fatalf("%s X-Content-Type-Options = %q, want nosniff", path, got)
+		}
+		if got := recorder.Header().Get("X-Frame-Options"); got != "DENY" {
+			t.Fatalf("%s X-Frame-Options = %q, want DENY", path, got)
+		}
+		if got := recorder.Header().Get("Content-Security-Policy"); got == "" {
+			t.Fatalf("%s is missing Content-Security-Policy", path)
+		}
+		if path == "/reviews.html" {
+			if got := recorder.Header().Get("Content-Security-Policy"); strings.Contains(got, "unsafe-eval") {
+				t.Fatalf("%s policy should not allow unsafe-eval: %q", path, got)
+			}
+		}
+	}
+}
 
 func TestGzipMiddlewareSetsVary(t *testing.T) {
 	handler := gzipMiddleware(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {

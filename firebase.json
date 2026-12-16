@@ -8,7 +8,7 @@
         "headers": [
           {
             "key": "Content-Security-Policy",
-            "value": "default-src 'self'; base-uri 'none'; script-src 'self' 'unsafe-eval'; worker-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; frame-src 'none'; frame-ancestors 'none'; object-src 'none'; form-action 'self' https://app.flycricket.com; manifest-src 'self'"
+            "value": "default-src 'self'; base-uri 'none'; script-src 'self' 'unsafe-eval'; script-src-attr 'none'; worker-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; frame-src 'none'; frame-ancestors 'none'; object-src 'none'; form-action 'self' https://app.flycricket.com; manifest-src 'self'"
           },
           {
             "key": "X-Content-Type-Options",
@@ -28,11 +28,19 @@
           },
           {
             "key": "Strict-Transport-Security",
-            "value": "max-age=31536000"
+            "value": "max-age=31536000; includeSubDomains"
           },
           {
             "key": "Cross-Origin-Opener-Policy",
             "value": "same-origin"
+          },
+          {
+            "key": "Cross-Origin-Resource-Policy",
+            "value": "same-origin"
+          },
+          {
+            "key": "X-Permitted-Cross-Domain-Policies",
+            "value": "none"
           }
         ]
       },
@@ -86,7 +94,7 @@
         "headers": [
           {
             "key": "Cache-Control",
-            "value": "no-cache"
+            "value": "public, max-age=3600, stale-while-revalidate=86400"
           },
           {
             "key": "X-Robots-Tag",
@@ -97,6 +105,10 @@
       {
         "source": "/reviews.html",
         "headers": [
+          {
+            "key": "Content-Security-Policy",
+            "value": "default-src 'self'; base-uri 'none'; script-src 'self'; script-src-attr 'none'; worker-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; frame-src 'none'; frame-ancestors 'none'; object-src 'none'; form-action 'none'; manifest-src 'self'"
+          },
           {
             "key": "X-Robots-Tag",
             "value": "noindex, nofollow"
