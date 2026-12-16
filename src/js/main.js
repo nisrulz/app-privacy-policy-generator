@@ -1,13 +1,19 @@
-function escapeHtml(value) {
-  return String(value)
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;")
-    .replace(/'/g, "&#39;")
-}
+var MOBILE_GATE_QUERY = "(max-width: 1023.98px)";
+var LOCALE_CODE_PATTERN = /^[a-z]{2}(?:-[A-Za-z]{2})?$/;
 
 var translationScopes = [];
+
+var META_FIELDS = [
+  ['meta[name="description"]', "meta.description"],
+  ['meta[property="og:title"]', "meta.og.title"],
+  ['meta[property="og:description"]', "meta.og.description"],
+  ['meta[name="twitter:title"]', "meta.twitter.title"],
+  ['meta[name="twitter:description"]', "meta.twitter.description"],
+];
+
+function currentLocaleData() {
+  return window.__locale || {};
+}
 
 function translationValue(name, params) {
   if (params && Object.prototype.hasOwnProperty.call(params, name)) return params[name];
@@ -17,40 +23,37 @@ function translationValue(name, params) {
   return undefined;
 }
 
-function interpolateTranslation(key, params, escapeValues) {
-  var localeData = window.__locale || {}
-  var text = localeData[key]
-  if (text === undefined || text === null) return key
-  return text.replace(/\{\{\s*(\w+)\s*\}\}/g, function (match, name) {
-    var value = translationValue(name, params)
-    if (value === undefined) return match
-    if (escapeValues) return escapeHtml(value)
-    return value
-  })
+function interpolateTranslation(key, params) {
+  var localeData = currentLocaleData();
+  var text = localeData[key];
+  if (text === undefined || text === null) return key;
+  return String(text).replace(/\{\{\s*(\w+)\s*\}\}/g, function (match, name) {
+    var value = translationValue(name, params);
+    if (value === undefined) return match;
+    return String(value);
+  });
 }
 
 function translate(key, params) {
-  return interpolateTranslation(key, params, false)
-}
-
-function translateHtml(key, params) {
-  return interpolateTranslation(key, params, true)
+  return interpolateTranslation(key, params);
 }
 
 function updateMetaContent(selector, value) {
-  if (!value) return
-  var element = document.querySelector(selector)
-  if (element) element.setAttribute('content', value)
+  if (!value) return;
+  var element = document.querySelector(selector);
+  if (element) element.setAttribute("content", value);
+}
+
+function applyMetaContent(locale) {
+  META_FIELDS.forEach(function (field) {
+    updateMetaContent(field[0], locale[field[1]]);
+  });
 }
 
 function _updateMeta() {
-  var locale = window.__locale || {}
-  if (locale['meta.title']) document.title = locale['meta.title']
-  updateMetaContent('meta[name="description"]', locale['meta.description'])
-  updateMetaContent('meta[property="og:title"]', locale['meta.og.title'])
-  updateMetaContent('meta[property="og:description"]', locale['meta.og.description'])
-  updateMetaContent('meta[name="twitter:title"]', locale['meta.twitter.title'])
-  updateMetaContent('meta[name="twitter:description"]', locale['meta.twitter.description'])
+  var locale = currentLocaleData();
+  if (locale["meta.title"]) document.title = locale["meta.title"];
+  applyMetaContent(locale);
 }
 
 var PERSIST_KEY = "appPrivacyPolicyState";
@@ -59,9 +62,21 @@ var PERSIST_TTL_MS = 24 * 60 * 60 * 1000;
 var STRING_FIELDS = ["iOrWe", "typeOfApp", "typeOfDev", "appName", "appContact", "businessAddress",
   "euRepresentative", "devName", "companyName", "pidInfoIn", "effectiveFromDate"];
 var BOOLEAN_FIELDS = ["isLocationTracked", "isAIUsed", "hasDataDeletion"];
+var ALLOWED_POLICY_TYPES = [1, 2, 3];
+var MIN_AGE_OF_CONSENT = 13;
+var MAX_AGE_OF_CONSENT = 18;
 var LAST_STEP = 8;
 var THIRD_PARTY_STEP = 7;
 var NO_TRACKING_POLICY = 2;
+var REQUIRED_STEPS = [2, 3, 5, 6];
+
+function isValidAge(value) {
+  return (
+    Number.isInteger(Number(value)) &&
+    Number(value) >= MIN_AGE_OF_CONSENT &&
+    Number(value) <= MAX_AGE_OF_CONSENT
+  );
+}
 
 function clearPersisted(key) {
   try {
@@ -91,67 +106,81 @@ function readPersisted(key) {
     clearPersisted(key);
     return null;
   }
-  if (!envelope || typeof envelope.savedAt !== "number" || Date.now() - envelope.savedAt > PERSIST_TTL_MS) {
+  if (!isPersistedEnvelopeValid(envelope)) {
     clearPersisted(key);
     return null;
   }
   return envelope.payload;
 }
 
+function isPersistedEnvelopeValid(envelope) {
+  if (!envelope || typeof envelope.savedAt !== "number") return false;
+  return Date.now() - envelope.savedAt <= PERSIST_TTL_MS;
+}
+
+function pendingThirdPartyServiceNames(state) {
+  return state.thirdPartyServices
+    .filter(function (item) { return item.enabled; })
+    .map(function (item) { return item.name; });
+}
+
 function persistedState(state) {
-  return {
-    iOrWe: state.iOrWe,
-    typeOfApp: state.typeOfApp,
-    typeOfDev: state.typeOfDev,
-    appName: state.appName,
-    appContact: state.appContact,
-    businessAddress: state.businessAddress,
-    euRepresentative: state.euRepresentative,
-    devName: state.devName,
-    companyName: state.companyName,
-    pidInfoIn: state.pidInfoIn,
-    effectiveFromDate: state.effectiveFromDate,
+  var snapshot = {
     platforms: Object.assign({}, state.platforms),
     typeOfPolicyInt: state.typeOfPolicyInt,
-    isLocationTracked: state.isLocationTracked,
     ageOfDigitalConsent: state.ageOfDigitalConsent,
-    isAIUsed: state.isAIUsed,
-    hasDataDeletion: state.hasDataDeletion,
-    thirdPartyEnabled: state.thirdPartyServices
-      .filter(function (item) { return item.enabled; })
-      .map(function (item) { return item.name; }),
+    thirdPartyEnabled: pendingThirdPartyServiceNames(state),
   };
+  STRING_FIELDS.forEach(function (key) {
+    snapshot[key] = state[key];
+  });
+  BOOLEAN_FIELDS.forEach(function (key) {
+    snapshot[key] = state[key];
+  });
+  return snapshot;
+}
+
+function restoreStringFields(state, saved) {
+  STRING_FIELDS.forEach(function (key) {
+    if (typeof saved[key] === "string") state[key] = saved[key];
+  });
+}
+
+function restoreScalarFields(state, saved) {
+  if (ALLOWED_POLICY_TYPES.includes(saved.typeOfPolicyInt)) {
+    state.typeOfPolicyInt = saved.typeOfPolicyInt;
+  }
+  if (typeof saved.ageOfDigitalConsent === "number" && isValidAge(saved.ageOfDigitalConsent)) {
+    state.ageOfDigitalConsent = saved.ageOfDigitalConsent;
+  }
+  BOOLEAN_FIELDS.forEach(function (key) {
+    if (typeof saved[key] === "boolean") state[key] = saved[key];
+  });
+}
+
+function restorePlatforms(state, savedPlatforms) {
+  if (!savedPlatforms || typeof savedPlatforms !== "object") return;
+  Object.keys(state.platforms).forEach(function (key) {
+    if (typeof savedPlatforms[key] === "boolean") state.platforms[key] = savedPlatforms[key];
+  });
+}
+
+function restoreThirdPartyServices(state, savedNames) {
+  if (!Array.isArray(savedNames)) return;
+  var enabled = new Set(savedNames);
+  state.thirdPartyServices.forEach(function (item) {
+    item.enabled = enabled.has(item.name);
+  });
 }
 
 function restoreState(state) {
   var saved = readPersisted(PERSIST_KEY);
   if (!saved || typeof saved !== "object") return;
 
-  STRING_FIELDS.forEach(function (key) {
-    if (typeof saved[key] === "string") state[key] = saved[key];
-  });
-
-  if ([1, 2, 3].includes(saved.typeOfPolicyInt)) state.typeOfPolicyInt = saved.typeOfPolicyInt;
-  if (Number.isInteger(saved.ageOfDigitalConsent) && saved.ageOfDigitalConsent >= 13 && saved.ageOfDigitalConsent <= 18) {
-    state.ageOfDigitalConsent = saved.ageOfDigitalConsent;
-  }
-
-  BOOLEAN_FIELDS.forEach(function (key) {
-    if (typeof saved[key] === "boolean") state[key] = saved[key];
-  });
-
-  if (saved.platforms && typeof saved.platforms === "object") {
-    Object.keys(state.platforms).forEach(function (key) {
-      if (typeof saved.platforms[key] === "boolean") state.platforms[key] = saved.platforms[key];
-    });
-  }
-
-  if (Array.isArray(saved.thirdPartyEnabled)) {
-    var enabled = new Set(saved.thirdPartyEnabled);
-    state.thirdPartyServices.forEach(function (item) {
-      item.enabled = enabled.has(item.name);
-    });
-  }
+  restoreStringFields(state, saved);
+  restoreScalarFields(state, saved);
+  restorePlatforms(state, saved.platforms);
+  restoreThirdPartyServices(state, saved.thirdPartyEnabled);
 }
 
 function watchForPersistence(state) {
@@ -211,6 +240,7 @@ function useAppState() {
     showTermsModal: false,
     showDisclaimerModal: false,
     showFaqModal: false,
+    showSettingsModal: false,
     platforms: {
       Android: true,
       iOS: false,
@@ -239,15 +269,25 @@ function useAppState() {
     });
   });
 
+  function enabledServicesWithLink(linkType) {
+    return state.thirdPartyServices.filter(function (item) {
+      return item.enabled && item.link && item.link[linkType];
+    });
+  }
+
+  function servicesWithAnyLink() {
+    return state.thirdPartyServices.filter(function (item) {
+      return item.link && (item.link.privacy || item.link.terms);
+    });
+  }
+
   state.enabledThirdPartyServicesWithPrivacy = computed(function () {
-    return state.thirdPartyServices.filter(function (item) { return item.enabled && item.link && item.link.privacy; });
+    return enabledServicesWithLink("privacy");
   });
   state.enabledThirdPartyServicesWithTerms = computed(function () {
-    return state.thirdPartyServices.filter(function (item) { return item.enabled && item.link && item.link.terms; });
+    return enabledServicesWithLink("terms");
   });
-  state.thirdPartyServicesWithPrivacyOrTerms = computed(function () {
-    return state.thirdPartyServices.filter(function (item) { return (item.link && item.link.privacy) || (item.link && item.link.terms); });
-  });
+  state.thirdPartyServicesWithPrivacyOrTerms = computed(servicesWithAnyLink);
 
   restoreState(state);
   watchForPersistence(state);
@@ -286,17 +326,6 @@ function useWizard(state) {
     return wizard.isStepValid(wizard.wizardStep);
   });
 
-  wizard.selectedPlatformsLabel = computed(function () {
-    var locale = window.__locale || {};
-    var labels = [];
-    if (state.platforms.Android) labels.push(locale["platform.android"] || "Android");
-    if (state.platforms.iOS) labels.push(locale["platform.ios"] || "iOS");
-    if (state.platforms.KaiOS) labels.push(locale["platform.kaios"] || "KaiOS");
-    if (state.platforms.Windows) labels.push(locale["platform.windows"] || "Windows");
-    if (state.platforms.Web) labels.push(locale["platform.web"] || "Web");
-    return labels.length ? labels.join(", ") : translate("platform.selectedNone");
-  });
-
   wizard.isMobileApp = computed(function () {
     return state.platforms.Android || state.platforms.iOS || state.platforms.KaiOS;
   });
@@ -331,21 +360,39 @@ function useWizard(state) {
     wizard.wizardStep -= 1;
   };
 
+  wizard.canGoToStep = function (step) {
+    var target = Number(step);
+    if (!Number.isInteger(target) || target < 1 || target > LAST_STEP) return false;
+    if (target === THIRD_PARTY_STEP && skipsThirdPartyStep(state)) target = LAST_STEP;
+    if (target <= wizard.wizardStep) return true;
+    if (!wizard.canAdvance) return false;
+    return REQUIRED_STEPS.every(function (required) {
+      return required >= target || wizard.isStepValid(required);
+    });
+  };
+
+  wizard.goToStep = function (step) {
+    var target = Number(step);
+    if (!wizard.canGoToStep(target)) return;
+    if (target === THIRD_PARTY_STEP && skipsThirdPartyStep(state)) target = LAST_STEP;
+    wizard.wizardStep = target;
+  };
+
   wizard.isAppOpenSource = function () {
     return state.typeOfApp === "Open Source";
   };
 
   wizard.generate = function () {
     if (!wizard.validateRequiredFields()) return false;
-    _setDevOrCompanyName();
-    _setPidInfo();
-    _setAppTypeText();
-    _setPlatformText();
+    updateDevOrCompanyName();
+    updatePidInfo();
+    updateAppTypeText();
+    updatePlatformText();
     return true;
   };
 
   wizard.validateRequiredFields = function () {
-    return [2, 3, 5, 6].every(function (step) {
+    return REQUIRED_STEPS.every(function (step) {
       return wizard.isStepValid(step);
     });
   };
@@ -355,21 +402,33 @@ function useWizard(state) {
       case 2:
         return wizard.isNonEmpty(state.appName) && wizard.isEmailValid(state.appContact);
       case 3:
-        return (
-          (state.typeOfPolicyInt !== 3 || wizard.isNonEmpty(state.businessAddress)) &&
-          wizard.isDateValid(state.effectiveFromDate) &&
-          wizard.isAgeValid(state.ageOfDigitalConsent)
-        );
+        return isPolicyDetailsStepValid();
       case 5:
-        return Object.values(state.platforms).some(Boolean);
+        return hasSelectedPlatform();
       case 6:
-        if (state.typeOfDev === "Individual") return wizard.isNonEmpty(state.devName);
-        if (state.typeOfDev === "Company") return wizard.isNonEmpty(state.companyName);
-        return false;
+        return isDeveloperStepValid();
       default:
         return true;
     }
   };
+
+  function isPolicyDetailsStepValid() {
+    return (
+      (state.typeOfPolicyInt !== 3 || wizard.isNonEmpty(state.businessAddress)) &&
+      wizard.isDateValid(state.effectiveFromDate) &&
+      wizard.isAgeValid(state.ageOfDigitalConsent)
+    );
+  }
+
+  function hasSelectedPlatform() {
+    return Object.values(state.platforms).some(Boolean);
+  }
+
+  function isDeveloperStepValid() {
+    if (state.typeOfDev === "Individual") return wizard.isNonEmpty(state.devName);
+    if (state.typeOfDev === "Company") return wizard.isNonEmpty(state.companyName);
+    return false;
+  }
 
   wizard.isNonEmpty = function (value) {
     return String(value || "").trim().length > 0;
@@ -379,9 +438,7 @@ function useWizard(state) {
     return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(value || "").trim());
   };
 
-  wizard.isAgeValid = function (value) {
-    return Number.isInteger(Number(value)) && Number(value) >= 13 && Number(value) <= 18;
-  };
+  wizard.isAgeValid = isValidAge;
 
   wizard.isDateValid = function (value) {
     var match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(value || ""));
@@ -394,33 +451,32 @@ function useWizard(state) {
     );
   };
 
-  function _setDevOrCompanyName() {
+  function updateDevOrCompanyName() {
     state.devOrCompanyName =
       state.typeOfDev === "Individual" ? state.devName : state.companyName;
   }
 
-  function _setPidInfo() {
+  function updatePidInfo() {
     if (state.pidInfoIn === "") {
       state.pidInfo = ".";
-    } else {
-      var prefix = translate("misc.pidInfoPrefix");
-      var suffix = translate("misc.pidInfoSuffix");
-      state.pidInfo = prefix + state.pidInfoIn + suffix;
+      return;
     }
+    state.pidInfo =
+      translate("misc.pidInfoPrefix") + state.pidInfoIn + translate("misc.pidInfoSuffix");
   }
 
-  function _setAppTypeText() {
+  function updateAppTypeText() {
     state.typeOfAppTxt = ["Open Source", "Ad Supported"].includes(state.typeOfApp)
       ? "an " + state.typeOfApp
       : "a " + state.typeOfApp;
   }
 
-  function platformWord(key) {
-    var locale = window.__locale || {};
+  function localizedPlatformWord(key) {
+    var locale = currentLocaleData();
     return locale[key] || key;
   }
 
-  function _joinList(items, sepTwo, sepLast) {
+  function joinLocalizedList(items, sepTwo, sepLast) {
     if (items.length === 1) return items[0];
     if (items.length === 2) return items[0] + " " + sepTwo + " " + items[1];
     return items.slice(0, -1).join(", ") + sepLast + items[items.length - 1];
@@ -432,31 +488,32 @@ function useWizard(state) {
     { selected: "isWebApp", desc: "webBrowsers", one: "computer", many: "computers", variant: "web" }
   ];
 
-  function _selectedPlatforms() {
-    return PLATFORM_WORDS.filter(function (p) { return wizard[p.selected]; });
+  function selectedPlatforms() {
+    return PLATFORM_WORDS.filter(function (platform) { return wizard[platform.selected]; });
   }
 
-  function _setPlatformText() {
-    var word = platformWord;
-    var selected = _selectedPlatforms();
+  function platformWordsFor(activePlatforms, field) {
+    return activePlatforms.map(function (platform) {
+      return localizedPlatformWord("platform." + platform[field]);
+    });
+  }
+
+  function updatePlatformText() {
+    var selected = selectedPlatforms();
     var active = selected.length ? selected : [PLATFORM_WORDS[0]];
 
-    function wordsFor(field) {
-      return active.map(function (p) { return word("platform." + p[field]); });
-    }
+    var and = localizedPlatformWord("platform.and");
+    var commaAnd = localizedPlatformWord("platform.commaAnd");
+    var or = localizedPlatformWord("platform.or");
 
-    var and = word("platform.and");
-    var commaAnd = word("platform.commaAnd");
-    var or = word("platform.or");
+    wizard.platformDesc = joinLocalizedList(platformWordsFor(active, "desc"), and, commaAnd);
+    wizard.deviceType = joinLocalizedList(platformWordsFor(active, "one"), or, ", " + or + " ");
+    wizard.deviceTypePlural = joinLocalizedList(platformWordsFor(active, "many"), and, commaAnd);
 
-    wizard.platformDesc = _joinList(wordsFor("desc"), and, commaAnd);
-    wizard.deviceType = _joinList(wordsFor("one"), or, ", " + or + " ");
-    wizard.deviceTypePlural = _joinList(wordsFor("many"), and, commaAnd);
-
-    var only = selected.length === 1 ? selected[0].variant : "mixed";
-    wizard.deviceIdDesc = word("platform.deviceId." + only);
-    wizard.osDesc = word("platform.os." + only);
-    wizard.browserDesc = word("platform.browser." + only);
+    var variant = selected.length === 1 ? selected[0].variant : "mixed";
+    wizard.deviceIdDesc = localizedPlatformWord("platform.deviceId." + variant);
+    wizard.osDesc = localizedPlatformWord("platform.os." + variant);
+    wizard.browserDesc = localizedPlatformWord("platform.browser." + variant);
   }
 
   wizard.checkForThirdPartyServicesEnabled = function () {
@@ -475,6 +532,7 @@ function useWizard(state) {
 }
 
 var exportStatusTimer = null;
+var markdownLoader = null;
 
 function useContent(state, wizard) {
   var modalReturnFocus = {};
@@ -486,55 +544,59 @@ function useContent(state, wizard) {
     showTermsModal: "modal-terms",
     showDisclaimerModal: "modal-disclaimer",
     showFaqModal: "modal-faq",
+    showSettingsModal: "modal-settings",
   };
 
-  function _toggleModal(modalFlag) {
+  function toggleDocumentModal(modalFlag) {
     if (!state[modalFlag]) {
       if (!wizard.generate()) return;
       state.hasThirdPartyServicesSelected = wizard.checkForThirdPartyServicesEnabled();
       wizard.contentRenderType = 1;
     }
-    _toggleInfoModal(modalFlag);
+    toggleInfoModal(modalFlag);
   }
 
-  function _toggleInfoModal(modalFlag) {
-    if (state[modalFlag]) _closeModal(modalFlag);
-    else _openModal(modalFlag);
+  function toggleInfoModal(modalFlag) {
+    if (state[modalFlag]) closeModal(modalFlag);
+    else openModal(modalFlag);
   }
 
-  function _syncScrollLock() {
+  function syncScrollLock() {
     var isOpen = Object.keys(MODAL_IDS).some(function (flag) {
       return state[flag];
     });
     document.body.classList.toggle("has-open-modal", isOpen);
   }
 
-  function _openModal(modalFlag) {
-    modalReturnFocus[modalFlag] = document.activeElement;
+  function closeOtherModals(activeModalFlag) {
     Object.keys(MODAL_IDS).forEach(function (flag) {
-      if (flag !== modalFlag && state[flag]) _closeModal(flag);
+      if (flag !== activeModalFlag && state[flag]) closeModal(flag);
     });
+  }
+
+  function openModal(modalFlag) {
+    modalReturnFocus[modalFlag] = document.activeElement;
+    closeOtherModals(modalFlag);
     state[modalFlag] = true;
-    _syncScrollLock();
+    syncScrollLock();
     Vue.nextTick(function () {
       var modal = document.getElementById(MODAL_IDS[modalFlag]);
       if (!modal) return;
       modalKeydownHandlers[modalFlag] = function (event) {
-        _handleModalKeydown(event, modalFlag, modal);
+        handleModalKeydown(event, modalFlag, modal);
       };
       modal.addEventListener("keydown", modalKeydownHandlers[modalFlag]);
-      var target = modal.querySelector("button, [href], input, select, textarea, [tabindex]:not([tabindex='-1'])");
-      if (target) target.focus();
+      dialogA11y.focusFirst(modal);
     });
   }
 
-  function _closeModal(modalFlag) {
+  function closeModal(modalFlag) {
     var modal = document.getElementById(MODAL_IDS[modalFlag]);
     if (modal && modalKeydownHandlers[modalFlag]) {
       modal.removeEventListener("keydown", modalKeydownHandlers[modalFlag]);
     }
     state[modalFlag] = false;
-    _syncScrollLock();
+    syncScrollLock();
     delete modalKeydownHandlers[modalFlag];
     var returnFocus = modalReturnFocus[modalFlag];
     delete modalReturnFocus[modalFlag];
@@ -543,98 +605,103 @@ function useContent(state, wizard) {
     });
   }
 
-  function _handleModalKeydown(event, modalFlag, modal) {
+  function handleModalKeydown(event, modalFlag, modal) {
     if (event.key === "Escape") {
       event.preventDefault();
-      _closeModal(modalFlag);
+      closeModal(modalFlag);
       return;
     }
-    if (event.key !== "Tab") return;
-    var focusable = Array.from(modal.querySelectorAll(
-      "button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex='-1'])"
-    ));
-    if (!focusable.length) return;
-    var first = focusable[0];
-    var last = focusable[focusable.length - 1];
-    if (event.shiftKey && document.activeElement === first) {
-      event.preventDefault();
-      last.focus();
-    } else if (!event.shiftKey && document.activeElement === last) {
-      event.preventDefault();
-      first.focus();
-    }
+    dialogA11y.trapTabKey(event, modal);
   }
 
   function toggleNoTrackingPrivacyPolicyModalVisibility() {
-    _toggleModal("showNoTrackingPrivacyPolicyModal");
+    toggleDocumentModal("showNoTrackingPrivacyPolicyModal");
   }
 
   function togglePrivacyModalVisibility() {
-    _toggleModal("showPrivacyModal");
+    toggleDocumentModal("showPrivacyModal");
   }
 
   function toggleGDPRPrivacyModalVisibility() {
-    _toggleModal("showGDPRPrivacyModal");
+    toggleDocumentModal("showGDPRPrivacyModal");
   }
 
   function toggleTermsModalVisibility() {
-    _toggleModal("showTermsModal");
+    toggleDocumentModal("showTermsModal");
   }
 
   function toggleDisclaimerModalVisibility() {
-    _toggleInfoModal("showDisclaimerModal");
+    toggleInfoModal("showDisclaimerModal");
   }
 
   function toggleFaqModalVisibility() {
-    _toggleInfoModal("showFaqModal");
+    toggleInfoModal("showFaqModal");
   }
 
-  function _loadMarkdownConverter() {
+  function toggleSettingsModalVisibility() {
+    toggleInfoModal("showSettingsModal");
+  }
+
+  function isSafeScriptPath(path) {
+    return (
+      typeof path === "string" &&
+      path.charAt(0) === "/" &&
+      path.charAt(1) !== "/" &&
+      path.indexOf("\\") === -1
+    );
+  }
+
+  function markdownScriptSource() {
+    var configured = document.documentElement.getAttribute("data-markdown-src");
+    return isSafeScriptPath(configured) ? configured : "/js/vendor/turndown.js";
+  }
+
+  function loadMarkdownConverter() {
     if (window.TurndownService) return Promise.resolve();
-    if (window.__markdownLoader) return window.__markdownLoader;
-    window.__markdownLoader = new Promise(function (resolve, reject) {
+    if (markdownLoader) return markdownLoader;
+    markdownLoader = new Promise(function (resolve, reject) {
       var script = document.createElement("script");
-      script.src = document.documentElement.getAttribute("data-markdown-src") || "/js/vendor/turndown.js";
+      script.src = markdownScriptSource();
       script.onload = resolve;
       script.onerror = function () {
-        window.__markdownLoader = null;
+        markdownLoader = null;
         script.remove();
         reject(new Error("Markdown converter failed to load"));
       };
       document.head.appendChild(script);
     });
-    return window.__markdownLoader;
+    return markdownLoader;
   }
 
-  function _exportBody(id) {
+  function exportBody(id) {
     return getRawHTML(getContent(id), getTitle(id));
   }
 
   function getHtml(id, target) {
     wizard.exportFormat = "html";
     wizard.contentRenderType = 2;
-    loadInTextView(target, _exportBody(id));
+    loadInTextView(target, exportBody(id));
   }
 
   async function getMarkdown(id, target) {
     try {
-      await _loadMarkdownConverter();
-      var markdown = convertHtmlToMd(_exportBody(id));
+      await loadMarkdownConverter();
+      var markdown = convertHtmlToMd(exportBody(id));
       wizard.exportFormat = "markdown";
       wizard.contentRenderType = 2;
       loadInTextView(target, markdown);
     } catch (_) {
-      _showExportStatus("modal.status.exportFailed");
+      showExportStatus("modal.status.exportFailed");
     }
   }
 
-  function _selectTextarea(textarea) {
+  function selectTextarea(textarea) {
     textarea.focus();
     textarea.select();
   }
 
-  function _copyWithSelection(textarea) {
-    _selectTextarea(textarea);
+  function copyWithSelection(textarea) {
+    selectTextarea(textarea);
     try {
       return document.execCommand("copy");
     } catch (_) {
@@ -645,24 +712,24 @@ function useContent(state, wizard) {
   async function copyOutput(target) {
     var textarea = document.getElementById(target);
     if (!textarea) {
-      _showExportStatus("modal.status.copyFailed");
+      showExportStatus("modal.status.copyFailed");
       return;
     }
     if (navigator.clipboard && navigator.clipboard.writeText) {
       try {
         await navigator.clipboard.writeText(textarea.value);
-        _showExportStatus("modal.status.copied");
+        showExportStatus("modal.status.copied");
         return;
       } catch (_) {}
     }
-    if (_copyWithSelection(textarea)) {
-      _showExportStatus("modal.status.copied");
+    if (copyWithSelection(textarea)) {
+      showExportStatus("modal.status.copied");
       return;
     }
-    _showExportStatus("modal.status.copyFailed");
+    showExportStatus("modal.status.copyFailed");
   }
 
-  function _showExportStatus(key) {
+  function showExportStatus(key) {
     clearTimeout(exportStatusTimer);
     state.exportStatus = translate(key);
     exportStatusTimer = setTimeout(function () {
@@ -685,6 +752,7 @@ function useContent(state, wizard) {
     toggleTermsModalVisibility: toggleTermsModalVisibility,
     toggleDisclaimerModalVisibility: toggleDisclaimerModalVisibility,
     toggleFaqModalVisibility: toggleFaqModalVisibility,
+    toggleSettingsModalVisibility: toggleSettingsModalVisibility,
     getHtml: getHtml,
     getMarkdown: getMarkdown,
     copyOutput: copyOutput,
@@ -721,17 +789,32 @@ var app = Vue.createApp({
 });
 
 app.config.globalProperties.translate = translate;
-app.config.globalProperties.translateHtml = translateHtml;
 app.config.globalProperties._updateMeta = _updateMeta;
 app.config.globalProperties._updateThemeLogo = themeToggle.updateLogos;
 app.config.globalProperties.toggleTheme = themeToggle.toggle;
 app.config.globalProperties.resetForm = resetApp;
+app.config.globalProperties.canGoToStep = appWizard.canGoToStep;
 
-app.config.globalProperties.switchLocale = function (localeCode) {
-  var currentLocale = document.documentElement.getAttribute('lang') || 'en';
+function isAvailableLocale(localeCode) {
+  if (!LOCALE_CODE_PATTERN.test(localeCode || "")) return false;
+  return (window.availableLocalesJsonArray || []).some(function (option) {
+    return option.code === localeCode;
+  });
+}
+
+function localePath(localeCode) {
+  if (!isAvailableLocale(localeCode)) return "";
+  return localeCode === "en" ? "/" : "/" + localeCode + "/";
+}
+
+function switchLocale(localeCode) {
+  var currentLocale = document.documentElement.getAttribute("lang") || "en";
   if (localeCode === currentLocale) return;
-  var path = localeCode === 'en' ? '/' : '/' + localeCode + '/';
+  var path = localePath(localeCode);
+  if (!path) return;
   window.location.assign(path);
-};
+}
+
+app.config.globalProperties.switchLocale = switchLocale;
 
 app.mount("#app");
