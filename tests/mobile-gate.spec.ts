@@ -2,14 +2,14 @@ import { test, expect } from '@playwright/test';
 import { gotoApp, expectStep } from './helpers';
 
 test.describe('Mobile gate', () => {
-  test('shows the desktop-only screen on phone and portrait tablet viewports', async ({ page }) => {
+  test('shows the small-screen gate on phone and portrait tablet viewports', async ({ page }) => {
     for (const viewport of [{ width: 390, height: 844 }, { width: 768, height: 1024 }, { width: 844, height: 390 }]) {
       await page.setViewportSize(viewport);
       await gotoApp(page);
 
       await expect(page.locator('.mobile-screen')).toBeVisible();
       await expect(page.locator('.wizard-sheet')).toBeHidden();
-      await expect(page.locator('.mobile-screen-headline')).toContainText('Open this web app on a desktop');
+      await expect(page.locator('.mobile-screen-headline')).toContainText('Open this web app on a larger screen');
     }
   });
 
@@ -73,7 +73,7 @@ test.describe('Mobile gate', () => {
 
     await page.setViewportSize({ width: 390, height: 844 });
     await expect(page.locator('.mobile-screen')).toBeVisible();
-    await expect(page.locator('.mobile-screen-headline')).toContainText('Open this web app on a desktop');
+    await expect(page.locator('.mobile-screen-headline')).toContainText('Open this web app on a larger screen');
     await expect(page.locator('.page')).toBeHidden();
 
     await page.setViewportSize({ width: 1440, height: 900 });

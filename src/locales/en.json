@@ -4,9 +4,9 @@
   "meta.description": "A free, open-source web app that generates privacy policies and terms of use for your mobile and web apps.",
   "meta.author.copyright": "Nishant Srivastava",
 
-  "mobile.kicker": "Desktop only",
-  "mobile.headline": "Open this web app on a desktop for the best experience.",
-  "mobile.body": "Your screen is too small for this web app. Switch to a desktop, or a tablet in landscape, and you are good to go.",
+  "mobile.kicker": "Larger screen needed",
+  "mobile.headline": "Open this web app on a larger screen for the best experience.",
+  "mobile.body": "Your screen is too small for this web app. Switch to a desktop, or use a tablet in landscape, and you are good to go.",
   "meta.author": "Nishant Srivastava, nisrulz@gmail.com",
   "meta.og.title": "App Privacy Policy Generator",
   "meta.og.description": "A free, open-source web app that generates privacy policies and terms of use for your mobile and web apps.",
