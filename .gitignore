@@ -30,3 +30,6 @@ node_modules/
 # Playwright test artifacts
 playwright-report/
 test-results/
+
+# Mockups
+.mockups/
