@@ -1,56 +1,47 @@
 {{ define "wizardStep4" }}
-<section class="columns" id="step-4" v-if="wizardStep==4">
-	<div class="column card">
-		<div class="card-content">
-			{{ template "wizardMobileLogo" . }}{{ template "wizardProgress" dict "value" 42 }}<div
-				class="scrollable content">
-				<div class="control">[[ translate('wizard.step4.selectAppType') ]]<span
-						class="tag is-primary is-light">[[typeOfApp]]</span>
-					<br><label class="radio">
-						<input v-model="typeOfApp" value="Free" type="radio"> [[ translate('wizard.step4.free') ]]
-					</label>
-					<br><label class="radio">
-						<input v-model="typeOfApp" value="Open Source" type="radio"> [[
+<section class="wizard-step" id="step-4" v-if="wizardStep==4">
+	<wizard-side-nav :current="4" :forward-locked="!canAdvance" :skip-services="typeOfPolicyInt === 2" @navigate="goToStep"></wizard-side-nav>
+	<div class="wizard-main">
+		<div class="wizard-scroll">
+			<h2 class="wizard-title">[[ translate('wizard.step4.title') ]]</h2>
+			<div class="control">
+				<div class="wizard-choices">
+					<wizard-choice-card v-model="typeOfApp" value="Free">[[
+						translate('wizard.step4.free') ]]
+					</wizard-choice-card>
+					<wizard-choice-card v-model="typeOfApp" value="Open Source">[[
 						translate('wizard.step4.openSource') ]]
-					</label>
-					<br><label class="radio">
-						<input v-model="typeOfApp" value="Freemium" type="radio"> [[ translate('wizard.step4.freemium')
-						]]
-					</label>
-					<br><label class="radio">
-						<input v-model="typeOfApp" value="Ad Supported" type="radio"> [[
+					</wizard-choice-card>
+					<wizard-choice-card v-model="typeOfApp" value="Freemium">[[
+						translate('wizard.step4.freemium') ]]
+					</wizard-choice-card>
+					<wizard-choice-card v-model="typeOfApp" value="Ad Supported">[[
 						translate('wizard.step4.adSupported') ]]
-					</label>
-					<br><label class="radio">
-						<input v-model="typeOfApp" value="Commercial" type="radio"> [[
+					</wizard-choice-card>
+					<wizard-choice-card v-model="typeOfApp" value="Commercial">[[
 						translate('wizard.step4.commercial') ]]
-					</label>
+					</wizard-choice-card>
 				</div>
-				<br>
-				<div class="block" v-show="typeOfPolicyInt!=2">
-					<input v-model="isLocationTracked" id="locationcheckbox" type="checkbox"><label
-						for="locationcheckbox"><span class="checkbox-logo">📍</span><strong>[[
-							translate('wizard.step4.locationTracked') ]]
-						</strong>
-					</label>
-					<br>
-					<input v-model="isAIUsed" id="aicheckbox" type="checkbox"><label for="aicheckbox"><span
+			</div>
+			<div class="control" v-show="typeOfPolicyInt!=2">
+				<div class="wizard-choices">
+					<wizard-check-card v-model="isLocationTracked" input-id="locationcheckbox"><span
+							class="checkbox-logo">📍</span><strong>[[ translate('wizard.step4.locationTracked') ]]</strong>
+					</wizard-check-card>
+					<wizard-check-card v-model="isAIUsed" input-id="aicheckbox"><span
 							class="checkbox-logo">🤖</span><strong>[[ translate('wizard.step4.aiUsed') ]]</strong>
-					</label>
-					<br>
-					<input v-model="hasDataDeletion" id="datadeletioncheckbox" type="checkbox"><label
-						for="datadeletioncheckbox"><span class="checkbox-logo">🗑️</span><strong>[[
-							translate('wizard.step4.dataDeletion') ]]
-						</strong>
-					</label>
+					</wizard-check-card>
+					<wizard-check-card v-model="hasDataDeletion" input-id="datadeletioncheckbox"><span
+							class="checkbox-logo">🗑️</span><strong>[[ translate('wizard.step4.dataDeletion') ]]</strong>
+					</wizard-check-card>
 				</div>
 			</div>
 		</div>
-		<footer class="card-footer"><button type="button" class="card-footer-item" @click="prevStep">[[ translate('wizard.step4.previous')
-				]]
-			</button><button type="button" class="card-footer-item" @click="nextStep" :disabled="!canAdvance">[[ translate('wizard.step4.next') ]]</button>
-		</footer>
+		<wizard-dock :value="42">
+			<button type="button" class="card-footer-item" @click="nextStep" :disabled="!canAdvance">[[
+				translate('wizard.step4.next') ]]
+			</button>
+		</wizard-dock>
 	</div>
-	{{ template "wizardSidebar" . }}
 </section>
 {{ end }}

@@ -1,39 +1,42 @@
 {{ define "wizardStep5" }}
-<section class="columns" id="step-5" v-if="wizardStep==5">
-	<div class="column card">
-		<div class="card-content">
-			{{ template "wizardMobileLogo" . }}{{ template "wizardProgress" dict "value" 56 }}<div
-				class="scrollable content">
-				<div class="control">[[ translate('wizard.step5.selectPlatform') ]]<span
-						class="tag is-primary is-light">[[selectedPlatformsLabel]]</span>
-					<br>
-					<input v-model="platforms.Android" id="platform-android" type="checkbox" :aria-invalid="!isStepValid(5)" aria-describedby="platform-error"><label
-						for="platform-android"> [[ translate('wizard.step5.android') ]]</label>
-					<br>
-					<input v-model="platforms.iOS" id="platform-ios" type="checkbox" :aria-invalid="!isStepValid(5)" aria-describedby="platform-error"><label for="platform-ios"> [[
+<section class="wizard-step" id="step-5" v-if="wizardStep==5">
+	<wizard-side-nav :current="5" :forward-locked="!canAdvance" :skip-services="typeOfPolicyInt === 2" @navigate="goToStep"></wizard-side-nav>
+	<div class="wizard-main">
+		<div class="wizard-scroll">
+			<h2 class="wizard-title">[[ translate('wizard.step5.title') ]]</h2>
+			<div class="control">
+				<div class="wizard-choices">
+					<wizard-check-card v-model="platforms.Android" input-id="platform-android"
+						:aria-invalid="!isStepValid(5)" aria-describedby="platform-error">[[
+						translate('wizard.step5.android') ]]
+					</wizard-check-card>
+					<wizard-check-card v-model="platforms.iOS" input-id="platform-ios"
+						:aria-invalid="!isStepValid(5)" aria-describedby="platform-error">[[
 						translate('wizard.step5.ios') ]]
-					</label>
-					<br>
-					<input v-model="platforms.KaiOS" id="platform-kaios" type="checkbox" :aria-invalid="!isStepValid(5)" aria-describedby="platform-error"><label for="platform-kaios"> [[
+					</wizard-check-card>
+					<wizard-check-card v-model="platforms.KaiOS" input-id="platform-kaios"
+						:aria-invalid="!isStepValid(5)" aria-describedby="platform-error">[[
 						translate('wizard.step5.kaios') ]]
-					</label>
-					<br>
-					<input v-model="platforms.Windows" id="platform-windows" type="checkbox" :aria-invalid="!isStepValid(5)" aria-describedby="platform-error"><label
-						for="platform-windows"> [[ translate('wizard.step5.windows') ]]</label>
-					<br>
-					<input v-model="platforms.Web" id="platform-web" type="checkbox" :aria-invalid="!isStepValid(5)" aria-describedby="platform-error"><label for="platform-web"> [[
+					</wizard-check-card>
+					<wizard-check-card v-model="platforms.Windows" input-id="platform-windows"
+						:aria-invalid="!isStepValid(5)" aria-describedby="platform-error">[[
+						translate('wizard.step5.windows') ]]
+					</wizard-check-card>
+					<wizard-check-card v-model="platforms.Web" input-id="platform-web"
+						:aria-invalid="!isStepValid(5)" aria-describedby="platform-error">[[
 						translate('wizard.step5.web') ]]
-					</label>
-					<p class="help is-danger" id="platform-error" v-show="!isStepValid(5)">[[ translate('wizard.step5.platformRequired')
-						]]</p>
+					</wizard-check-card>
 				</div>
+				<p class="help is-danger" id="platform-error" v-show="!isStepValid(5)">[[
+					translate('wizard.step5.platformRequired') ]]
+				</p>
 			</div>
 		</div>
-		<footer class="card-footer"><button type="button" class="card-footer-item" @click="prevStep">[[ translate('wizard.step5.previous')
-				]]
-			</button><button type="button" class="card-footer-item" @click="nextStep" :disabled="!canAdvance">[[ translate('wizard.step5.next') ]]</button>
-		</footer>
+		<wizard-dock :value="56">
+			<button type="button" class="card-footer-item" @click="nextStep" :disabled="!canAdvance">[[
+				translate('wizard.step5.next') ]]
+			</button>
+		</wizard-dock>
 	</div>
-	{{ template "wizardSidebar" . }}
 </section>
 {{ end }}

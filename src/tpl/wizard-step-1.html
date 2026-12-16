@@ -1,37 +1,29 @@
 {{ define "wizardStep1" }}
-<section class="columns has-text-centered" id="step-1" v-if="wizardStep==1">
-	<div class="column is-full"><a class="title" href="https://github.com/nisrulz/app-privacy-policy-generator"
-			target="_blank" rel="noopener noreferrer" :aria-label="translate(&quot;meta.title&quot;)">
-			<img class="center-block hero-image" src="/images/side_image/side_image.webp" :data-theme-logo="true"
+<section class="wizard-step wizard-step-start" id="step-1" v-if="wizardStep==1">
+	<div class="wizard-start">
+		<a href="https://github.com/nisrulz/app-privacy-policy-generator" target="_blank"
+			rel="noopener noreferrer" :aria-label="translate(&quot;meta.title&quot;)">
+			<img class="wizard-start-img" src="/images/app_graphics/girl_img.png" :data-theme-logo="true"
 				:alt="translate(&quot;wizard.step1.heroAlt&quot;)" width="2024" height="1132" fetchpriority="high">
 		</a>
-		<p class="is-size-8 mt-2">[[ translate('wizard.step1.tagline') ]]</p>
-		<p class="mt-2"><a href="/reviews.html" target="_blank" rel="noopener noreferrer">[[
-				translate('wizard.step1.guestbook') ]]
-			</a> /
-			<button type="button" class="link-button has-info" @click="toggleFaqModalVisibility">[[ translate('wizard.step1.readFaq')
+		<p class="wizard-start-tagline">[[ translate('wizard.step1.tagline') ]]</p>
+		<p class="wizard-start-links">
+			<a href="/reviews.html" target="_blank" rel="noopener noreferrer">[[ translate('wizard.step1.guestbook')
 				]]
-			</button> /
+			</a>
+			<button type="button" class="link-button has-info" @click="toggleFaqModalVisibility">[[
+				translate('wizard.step1.readFaq') ]]
+			</button>
 			<button type="button" class="link-button" @click="toggleDisclaimerModalVisibility">[[
-				translate('wizard.step1.disclaimer') ]]</button>
-			/
+				translate('wizard.step1.disclaimer') ]]
+			</button>
 			<a href="https://github.com/nisrulz/app-privacy-policy-generator" target="_blank"
-				rel="noopener noreferrer">GitHub</a> /
+				rel="noopener noreferrer">GitHub</a>
 			<a href="https://ko-fi.com/nisrulz" target="_blank" rel="noopener noreferrer">[[
 				translate('wizard.step1.buyMeCoffee') ]]
-			</a> /
-			<label for="locale-select" class="sr-only">[[ translate('misc.locale') ]]</label>
-			<select id="locale-select" name="locale" class="locale-dropdown" @change="switchLocale($event.target.value)"
-				:aria-label="translate(&quot;misc.locale&quot;)">
-				<option v-for="loc in availableLocales" :key="loc.code" :value="loc.code"
-					:selected="loc.code === currentLocale">[[ loc.flag ]] [[ loc.code.toUpperCase() ]]</option>
-			</select>
-			{{ if $.ThemeToggle }} /
-				<button type="button" class="theme-toggle" :aria-label="translate('misc.themeToggle')"
-					:title="translate('misc.themeToggle')" @click="toggleTheme()">🌙</button>
-			{{ end }}
+			</a>
 		</p>
-		<hr><button class="button is-primary start-btn" @click="nextStep">[[ translate('wizard.step1.start') ]]</button>
+		<button class="button is-primary start-btn" @click="nextStep">[[ translate('wizard.step1.start') ]]</button>
 	</div>
 </section>
 {{ end }}

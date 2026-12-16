@@ -12,7 +12,7 @@
   "meta.twitter.description": "A free, open-source web app that generates privacy policies and terms of use for your mobile and web apps.",
 
   "wizard.step1.heroAlt": "App Privacy Policy Generator hero image",
-  "wizard.step1.tagline": "Generate a customized Privacy Policy and Terms of Use document for your apps",
+  "wizard.step1.tagline": "Privacy Policy and Terms of Use, tailored to how your app actually works",
   "wizard.step1.freeAndOpenSource": "free and open-source,",
   "wizard.step1.builtWith": "built with",
   "wizard.step1.by": "by",
@@ -24,6 +24,15 @@
   "wizard.step1.disclaimer": "Disclaimer",
   "wizard.step1.buyMeCoffee": "Buy me a coffee",
   "wizard.step1.start": "Start",
+  "wizard.step1.title": "Start",
+  "wizard.step2.title": "App basics",
+  "wizard.step3.title": "Policy details",
+  "wizard.step4.title": "App type",
+  "wizard.step5.title": "Platforms",
+  "wizard.step6.title": "Policy owner",
+  "wizard.step7.title": "Services",
+  "wizard.step8.title": "Export",
+
 
   "wizard.step2.type": "Type:",
   "wizard.step2.simple": "Simple",
@@ -63,7 +72,6 @@
   "wizard.step3.previous": "Previous",
   "wizard.step3.next": "Next",
 
-  "wizard.step4.selectAppType": "Select App Type:",
   "wizard.step4.free": "Free",
   "wizard.step4.openSource": "Open Source",
   "wizard.step4.freemium": "Freemium",
@@ -75,7 +83,6 @@
   "wizard.step4.previous": "Previous",
   "wizard.step4.next": "Next",
 
-  "wizard.step5.selectPlatform": "Select Platform(s):",
   "wizard.step5.android": "Android",
   "wizard.step5.ios": "iOS",
   "wizard.step5.kaios": "KaiOS",
@@ -85,7 +92,6 @@
   "wizard.step5.previous": "Previous",
   "wizard.step5.next": "Next",
 
-  "wizard.step6.selectOwner": "Select owner type:",
   "wizard.step6.individual": "Individual",
   "wizard.step6.company": "Company",
   "wizard.step6.companyName": "Company Name",
@@ -98,7 +104,6 @@
   "wizard.step6.next": "Next",
 
   "wizard.step7.includeLinks": "Include links to Third Party Services",
-  "wizard.step7.scrollForMore": "Scroll for more",
   "wizard.step7.searchPlaceholder": "Filter services",
   "wizard.step7.noMatches": "No matching services.",
   "wizard.step7.previous": "Previous",
@@ -113,8 +118,10 @@
   "wizard.step8.readFaq": "Read FAQ",
   "wizard.step8.disclaimerNote": "The accuracy of the generated privacy policy and terms & conditions on this website is not legally binding. Use at your own risk.",
   "wizard.step8.readDisclaimer": "Read the full Disclaimer here",
+  "wizard.step8.next": "Next",
   "wizard.step8.previous": "Previous",
   "wizard.step8.privacyPolicy": "Privacy Policy",
+  "wizard.step8.docDesc": "Preview, copy, or download the generated document.",
   "wizard.step8.termsConditions": "Terms & Conditions",
 
   "wizard.previous": "Previous",

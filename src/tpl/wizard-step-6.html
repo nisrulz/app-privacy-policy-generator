@@ -1,65 +1,61 @@
 {{ define "wizardStep6" }}
-<section class="columns" id="step-6" v-if="wizardStep==6">
-	<div class="column card">
-		<div class="card-content">
-			{{ template "wizardMobileLogo" . }}{{ template "wizardProgress" dict "value" 70 }}<div
-				class="scrollable content">
-				<div class="control">[[ translate('wizard.step6.selectOwner') ]]<span
-						class="tag is-primary is-light">[[typeOfDev]]</span>
-					<br><label class="radio">
-						<input v-model="typeOfDev" value="Individual" type="radio"> [[
+<section class="wizard-step" id="step-6" v-if="wizardStep==6">
+	<wizard-side-nav :current="6" :forward-locked="!canAdvance" :skip-services="typeOfPolicyInt === 2" @navigate="goToStep"></wizard-side-nav>
+	<div class="wizard-main">
+		<div class="wizard-scroll">
+			<h2 class="wizard-title">[[ translate('wizard.step6.title') ]]</h2>
+			<div class="control">
+				<div class="wizard-choices">
+					<wizard-choice-card v-model="typeOfDev" value="Individual">[[
 						translate('wizard.step6.individual') ]]
-					</label>
-					<br><label class="radio">
-						<input v-model="typeOfDev" value="Company" type="radio"> [[ translate('wizard.step6.company') ]]
-					</label>
+					</wizard-choice-card>
+					<wizard-choice-card v-model="typeOfDev" value="Company">[[
+						translate('wizard.step6.company') ]]
+					</wizard-choice-card>
 				</div>
-				<br>
-				<div class="control" v-if="typeOfDev=='Company'">
-					<div class="field"><label class="label" for="companyName">[[ translate('wizard.step6.companyName')
-							]]
-						</label>
-						<div class="control">
-							<input class="input" id="companyName"
-								v-bind:class="{ 'is-danger': !isNonEmpty(companyName) }"
-								:aria-invalid="!isNonEmpty(companyName)" aria-describedby="companyName-error"
-								:placeholder="translate('wizard.step6.companyNamePlaceholder')" v-model="companyName"
-								required="" type="text">
-						</div>
-						<p class="help" id="companyName-error"
+			</div>
+			<div class="control" v-if="typeOfDev=='Company'">
+				<div class="field"><label class="label" for="companyName">[[ translate('wizard.step6.companyName')
+						]]
+					</label>
+					<div class="control">
+						<input class="input" id="companyName"
 							v-bind:class="{ 'is-danger': !isNonEmpty(companyName) }"
-							v-show="!isNonEmpty(companyName)">[[
-							translate('wizard.step6.companyNameRequired') ]]
-						</p>
+							:aria-invalid="!isNonEmpty(companyName)" aria-describedby="companyName-error"
+							:placeholder="translate('wizard.step6.companyNamePlaceholder')" v-model="companyName"
+							required="" type="text">
 					</div>
+					<p class="help" id="companyName-error"
+						v-bind:class="{ 'is-danger': !isNonEmpty(companyName) }"
+						v-show="!isNonEmpty(companyName)">[[
+						translate('wizard.step6.companyNameRequired') ]]
+					</p>
 				</div>
-				<div class="control" v-if="typeOfDev=='Individual'">
-					<div class="field"><label class="label" for="devName">[[ translate('wizard.step6.devName')
-							]]
-						</label>
-						<div class="control">
-							<input class="input" id="devName"
-								v-bind:class="{ 'is-danger': !isNonEmpty(devName) }"
-								:aria-invalid="!isNonEmpty(devName)" aria-describedby="devName-error"
-								:placeholder="translate('wizard.step6.devNamePlaceholder')" v-model="devName"
-								required="" type="text">
-						</div>
-						<p class="help" id="devName-error"
+			</div>
+			<div class="control" v-if="typeOfDev=='Individual'">
+				<div class="field"><label class="label" for="devName">[[ translate('wizard.step6.devName')
+						]]
+					</label>
+					<div class="control">
+						<input class="input" id="devName"
 							v-bind:class="{ 'is-danger': !isNonEmpty(devName) }"
-							v-show="!isNonEmpty(devName)">[[
-							translate('wizard.step6.devNameRequired') ]]
-						</p>
+							:aria-invalid="!isNonEmpty(devName)" aria-describedby="devName-error"
+							:placeholder="translate('wizard.step6.devNamePlaceholder')" v-model="devName"
+							required="" type="text">
 					</div>
+					<p class="help" id="devName-error"
+						v-bind:class="{ 'is-danger': !isNonEmpty(devName) }"
+						v-show="!isNonEmpty(devName)">[[
+						translate('wizard.step6.devNameRequired') ]]
+					</p>
 				</div>
 			</div>
 		</div>
-		<footer class="card-footer"><button type="button" class="card-footer-item" @click="prevStep">[[ translate('wizard.step6.previous')
-				]]
-			</button><button type="button" class="card-footer-item" @click="nextStep" :disabled="!canAdvance">[[
+		<wizard-dock :value="70">
+			<button type="button" class="card-footer-item" @click="nextStep" :disabled="!canAdvance">[[
 				translate('wizard.step6.next') ]]
 			</button>
-		</footer>
+		</wizard-dock>
 	</div>
-	{{ template "wizardSidebar" . }}
 </section>
 {{ end }}

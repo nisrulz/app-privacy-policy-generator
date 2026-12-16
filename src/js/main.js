@@ -205,6 +205,7 @@ function resetApp() {
   if (!window.confirm(translate("misc.startOverConfirm"))) return;
   clearPersisted(PERSIST_KEY);
   clearPersisted(STEP_KEY);
+  savePersisted(STEP_KEY, 2);
   window.location.reload();
 }
 
@@ -761,6 +762,157 @@ function useContent(state, wizard) {
   };
 }
 
+function registerWizardComponents(app) {
+  app.component("wizard-progress-row", {
+    props: {
+      value: { type: Number, required: true },
+    },
+    template: [
+      '<div class="wizard-progress-row">',
+      '  <button type="button" class="link-button has-text-danger" @click="resetForm()">[[ translate(\'misc.startOver\') ]]</button>',
+      '  <progress class="progress is-small" :class="value === 100 ? \'is-primary\' : \'is-link\'" :value="value" max="100"></progress>',
+      '</div>',
+    ].join("\n"),
+  });
+
+  app.component("wizard-dock", {
+    props: {
+      value: { type: Number, required: true },
+    },
+    template: [
+      '<footer class="wizard-dock">',
+      '  <wizard-progress-row :value="value"></wizard-progress-row>',
+      '  <div class="wizard-dock-actions"><slot></slot></div>',
+      '</footer>',
+    ].join("\n"),
+  });
+
+  app.component("wizard-choice-card", {
+    props: {
+      modelValue: { type: [String, Number], default: "" },
+      value: { type: [String, Number], required: true },
+    },
+    emits: ["update:modelValue"],
+    template: [
+      '<label class="radio">',
+      '  <input type="radio" :value="value" :checked="modelValue === value" @change="$emit(\'update:modelValue\', value)">',
+      '  <slot></slot>',
+      '</label>',
+    ].join("\n"),
+  });
+
+  app.component("wizard-check-card", {
+    props: {
+      modelValue: { type: Boolean, default: false },
+      inputId: { type: String, required: true },
+    },
+    emits: ["update:modelValue"],
+    inheritAttrs: false,
+    template: [
+      '<div class="wizard-check-card">',
+      '  <input :id="inputId" type="checkbox" :checked="modelValue" v-bind="$attrs" @change="$emit(\'update:modelValue\', $event.target.checked)">',
+      '  <label :for="inputId"><slot></slot></label>',
+      '</div>',
+    ].join("\n"),
+  });
+
+  app.component("locale-select", {
+    props: {
+      options: { type: Array, required: true },
+      current: { type: String, required: true },
+    },
+    emits: ["select"],
+    data: function () {
+      return { open: false };
+    },
+    computed: {
+      currentOption: function () {
+        var self = this;
+        return (
+          this.options.find(function (option) { return option.code === self.current; }) ||
+          { flag: "", code: "en" }
+        );
+      },
+    },
+    methods: {
+      toggle: function () {
+        this.open = !this.open;
+      },
+      choose: function (code) {
+        this.open = false;
+        if (code !== this.current) this.$emit("select", code);
+      },
+      onDocumentClick: function (event) {
+        if (!this.$el.contains(event.target)) this.open = false;
+      },
+    },
+    mounted: function () {
+      document.addEventListener("click", this.onDocumentClick);
+    },
+    unmounted: function () {
+      document.removeEventListener("click", this.onDocumentClick);
+    },
+    template: [
+      '<div class="locale-select" @keydown.escape="open = false">',
+      '  <button type="button" class="locale-trigger" :aria-expanded="open" aria-haspopup="listbox"',
+      '    :aria-label="translate(\'misc.locale\')" @click="toggle">',
+      '    <span class="locale-flag">[[ currentOption.flag ]]</span>',
+      '    <span class="locale-code">[[ currentOption.code.toUpperCase() ]]</span>',
+      '    <span class="locale-caret" aria-hidden="true"></span>',
+      '  </button>',
+      '  <ul v-if="open" class="locale-menu" role="listbox">',
+      '    <li v-for="loc in options" :key="loc.code">',
+      '      <button type="button" role="option" class="locale-option"',
+      '        :aria-selected="loc.code === current" :class="{ \'is-current\': loc.code === current }"',
+      '        @click="choose(loc.code)">',
+      '        <span class="locale-flag">[[ loc.flag ]]</span>',
+      '        <span class="locale-code">[[ loc.code.toUpperCase() ]]</span>',
+      '        <span v-if="loc.code === current" class="locale-check" aria-hidden="true"></span>',
+      '      </button>',
+      '    </li>',
+      '  </ul>',
+      '</div>',
+    ].join("\n"),
+  });
+
+  app.component("wizard-side-nav", {
+    props: {
+      current: { type: Number, required: true },
+      skipServices: { type: Boolean, default: false },
+      forwardLocked: { type: Boolean, default: false },
+    },
+    emits: ["navigate"],
+    setup: function (props) {
+      var steps = Vue.computed(function () {
+        var visible = [1, 2, 3, 4, 5, 6, 7, 8];
+        if (props.skipServices) {
+          visible = visible.filter(function (n) { return n !== 7; });
+        }
+        return visible.map(function (n) {
+          return { n: n, key: "wizard.step" + n + ".title" };
+        });
+      });
+      return { steps: steps };
+    },
+    template: [
+      '<aside class="wizard-side">',
+      '  <div class="wizard-side-mascot">',
+      '    <img src="/images/app_graphics/girl_img.png" :data-theme-logo="true" alt="">',
+      '  </div>',
+      '  <nav class="wizard-side-nav">',
+      '    <button v-for="s in steps" :key="s.n" type="button" class="wizard-side-item"',
+      '      :class="s.n < current ? \'is-done\' : (s.n === current ? \'is-active\' : \'is-upcoming\')"',
+      '      :disabled="forwardLocked && s.n > current || !canGoToStep(s.n)"',
+      '      @click="$emit(\'navigate\', s.n)">',
+      '      <span class="wizard-side-label">[[ translate(s.key) ]]</span>',
+      '      <span v-if="s.n < current" class="wizard-side-num"></span>',
+      '    </button>',
+      '  </nav>',
+      '</aside>',
+    ].join("\n"),
+  });
+}
+
 var appState = useAppState();
 var appWizard = useWizard(appState);
 var appContent = useContent(appState, appWizard);
@@ -801,6 +953,9 @@ var app = Vue.createApp({
     }
   },
 });
+
+app.config.compilerOptions.delimiters = ['[[', ']]'];
+registerWizardComponents(app);
 
 app.config.globalProperties.translate = translate;
 app.config.globalProperties._updateMeta = _updateMeta;

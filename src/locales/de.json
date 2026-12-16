@@ -12,7 +12,7 @@
   "meta.twitter.description": "Eine kostenlose Open-Source-Web-App zur Erstellung von Datenschutzerklärungen (allgemein oder DSGVO-konform) und Nutzungsbedingungen für mobile und Web-Apps.",
 
   "wizard.step1.heroAlt": "Titelbild des App Privacy Policy Generators",
-  "wizard.step1.tagline": "Erstelle eine maßgeschneiderte Datenschutzerklärung und Nutzungsbedingungen für deine Apps",
+  "wizard.step1.tagline": "Datenschutzerklärung und Nutzungsbedingungen – zugeschnitten darauf, wie deine App wirklich funktioniert",
   "wizard.step1.freeAndOpenSource": "kostenlos und Open-Source,",
   "wizard.step1.builtWith": "erstellt mit",
   "wizard.step1.by": "von",
@@ -24,6 +24,15 @@
   "wizard.step1.disclaimer": "Haftungsausschluss",
   "wizard.step1.buyMeCoffee": "Kauf mir einen Kaffee",
   "wizard.step1.start": "Start",
+  "wizard.step1.title": "Start",
+  "wizard.step2.title": "App-Grunddaten",
+  "wizard.step3.title": "Richtliniendetails",
+  "wizard.step4.title": "App-Typ",
+  "wizard.step5.title": "Plattformen",
+  "wizard.step6.title": "Richtlinieninhaber",
+  "wizard.step7.title": "Dienste",
+  "wizard.step8.title": "Export",
+
 
   "wizard.step2.type": "Typ:",
   "wizard.step2.simple": "Einfach",
@@ -63,7 +72,6 @@
   "wizard.step3.previous": "Zurück",
   "wizard.step3.next": "Weiter",
 
-  "wizard.step4.selectAppType": "App-Typ auswählen:",
   "wizard.step4.free": "Kostenlos",
   "wizard.step4.openSource": "Open Source",
   "wizard.step4.freemium": "Freemium",
@@ -75,7 +83,6 @@
   "wizard.step4.previous": "Zurück",
   "wizard.step4.next": "Weiter",
 
-  "wizard.step5.selectPlatform": "Plattform(en) auswählen:",
   "wizard.step5.android": "Android",
   "wizard.step5.ios": "iOS",
   "wizard.step5.kaios": "KaiOS",
@@ -85,7 +92,6 @@
   "wizard.step5.previous": "Zurück",
   "wizard.step5.next": "Weiter",
 
-  "wizard.step6.selectOwner": "Inhabertyp auswählen:",
   "wizard.step6.individual": "Einzelperson",
   "wizard.step6.company": "Unternehmen",
   "wizard.step6.companyName": "Unternehmensname",
@@ -98,7 +104,6 @@
   "wizard.step6.next": "Weiter",
 
   "wizard.step7.includeLinks": "Links zu Drittanbieterdiensten einschließen",
-  "wizard.step7.scrollForMore": "Für mehr scrollen",
   "wizard.step7.searchPlaceholder": "Dienste filtern",
   "wizard.step7.noMatches": "Keine passenden Dienste.",
   "wizard.step7.previous": "Zurück",
@@ -113,8 +118,10 @@
   "wizard.step8.readFaq": "FAQ lesen",
   "wizard.step8.disclaimerNote": "Die Richtigkeit der generierten Datenschutzerklärung und der AGB auf dieser Website ist rechtlich nicht bindend. Nutzung auf eigene Gefahr.",
   "wizard.step8.readDisclaimer": "Lies den vollständigen Haftungsausschluss hier",
+  "wizard.step8.next": "Weiter",
   "wizard.step8.previous": "Zurück",
   "wizard.step8.privacyPolicy": "Datenschutzerklärung",
+  "wizard.step8.docDesc": "Vorschau, Kopie oder Download des erstellten Dokuments.",
   "wizard.step8.termsConditions": "AGB",
 
   "wizard.previous": "Zurück",
