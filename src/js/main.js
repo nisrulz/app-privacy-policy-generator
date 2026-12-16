@@ -738,11 +738,11 @@ function useContent(state, wizard) {
   }
 
   function selectText(event) {
-    _selectTextarea(event.target);
+    selectTextarea(event.target);
   }
 
   function deployFcSimple() {
-    fc_deploy('privacy_simple_content');
+    if (typeof window.fc_deploy === "function") window.fc_deploy("privacy_simple_content");
   }
 
   return {
