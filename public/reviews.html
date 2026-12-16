@@ -1,57 +1,108 @@
 <!DOCTYPE html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta http-equiv="Cache-Control" content="public, max-age=604800" />
-    <meta http-equiv="Pragma" content="cache" />
-    <meta name="color-scheme" content="light dark" />
-    <meta name="description" content="Guest book reviews for App Privacy Policy Generator - See what users are saying about this free, open-source privacy policy generator." />
-    <script src="/js/themeToggle.min.js?v=c8858fc5977a3dd8"></script>
-    <title>Guest Book - App Privacy Policy Generator</title>
-    <link rel="stylesheet" href="/css/reviews.min.css?v=2bf5e4fc0307e99b" />
-  </head>
-  <body>
-    <div class="page">
-      <div class="top-logo">
-        <a href="/"><img src="/images/text_logo/text_logo.svg" data-theme-logo="true" alt="App Privacy Policy Generator" /></a>
-      </div>
+<html lang="en" translate="no">
+	<head>
+		<meta charset="UTF-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+		<meta name="theme-color" content="#f4f5fa">
+		<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0e1017">
+		<meta name="color-scheme" content="light dark">
+		<meta name="description"
+			content="Guest book reviews for App Privacy Policy Generator - See what users are saying about this free, open-source privacy policy generator.">
+		<meta name="google" content="notranslate">
+		<script src="/js/themeToggle.min.js?v=e02d55c3d321597d"></script>
+		<title>Guest Book - App Privacy Policy Generator</title>
+		<link rel="stylesheet" href="/css/reviews.min.css?v=6058e80d6423d7cb">
+	</head>
+	<body>
+		
+<div class="mobile-screen">
+	<img class="mobile-screen-image" src="/images/app_graphics/girl_img_with_logo.webp" data-theme-logo="true"
+		loading="lazy" decoding="async" alt="App Privacy Policy Generator">
+	<p class="mobile-screen-kicker">Desktop only</p>
+	<h1 class="mobile-screen-headline">Open this web app on a desktop for the best experience.</h1>
+	<p class="mobile-screen-body">Your screen is too small for this web app. Switch to a desktop, or a tablet in landscape, and you are good to go.</p>
+</div>
 
-      <div class="top-row">
-        <div class="search-bar">
-          <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-          <input type="text" id="searchInput" class="search-input" placeholder="Search reviews..." />
-          <button id="clearBtn" class="clear-btn" aria-label="Clear search">&times;</button>
-        </div>
-        <div class="result-count" id="resultCount">623 reviews</div>
-      </div>
+		<div class="page">
+			<header class="topbar">
+				
+<a class="brand-logo" href="/"
+	aria-label="App Privacy Policy Generator">
+	<img class="brand-mark" src="/logo.svg" alt="" aria-hidden="true">
+	<span class="brand-wordmark" aria-hidden="true"></span>
+</a>
 
-      <div class="top-links">
-        <a href="/">Back to Web App</a>
-        / 
-        <a href="https://ko-fi.com/A443EQ6" target="_blank">Buy Me a Coffee</a>
-        / 
-        <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">🌙</button>
-      </div>
+				<nav class="topbar-tools">
+					<a href="/">Back to Web App</a>
+					<a href="https://ko-fi.com/A443EQ6" target="_blank" rel="noopener noreferrer">Buy Me a Coffee</a>
+					<a href="https://github.com/nisrulz/app-privacy-policy-generator/issues/65" target="_blank"
+						rel="noopener noreferrer">Add a comment</a>
+					<button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+						<span class="theme-icon theme-icon-moon" aria-hidden="true"></span>
+<span class="theme-icon theme-icon-sun" aria-hidden="true"></span>
+					</button>
+				</nav>
+			</header>
 
-      <div class="no-results" id="noResults">No reviews match your search.</div>
+			<div class="toolbar">
+				<div class="search-bar">
+					<svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+						stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+						<circle cx="11" cy="11" r="8" />
+						<line x1="21" y1="21" x2="16.65" y2="16.65" />
+					</svg>
+					<input type="text" id="searchInput" class="search-input" placeholder="Search reviews...">
+					<button id="clearBtn" class="clear-btn" aria-label="Clear search">&times;</button>
+				</div>
+				<div class="result-count" id="resultCount">Loading reviews...</div>
+			</div>
 
-      <div class="review-grid" id="reviewContainer">
-        <div class="skeleton-card"><div class="skeleton-header"><div class="skeleton-avatar"></div><div class="skeleton-lines"><div class="skeleton-line skeleton-line--short"></div><div class="skeleton-line skeleton-line--long"></div></div></div><div class="skeleton-body"><div class="skeleton-line skeleton-line--long"></div><div class="skeleton-line skeleton-line--long"></div><div class="skeleton-line skeleton-line--short"></div></div></div>
-        <div class="skeleton-card"><div class="skeleton-header"><div class="skeleton-avatar"></div><div class="skeleton-lines"><div class="skeleton-line skeleton-line--short"></div><div class="skeleton-line skeleton-line--long"></div></div></div><div class="skeleton-body"><div class="skeleton-line skeleton-line--long"></div><div class="skeleton-line skeleton-line--long"></div><div class="skeleton-line skeleton-line--short"></div></div></div>
-        <div class="skeleton-card"><div class="skeleton-header"><div class="skeleton-avatar"></div><div class="skeleton-lines"><div class="skeleton-line skeleton-line--short"></div><div class="skeleton-line skeleton-line--long"></div></div></div><div class="skeleton-body"><div class="skeleton-line skeleton-line--long"></div><div class="skeleton-line skeleton-line--long"></div><div class="skeleton-line skeleton-line--short"></div></div></div>
-        
-      </div>
+			<div class="reviews-body">
+				<div class="no-results" id="noResults">No reviews match your search.</div>
 
-      <div class="pagination" id="pagination">
-        <button id="firstBtn" aria-label="First page">&laquo;</button>
-        <button id="prevBtn" aria-label="Previous page">&lsaquo;</button>
-        <span class="page-info" id="pageInfo"></span>
-        <button id="nextBtn" aria-label="Next page">&rsaquo;</button>
-        <button id="lastBtn" aria-label="Last page">&raquo;</button>
-      </div>
-    </div>
+				<div class="review-grid" id="reviewContainer">
+					<div class="skeleton-card">
+						<div class="skeleton-header">
+							<div class="skeleton-avatar"></div>
+							<div class="skeleton-lines">
+								<div class="skeleton-line skeleton-line--short"></div>
+								<div class="skeleton-line skeleton-line--long"></div>
+							</div>
+						</div>
+						<div class="skeleton-body">
+							<div class="skeleton-line skeleton-line--long"></div>
+							<div class="skeleton-line skeleton-line--long"></div>
+							<div class="skeleton-line skeleton-line--short"></div>
+						</div>
+					</div>
+				</div>
+			</div>
 
-    <script src="/js/reviewsMain.min.js?v=5cb608a2aa7c3899"></script>
-  </body>
+			<div class="pagination" id="pagination">
+				<button id="firstBtn" aria-label="First page">&laquo;</button>
+				<button id="prevBtn" aria-label="Previous page">&lsaquo;</button>
+				<span class="page-info" id="pageInfo"></span>
+				<button id="nextBtn" aria-label="Next page">&rsaquo;</button>
+				<button id="lastBtn" aria-label="Last page">&raquo;</button>
+			</div>
+		</div>
+
+		<div class="welcome-modal" id="welcomeModal" hidden>
+			<div class="welcome-modal-backdrop" data-welcome-close></div>
+			<div class="welcome-modal-card" role="dialog" aria-modal="true" aria-labelledby="welcomeTitle">
+				<img class="welcome-modal-image" src="./downloaded_images/banner.jpg" alt="Banner Image" loading="lazy">
+				<h2 class="welcome-modal-title" id="welcomeTitle">Welcome to our virtual Guest Book!</h2>
+				<p class="welcome-modal-text">Feel free to leave some kind words about App Privacy Policy Generator,
+					share your success stories, or even brag about the big names using our app.
+				</p>
+				<div class="welcome-modal-actions">
+					<a class="welcome-modal-cta" href="https://github.com/nisrulz/app-privacy-policy-generator/issues/65"
+						target="_blank" rel="noopener noreferrer" data-welcome-close>Click here to comment</a>
+					<button type="button" class="welcome-modal-browse" data-welcome-close>Browse the Guestbook</button>
+				</div>
+			</div>
+		</div>
+
+		<script src="/js/boot.min.js?v=a2032d615f54c12b" data-app-scripts="/js/a11y.min.js?v=ec5e69117c07c462,/js/reviewsMain.min.js?v=90eb31d2cf0c1d0b"></script>
+	</body>
 </html>
