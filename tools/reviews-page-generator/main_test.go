@@ -30,6 +30,18 @@ func TestPrepareCommentsEscapesRawHTML(t *testing.T) {
 	}
 }
 
+func TestCommentFragmentKeepsOnlyTheFragment(t *testing.T) {
+	got := commentFragment("https://github.com/nisrulz/app-privacy-policy-generator/issues/65#issuecomment-42")
+	if got != "#issuecomment-42" {
+		t.Fatalf("unexpected fragment: %s", got)
+	}
+
+	raw := "https://github.com/nisrulz/app-privacy-policy-generator/issues/65"
+	if got := commentFragment(raw); got != raw {
+		t.Fatalf("expected unchanged URL, got %s", got)
+	}
+}
+
 func TestPrepareCommentsMapsLegacyGitHubImages(t *testing.T) {
 	imgsDir = t.TempDir()
 	if err := os.WriteFile(filepath.Join(imgsDir, "123-abc.webp"), []byte("image"), 0644); err != nil {

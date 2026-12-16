@@ -164,3 +164,36 @@ func renderHTML(tmpl *template.Template, lang, outDir string, locale LocaleData)
 	}
 	return nil
 }
+
+func renderReviews() error {
+	tmpl, err := parsePageTemplates()
+	if err != nil {
+		return err
+	}
+
+	locale, err := loadLocale("en")
+	if err != nil {
+		return err
+	}
+
+	data := pageData{
+		Lang: "en",
+		Meta: pageMetaFor("en", locale),
+		Mobile: pageMobile{
+			Kicker:   localeOrKey(locale, "mobile.kicker"),
+			Headline: localeOrKey(locale, "mobile.headline"),
+			Body:     localeOrKey(locale, "mobile.body"),
+		},
+	}
+
+	var buf bytes.Buffer
+	if err := tmpl.ExecuteTemplate(&buf, "reviews.html", data); err != nil {
+		return fmt.Errorf("execute reviews template: %w", err)
+	}
+
+	outPath := filepath.Join("public", "reviews.html")
+	if err := os.WriteFile(outPath, buf.Bytes(), 0644); err != nil {
+		return fmt.Errorf("write %s: %w", outPath, err)
+	}
+	return nil
+}

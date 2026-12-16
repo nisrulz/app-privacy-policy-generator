@@ -1,68 +1,69 @@
-document.addEventListener("DOMContentLoaded", function () {
-  var el = {
-    resultCount: document.getElementById("resultCount"),
-    input: document.getElementById("searchInput"),
-    clear: document.getElementById("clearBtn"),
-    noResults: document.getElementById("noResults"),
-    pagination: document.getElementById("pagination"),
-    firstBtn: document.getElementById("firstBtn"),
-    prevBtn: document.getElementById("prevBtn"),
-    nextBtn: document.getElementById("nextBtn"),
-    lastBtn: document.getElementById("lastBtn"),
-    pageInfo: document.getElementById("pageInfo"),
-    container: document.getElementById("reviewContainer"),
-  };
-
+(function () {
+  var MOBILE_GATE_QUERY = "(max-width: 1023.98px)";
+  var PAGE_SIZE = 9;
+  var REVIEWS_ISSUE_URL = "https://github.com/nisrulz/app-privacy-policy-generator/issues/65";
+  var WELCOME_KEY = "reviewsWelcomeDismissedAt";
+  var WELCOME_TTL_MS = 30 * 24 * 60 * 60 * 1000;
+  var ALLOWED_REVIEW_TAGS = new Set([
+    "P", "BR", "STRONG", "EM", "A", "UL", "OL", "LI",
+    "BLOCKQUOTE", "CODE", "PRE", "IMG", "H1", "H2", "H3", "H4",
+  ]);
+  var SAFE_IMAGE_EXTENSIONS = /\.(?:gif|jpe?g|png|webp)$/i;
   var REACTION_ICONS = {
-    heart: "\u2764\uFE0F", thumbs_up: "\uD83D\uDC4D", thumbs_down: "\uD83D\uDC4E",
-    laugh: "\uD83D\uDE04", hooray: "\uD83C\uDF89", confused: "\uD83D\uDE15",
-    rocket: "\uD83D\uDE80", eyes: "\uD83D\uDC40"
+    heart: "\u2764\uFE0F",
+    thumbs_up: "\uD83D\uDC4D",
+    thumbs_down: "\uD83D\uDC4E",
+    laugh: "\uD83D\uDE04",
+    hooray: "\uD83C\uDF89",
+    confused: "\uD83D\uDE15",
+    rocket: "\uD83D\uDE80",
+    eyes: "\uD83D\uDC40",
   };
-
-  var GRADIENTS = [
-    "linear-gradient(135deg, #667eea 0%, #764ba2 100%)",
-    "linear-gradient(135deg, #f093fb 0%, #f5576c 100%)",
-    "linear-gradient(135deg, #4facfe 0%, #00f2fe 100%)",
-    "linear-gradient(135deg, #43e97b 0%, #38f9d7 100%)",
-    "linear-gradient(135deg, #fa709a 0%, #fee140 100%)",
-    "linear-gradient(135deg, #a18cd1 0%, #fbc2eb 100%)",
-    "linear-gradient(135deg, #fccb90 0%, #d57eeb 100%)",
-    "linear-gradient(135deg, #e0c3fc 0%, #8ec5fc 100%)",
-    "linear-gradient(135deg, #f5576c 0%, #ff6a88 100%)",
-    "linear-gradient(135deg, #667eea 0%, #764ba2 100%)",
-    "linear-gradient(135deg, #89f7fe 0%, #66a6ff 100%)",
-    "linear-gradient(135deg, #fddb92 0%, #d1fdff 100%)",
-    "linear-gradient(135deg, #9890e3 0%, #b1f4cf 100%)",
-    "linear-gradient(135deg, #ebc0fd 0%, #d9ded8 100%)",
-    "linear-gradient(135deg, #f6d365 0%, #fda085 100%)",
-    "linear-gradient(135deg, #fbc2eb 0%, #a6c1ee 100%)",
-    "linear-gradient(135deg, #84fab0 0%, #8fd3f4 100%)",
-    "linear-gradient(135deg, #cfd9df 0%, #e2ebf0 100%)",
-    "linear-gradient(135deg, #a1c4fd 0%, #c2e9fb 100%)",
-    "linear-gradient(135deg, #d4fc79 0%, #96e6a1 100%)"
+  var AVATAR_COLORS = [
+    { bg: "#1d4ed8", fg: "#ffffff" },
+    { bg: "#0e7490", fg: "#ffffff" },
+    { bg: "#0f766e", fg: "#ffffff" },
+    { bg: "#15803d", fg: "#ffffff" },
+    { bg: "#b45309", fg: "#ffffff" },
+    { bg: "#be123c", fg: "#ffffff" },
+    { bg: "#475569", fg: "#ffffff" },
+    { bg: "#1f2330", fg: "#ffffff" },
   ];
 
-  function hashString(str) {
+  function hashString(value) {
     var hash = 0;
-    for (var i = 0; i < str.length; i++) {
-      hash = ((hash << 5) - hash) + str.charCodeAt(i);
+    for (var i = 0; i < value.length; i++) {
+      hash = ((hash << 5) - hash) + value.charCodeAt(i);
       hash |= 0;
     }
     return Math.abs(hash);
   }
 
-  var PAGE_SIZE = 9;
-  var REVIEWS_ISSUE_URL = "https://github.com/nisrulz/app-privacy-policy-generator/issues/65";
-  var allReviews = [];
-  var filteredReviews = [];
-  var totalPages = 0;
-  var currentPage = 1;
+  function avatarColorFor(author) {
+    return AVATAR_COLORS[hashString(author || "") % AVATAR_COLORS.length];
+  }
+
+  function parseHttpURL(value) {
+    try {
+      var url = new URL(String(value || ""), location.origin);
+      if (url.protocol === "http:" || url.protocol === "https:") return url;
+    } catch (_) {}
+    return null;
+  }
+
+  function parseSameOriginURL(value) {
+    try {
+      var url = new URL(String(value || ""), location.origin);
+      if (url.origin === location.origin) return url;
+    } catch (_) {}
+    return null;
+  }
 
   function githubCommentURL(rawURL) {
-    try {
-      var parsed = new URL(rawURL);
-      if (parsed.protocol === "https:" && parsed.hostname === "github.com") return parsed.href;
-    } catch (_) {}
+    var value = String(rawURL || "");
+    if (/^#issuecomment-\d+$/.test(value)) return REVIEWS_ISSUE_URL + value;
+    var parsed = parseHttpURL(value);
+    if (parsed && parsed.hostname === "github.com") return parsed.href;
     return REVIEWS_ISSUE_URL;
   }
 
@@ -72,218 +73,383 @@ document.addEventListener("DOMContentLoaded", function () {
     return template.content.textContent || "";
   }
 
+  function removeAllAttributes(node) {
+    Array.from(node.attributes).forEach(function (attribute) {
+      node.removeAttribute(attribute.name);
+    });
+  }
+
+  function sanitizeReviewLink(node, href) {
+    var link = parseHttpURL(href);
+    if (!link) return;
+    node.setAttribute("href", link.href);
+    node.setAttribute("target", "_blank");
+    node.setAttribute("rel", "noopener noreferrer");
+  }
+
+  function sanitizeReviewImage(node, src, alt) {
+    var image = parseSameOriginURL(src);
+    var isAllowedImage = (
+      image &&
+      image.pathname.indexOf("/downloaded_images/") === 0 &&
+      SAFE_IMAGE_EXTENSIONS.test(image.pathname)
+    );
+    if (!isAllowedImage) {
+      node.remove();
+      return;
+    }
+    node.setAttribute("src", image.pathname);
+    node.setAttribute("alt", alt);
+    node.setAttribute("loading", "lazy");
+  }
+
+  function sanitizeReviewNode(node) {
+    if (!ALLOWED_REVIEW_TAGS.has(node.tagName)) {
+      node.replaceWith(document.createTextNode(node.textContent || ""));
+      return;
+    }
+    var href = node.getAttribute("href");
+    var src = node.getAttribute("src");
+    var alt = node.getAttribute("alt") || "";
+    removeAllAttributes(node);
+    if (node.tagName === "A") sanitizeReviewLink(node, href);
+    if (node.tagName === "IMG") sanitizeReviewImage(node, src, alt);
+  }
+
   function reviewBodyFragment(bodyHTML) {
     var template = document.createElement("template");
     template.innerHTML = String(bodyHTML || "");
-    var allowedTags = new Set(["P", "BR", "STRONG", "EM", "A", "UL", "OL", "LI", "BLOCKQUOTE", "CODE", "PRE", "IMG", "H1", "H2", "H3", "H4"]);
-    Array.from(template.content.querySelectorAll("*")).reverse().forEach(function (node) {
-      if (!allowedTags.has(node.tagName)) {
-        node.replaceWith(document.createTextNode(node.textContent || ""));
-        return;
-      }
-      var href = node.getAttribute("href");
-      var src = node.getAttribute("src");
-      var alt = node.getAttribute("alt") || "";
-      Array.from(node.attributes).forEach(function (attribute) {
-        node.removeAttribute(attribute.name);
-      });
-      if (node.tagName === "A" && href) {
-        try {
-          var link = new URL(href, location.origin);
-          if (["http:", "https:"].includes(link.protocol)) {
-            node.setAttribute("href", link.href);
-            node.setAttribute("target", "_blank");
-            node.setAttribute("rel", "noopener noreferrer");
-          }
-        } catch (_) {}
-      }
-      if (node.tagName === "IMG" && src) {
-        try {
-          var image = new URL(src, location.origin);
-          if (image.origin === location.origin && image.pathname.startsWith("/downloaded_images/")) {
-            node.setAttribute("src", image.pathname);
-            node.setAttribute("alt", alt);
-            node.setAttribute("loading", "lazy");
-          }
-        } catch (_) {}
-      }
-    });
+    Array.from(template.content.querySelectorAll("*")).reverse().forEach(sanitizeReviewNode);
     return template.content;
   }
 
-  function buildReviewCard(r) {
-    var card = document.createElement("article");
-    card.className = "review-card";
-
-    var header = document.createElement("a");
-    header.className = "review-header";
-    header.href = githubCommentURL(r.url);
-    header.target = "_blank";
-    header.rel = "noopener noreferrer";
-    header.setAttribute("aria-label", "View review by " + (r.author || "unknown") + " on GitHub");
-
+  function createReviewAvatar(author) {
     var avatar = document.createElement("div");
     avatar.className = "review-avatar";
-    avatar.style.background = GRADIENTS[hashString(r.author || "") % GRADIENTS.length];
-    avatar.dataset.author = r.author || "";
-    avatar.textContent = r.author ? r.author.charAt(0) : "?";
+    var color = avatarColorFor(author);
+    avatar.style.background = color.bg;
+    avatar.style.color = color.fg;
+    avatar.textContent = author ? author.charAt(0) : "?";
+    return avatar;
+  }
+
+  function createReviewHeader(review) {
+    var header = document.createElement("a");
+    header.className = "review-header";
+    header.href = githubCommentURL(review.url);
+    header.target = "_blank";
+    header.rel = "noopener noreferrer";
+    header.setAttribute("aria-label", "View review by " + (review.author || "unknown") + " on GitHub");
 
     var meta = document.createElement("div");
     meta.className = "review-meta";
     var author = document.createElement("div");
     author.className = "review-author";
-    author.textContent = r.author || "Unknown";
+    author.textContent = review.author || "Unknown";
     var timestamp = document.createElement("div");
     timestamp.className = "review-timestamp";
-    timestamp.textContent = r.timestamp || "";
+    timestamp.textContent = review.timestamp || "";
     meta.append(author, timestamp);
-    header.append(avatar, meta);
-
-    var body = document.createElement("div");
-    body.className = "review-body";
-    body.append(reviewBodyFragment(r.body));
-    card.append(header, body);
-
-    if (r.reactions) {
-      var chips = document.createElement("div");
-      chips.className = "review-reactions";
-      Object.keys(r.reactions).forEach(function (key) {
-        if (r.reactions[key] > 0 && REACTION_ICONS[key]) {
-          var chip = document.createElement("span");
-          chip.className = "reaction-chip";
-          chip.textContent = REACTION_ICONS[key] + " " + r.reactions[key];
-          chips.appendChild(chip);
-        }
-      });
-      if (chips.children.length) card.appendChild(chips);
-    }
-
-    return card;
-  }
-
-  function clearGrid() {
-    el.container.querySelectorAll(".review-card").forEach(function (c) { c.remove(); });
-  }
-
-  function buildHeaderCard() {
-    var header = document.createElement("a");
-    header.href = REVIEWS_ISSUE_URL;
-    header.target = "_blank";
-    header.rel = "noopener noreferrer";
-    header.className = "review-card header-card";
-
-    var body = document.createElement("div");
-    body.className = "review-body";
-    var image = document.createElement("img");
-    image.src = "./downloaded_images/banner.jpg";
-    image.alt = "Banner Image";
-    image.loading = "lazy";
-    var message = document.createElement("p");
-    message.textContent = "Welcome to our virtual Guest Book! Feel free to leave some kind words about App Privacy Policy Generator, share your success stories, or even brag about the big names using our app.";
-    var action = document.createElement("p");
-    action.className = "click-here";
-    action.textContent = "Click on this card to comment";
-    body.append(image, message, action);
-    header.appendChild(body);
+    header.append(createReviewAvatar(review.author), meta);
     return header;
   }
 
-  function renderPage(reviews, page) {
-    clearGrid();
-    if (page === 1) el.container.appendChild(buildHeaderCard());
-    var start = (page - 1) * PAGE_SIZE;
-    var end = Math.min(start + PAGE_SIZE, reviews.length);
-    for (var i = start; i < end; i++) {
-      el.container.appendChild(buildReviewCard(reviews[i]));
-    }
+  function createReactionChips(reactions) {
+    if (!reactions) return null;
+    var chips = document.createElement("div");
+    chips.className = "review-reactions";
+    Object.keys(reactions).forEach(function (key) {
+      var count = reactions[key];
+      if (typeof count === "number" && count > 0 && REACTION_ICONS[key]) {
+        var chip = document.createElement("span");
+        chip.className = "reaction-chip";
+        chip.textContent = REACTION_ICONS[key] + " " + count;
+        chips.appendChild(chip);
+      }
+    });
+    return chips.children.length ? chips : null;
   }
 
-  function updatePagination() {
-    el.pageInfo.textContent = totalPages === 0 ? "0 / 0" : currentPage + " / " + totalPages;
-    el.firstBtn.disabled = totalPages === 0 || currentPage <= 1;
-    el.prevBtn.disabled = totalPages === 0 || currentPage <= 1;
-    el.nextBtn.disabled = totalPages === 0 || currentPage >= totalPages;
-    el.lastBtn.disabled = totalPages === 0 || currentPage >= totalPages;
+  function buildReviewCard(review) {
+    var card = document.createElement("article");
+    card.className = "review-card";
+
+    var body = document.createElement("div");
+    body.className = "review-body";
+    body.append(reviewBodyFragment(review.body));
+    card.append(createReviewHeader(review), body);
+
+    var reactions = createReactionChips(review.reactions);
+    if (reactions) card.appendChild(reactions);
+    return card;
   }
 
-  function goToPage(page) {
-    currentPage = totalPages === 0 ? 1 : Math.max(1, Math.min(page, totalPages));
-    renderPage(filteredReviews, currentPage);
-    el.resultCount.textContent = filteredReviews.length + " reviews";
-    el.noResults.style.display = filteredReviews.length === 0 ? "block" : "none";
-    el.pagination.style.display = filteredReviews.length === 0 ? "none" : "flex";
-    updatePagination();
-  }
-
-  function search(query) {
-    var q = query.trim().toLowerCase();
-    if (q) {
-      filteredReviews = allReviews.filter(function (r) {
-        return r.searchText.includes(q);
-      });
-    } else {
-      filteredReviews = allReviews;
-    }
-    totalPages = Math.ceil(filteredReviews.length / PAGE_SIZE);
-    goToPage(1);
-  }
-
-  function clearSearch() {
-    el.input.value = "";
-    el.clear.style.display = "none";
-    search("");
-    el.input.focus();
-  }
-
-  function debounce(fn, delay) {
-    var timer, leading = false;
-    return function () {
-      var ctx = this, args = arguments;
-      if (!leading) { leading = true; fn.apply(ctx, args); }
-      clearTimeout(timer);
-      timer = setTimeout(function () { leading = false; fn.apply(ctx, args); }, delay);
+  function normalizeReview(rawReview) {
+    if (!rawReview || typeof rawReview !== "object") return null;
+    var author = typeof rawReview.author === "string" ? rawReview.author : "";
+    var body = typeof rawReview.body === "string" ? rawReview.body : "";
+    return {
+      url: typeof rawReview.url === "string" ? rawReview.url : "",
+      author: author,
+      timestamp: typeof rawReview.timestamp === "string" ? rawReview.timestamp : "",
+      body: body,
+      reactions: rawReview.reactions && typeof rawReview.reactions === "object" ? rawReview.reactions : null,
+      searchText: (author + " " + plainText(body)).toLowerCase(),
     };
   }
 
-  function init() {
-    el.input.addEventListener("input", debounce(function () {
-      el.clear.style.display = el.input.value ? "flex" : "none";
-      search(el.input.value);
-    }, 300));
-    el.clear.addEventListener("click", clearSearch);
-    el.input.addEventListener("keydown", function (e) { if (e.key === "Escape") clearSearch(); });
-    el.firstBtn.addEventListener("click", function () { goToPage(1); });
-    el.prevBtn.addEventListener("click", function () { if (currentPage > 1) goToPage(currentPage - 1); });
-    el.nextBtn.addEventListener("click", function () { if (currentPage < totalPages) goToPage(currentPage + 1); });
-    el.lastBtn.addEventListener("click", function () { goToPage(totalPages); });
-
-    fetch("./reviews-data.json")
-      .then(function (res) { return res.json(); })
-      .then(function (reviews) {
-        el.container.querySelectorAll(".skeleton-card").forEach(function (s) { s.remove(); });
-        allReviews = Array.isArray(reviews) ? reviews.map(function (review) {
-          review.searchText = ((review.author || "") + " " + plainText(review.body)).toLowerCase();
-          return review;
-        }) : [];
-        filteredReviews = allReviews;
-        totalPages = Math.ceil(allReviews.length / PAGE_SIZE);
-        el.resultCount.textContent = allReviews.length + " reviews";
-        goToPage(1);
-      })
-      .catch(function () {
-        el.container.querySelectorAll(".skeleton-card").forEach(function (s) { s.remove(); });
-        var error = document.createElement("div");
-        error.className = "loading";
-        error.textContent = "Failed to load reviews.";
-        el.container.appendChild(error);
-        el.pagination.style.display = "none";
-      });
+  function normalizeReviews(payload) {
+    if (!Array.isArray(payload)) return [];
+    return payload.map(normalizeReview).filter(Boolean);
   }
 
-  init();
+  function readDismissedAt() {
+    try {
+      return Number(localStorage.getItem(WELCOME_KEY)) || 0;
+    } catch (_) {
+      return 0;
+    }
+  }
 
-  var themeBtn = document.getElementById("themeToggle");
-  themeToggle.updateGlyphs();
-  themeToggle.updateLogos();
-  themeBtn.addEventListener("click", themeToggle.toggle);
-});
+  function markWelcomeDismissed() {
+    try {
+      localStorage.setItem(WELCOME_KEY, String(Date.now()));
+    } catch (_) {}
+  }
+
+  function removeSkeletonCards(container) {
+    container.querySelectorAll(".skeleton-card").forEach(function (card) {
+      card.remove();
+    });
+  }
+
+  function showReviewLoadError(elements) {
+    removeSkeletonCards(elements.container);
+    var error = document.createElement("div");
+    error.className = "loading";
+    error.textContent = "Failed to load reviews.";
+    elements.container.appendChild(error);
+    elements.pagination.style.display = "none";
+  }
+
+  function fetchReviews() {
+    return fetch("./reviews-data.json")
+      .then(function (response) {
+        if (!response.ok) throw new Error("Failed to load reviews");
+        return response.json();
+      })
+      .then(normalizeReviews);
+  }
+
+  function collectElements() {
+    return {
+      resultCount: document.getElementById("resultCount"),
+      input: document.getElementById("searchInput"),
+      clear: document.getElementById("clearBtn"),
+      noResults: document.getElementById("noResults"),
+      pagination: document.getElementById("pagination"),
+      firstBtn: document.getElementById("firstBtn"),
+      prevBtn: document.getElementById("prevBtn"),
+      nextBtn: document.getElementById("nextBtn"),
+      lastBtn: document.getElementById("lastBtn"),
+      pageInfo: document.getElementById("pageInfo"),
+      container: document.getElementById("reviewContainer"),
+    };
+  }
+
+  function whenDesktop(callback) {
+    var gateQuery = window.matchMedia(MOBILE_GATE_QUERY);
+    if (!gateQuery.matches) {
+      callback();
+      return;
+    }
+    var onGateChange = function (event) {
+      if (event.matches) return;
+      if (gateQuery.removeEventListener) gateQuery.removeEventListener("change", onGateChange);
+      else gateQuery.removeListener(onGateChange);
+      callback();
+    };
+    if (gateQuery.addEventListener) gateQuery.addEventListener("change", onGateChange);
+    else gateQuery.addListener(onGateChange);
+  }
+
+  function debounce(callback, delay) {
+    var timer = null;
+    return function () {
+      var context = this;
+      var args = arguments;
+      clearTimeout(timer);
+      timer = setTimeout(function () {
+        callback.apply(context, args);
+      }, delay);
+    };
+  }
+
+  function startReviewsPage() {
+    var elements = collectElements();
+    var allReviews = [];
+    var filteredReviews = [];
+    var totalPages = 0;
+    var currentPage = 1;
+
+    var welcomeModal = null;
+    var welcomeBrowseBtn = null;
+    var welcomeReturnFocus = null;
+
+    function clearGrid() {
+      elements.container.querySelectorAll(".review-card").forEach(function (card) {
+        card.remove();
+      });
+    }
+
+    function renderPage(reviews, page) {
+      clearGrid();
+      var start = (page - 1) * PAGE_SIZE;
+      var end = Math.min(start + PAGE_SIZE, reviews.length);
+      for (var i = start; i < end; i++) {
+        elements.container.appendChild(buildReviewCard(reviews[i]));
+      }
+    }
+
+    function updatePagination() {
+      elements.pageInfo.textContent = totalPages === 0 ? "0 / 0" : currentPage + " / " + totalPages;
+      var firstPage = totalPages === 0 || currentPage <= 1;
+      var lastPage = totalPages === 0 || currentPage >= totalPages;
+      elements.firstBtn.disabled = firstPage;
+      elements.prevBtn.disabled = firstPage;
+      elements.nextBtn.disabled = lastPage;
+      elements.lastBtn.disabled = lastPage;
+    }
+
+    function goToPage(page) {
+      currentPage = totalPages === 0 ? 1 : Math.max(1, Math.min(page, totalPages));
+      renderPage(filteredReviews, currentPage);
+      elements.resultCount.textContent = filteredReviews.length + " reviews";
+      elements.noResults.style.display = filteredReviews.length === 0 ? "block" : "none";
+      elements.pagination.style.display = filteredReviews.length === 0 ? "none" : "flex";
+      updatePagination();
+    }
+
+    function applySearch(query) {
+      var normalizedQuery = query.trim().toLowerCase();
+      filteredReviews = normalizedQuery
+        ? allReviews.filter(function (review) {
+            return review.searchText.includes(normalizedQuery);
+          })
+        : allReviews;
+      totalPages = Math.ceil(filteredReviews.length / PAGE_SIZE);
+      goToPage(1);
+    }
+
+    function clearSearch() {
+      elements.input.value = "";
+      elements.clear.style.display = "none";
+      applySearch("");
+      elements.input.focus();
+    }
+
+    function welcomeDismissedRecently() {
+      var dismissedAt = readDismissedAt();
+      return dismissedAt > 0 && (Date.now() - dismissedAt) < WELCOME_TTL_MS;
+    }
+
+    function closeWelcome() {
+      if (!welcomeModal || welcomeModal.hidden) return;
+      welcomeModal.hidden = true;
+      document.body.classList.remove("has-open-modal");
+      document.removeEventListener("keydown", handleWelcomeKeydown);
+      markWelcomeDismissed();
+      var returnFocus = welcomeReturnFocus;
+      welcomeReturnFocus = null;
+      var target = returnFocus && returnFocus !== document.body ? returnFocus : elements.input;
+      if (target && target.focus) target.focus();
+    }
+
+    function handleWelcomeKeydown(event) {
+      if (event.key === "Escape") {
+        event.preventDefault();
+        closeWelcome();
+        return;
+      }
+      dialogA11y.trapTabKey(event, welcomeModal);
+    }
+
+    function openWelcome() {
+      welcomeModal.hidden = false;
+      document.body.classList.add("has-open-modal");
+      welcomeReturnFocus = document.activeElement;
+      document.addEventListener("keydown", handleWelcomeKeydown);
+      welcomeBrowseBtn.focus();
+    }
+
+    function initWelcomeModal() {
+      welcomeModal = document.getElementById("welcomeModal");
+      welcomeBrowseBtn = welcomeModal ? welcomeModal.querySelector(".welcome-modal-browse") : null;
+      if (!welcomeModal || !welcomeBrowseBtn) return;
+      if (welcomeDismissedRecently()) return;
+      welcomeModal.querySelectorAll("[data-welcome-close]").forEach(function (node) {
+        node.addEventListener("click", closeWelcome);
+      });
+      openWelcome();
+    }
+
+    function bindSearchControls() {
+      elements.input.addEventListener("input", debounce(function () {
+        elements.clear.style.display = elements.input.value ? "flex" : "none";
+        applySearch(elements.input.value);
+      }, 300));
+      elements.clear.addEventListener("click", clearSearch);
+      elements.input.addEventListener("keydown", function (event) {
+        if (event.key === "Escape") clearSearch();
+      });
+    }
+
+    function bindPaginationControls() {
+      elements.firstBtn.addEventListener("click", function () { goToPage(1); });
+      elements.prevBtn.addEventListener("click", function () {
+        if (currentPage > 1) goToPage(currentPage - 1);
+      });
+      elements.nextBtn.addEventListener("click", function () {
+        if (currentPage < totalPages) goToPage(currentPage + 1);
+      });
+      elements.lastBtn.addEventListener("click", function () { goToPage(totalPages); });
+    }
+
+    function loadReviews() {
+      fetchReviews()
+        .then(function (reviews) {
+          removeSkeletonCards(elements.container);
+          allReviews = reviews;
+          filteredReviews = allReviews;
+          totalPages = Math.ceil(allReviews.length / PAGE_SIZE);
+          elements.resultCount.textContent = allReviews.length + " reviews";
+          goToPage(1);
+        })
+        .catch(function () {
+          showReviewLoadError(elements);
+        });
+    }
+
+    function initThemeToggle() {
+      var themeBtn = document.getElementById("themeToggle");
+      themeToggle.updateLogos();
+      if (themeBtn) themeBtn.addEventListener("click", themeToggle.toggle);
+    }
+
+    initWelcomeModal();
+    bindSearchControls();
+    bindPaginationControls();
+    loadReviews();
+    initThemeToggle();
+  }
+
+  function initReviewsPage() {
+    whenDesktop(startReviewsPage);
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initReviewsPage);
+  } else {
+    initReviewsPage();
+  }
+})();

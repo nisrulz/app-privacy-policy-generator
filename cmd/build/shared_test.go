@@ -18,8 +18,8 @@ func writeTestFile(t *testing.T, path string) {
 
 func TestCleanPreservesTrackedSourceAssets(t *testing.T) {
 	publicDir := t.TempDir()
-	generated := []string{"index.html", "sitemap.xml", "css/style.min.css", "css/reviews.min.css", "js/main.min.js", "tmp/locales.js", "de/index.html", "fr/index.html"}
-	preserved := []string{"sw.js", "site.webmanifest", "404.html", "reviews.html", "reviews-data.json", "images/logo.svg", "css/vendor/bulma.min.css"}
+	generated := []string{"index.html", "reviews.html", "sitemap.xml", "css/style.min.css", "css/reviews.min.css", "js/main.min.js", "tmp/locales.js", "de/index.html", "fr/index.html"}
+	preserved := []string{"sw.js", "site.webmanifest", "404.html", "reviews-data.json", "images/logo.svg", "css/vendor/bulma.min.css"}
 	for _, path := range append(generated, preserved...) {
 		writeTestFile(t, filepath.Join(publicDir, path))
 	}

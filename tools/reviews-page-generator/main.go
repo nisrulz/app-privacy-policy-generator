@@ -32,15 +32,14 @@ const (
 )
 
 var (
-	baseDir, jsonDir, imgsDir           string
-	tmplPath, outPath, dataPath, pubDir string
+	baseDir, jsonDir, imgsDir string
+	dataPath, pubDir          string
 
 	ghAssetRe     = regexp.MustCompile(`https://github\.com/user-attachments/assets/[a-fA-F0-9-]+`)
 	ghAssetPathRe = regexp.MustCompile(`^/user-attachments/assets/[a-fA-F0-9-]+$`)
 	ghAssetHostRe = regexp.MustCompile(`^github-production-user-asset-[a-z0-9]+\.s3\.amazonaws\.com$`)
 	legacyImageRe = regexp.MustCompile(`https://user-images\.githubusercontent\.com/[0-9]+/[A-Za-z0-9._-]+`)
 	assetStemRe   = regexp.MustCompile(`^[A-Za-z0-9][A-Za-z0-9._-]*$`)
-	commentsRe    = regexp.MustCompile(`\{\{#comments\}\}[\s\S]*?\{\{/comments\}\}`)
 
 	imageMap map[string]string
 )
@@ -71,9 +70,7 @@ func initPaths() error {
 	}
 	jsonDir = filepath.Join(baseDir, "comments_json")
 	imgsDir = filepath.Join(baseDir, "downloaded_images")
-	tmplPath = filepath.Join(baseDir, "template.mustache")
 	pubDir = filepath.Join(baseDir, "..", "..", "public")
-	outPath = filepath.Join(pubDir, "reviews.html")
 	dataPath = filepath.Join(pubDir, "reviews-data.json")
 	return nil
 }
@@ -336,6 +333,14 @@ func downloadImages(client *http.Client, comments []ghComment) {
 	wg.Wait()
 }
 
+func commentFragment(rawURL string) string {
+	parsed, err := url.Parse(rawURL)
+	if err == nil && parsed.Fragment != "" {
+		return "#" + parsed.Fragment
+	}
+	return rawURL
+}
+
 func prepareComments(comments []ghComment) []reviewEntry {
 	md := goldmark.New()
 	var buf bytes.Buffer
@@ -370,7 +375,7 @@ func prepareComments(comments []ghComment) []reviewEntry {
 		})
 
 		entries = append(entries, reviewEntry{
-			URL:       c.HTMLURL,
+			URL:       commentFragment(c.HTMLURL),
 			Author:    c.User.Login,
 			Timestamp: timestamp,
 			Body:      bodyHTML,
@@ -381,20 +386,6 @@ func prepareComments(comments []ghComment) []reviewEntry {
 }
 
 func render(entries []reviewEntry) error {
-	tmpl, err := os.ReadFile(tmplPath)
-	if err != nil {
-		return fmt.Errorf("read template %s: %w", tmplPath, err)
-	}
-
-	output := string(tmpl)
-	output = commentsRe.ReplaceAllString(output, "")
-	output = strings.ReplaceAll(output, "{{ total_comments }}", fmt.Sprintf("%d", len(entries)))
-
-	if err := os.WriteFile(outPath, []byte(output), 0644); err != nil {
-		return fmt.Errorf("write %s: %w", outPath, err)
-	}
-	fmt.Printf("  Generated: %s\n", outPath)
-
 	var b bytes.Buffer
 	enc := json.NewEncoder(&b)
 	enc.SetEscapeHTML(false)
@@ -407,11 +398,7 @@ func render(entries []reviewEntry) error {
 	}
 	fmt.Printf("  Generated: %s\n", dataPath)
 
-	if err := writeChecksum(dataPath, data); err != nil {
-		return err
-	}
-
-	return nil
+	return writeChecksum(dataPath, data)
 }
 
 func writeChecksum(path string, data []byte) error {
@@ -446,7 +433,7 @@ func main() {
 	downloadImages(client, comments)
 	entries := prepareComments(comments)
 
-	fmt.Println("Rendering template...")
+	fmt.Println("Writing reviews data...")
 	if err := render(entries); err != nil {
 		fmt.Fprintf(os.Stderr, "❌ %v\n", err)
 		os.Exit(1)

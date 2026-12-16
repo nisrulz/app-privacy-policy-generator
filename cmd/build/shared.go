@@ -8,8 +8,9 @@ import (
 )
 
 var generatedFiles = map[string]bool{
-	"index.html":  true,
-	"sitemap.xml": true,
+	"index.html":   true,
+	"reviews.html": true,
+	"sitemap.xml":  true,
 }
 
 var cssGeneratedFiles = map[string]bool{
