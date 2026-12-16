@@ -5,12 +5,23 @@ import (
 	"fmt"
 	"os"
 	"path/filepath"
+	"regexp"
 	"strings"
+	"text/template"
 )
+
+var localeCodePattern = regexp.MustCompile(`^[a-z]{2}(?:-[A-Za-z]{2})?$`)
 
 type LocaleData map[string]string
 
+func isValidLocaleCode(lang string) bool {
+	return localeCodePattern.MatchString(lang)
+}
+
 func loadLocale(lang string) (LocaleData, error) {
+	if !isValidLocaleCode(lang) {
+		return nil, fmt.Errorf("invalid locale code %q", lang)
+	}
 	path := fmt.Sprintf("src/locales/%s.json", lang)
 	data, err := os.ReadFile(path)
 	if err != nil {
@@ -33,10 +44,14 @@ func getLocales() ([]string, error) {
 
 	var langs []string
 	for _, entry := range entries {
-		if !entry.IsDir() && strings.HasSuffix(entry.Name(), ".json") {
-			lang := strings.TrimSuffix(entry.Name(), ".json")
-			langs = append(langs, lang)
+		if entry.IsDir() || !strings.HasSuffix(entry.Name(), ".json") {
+			continue
 		}
+		lang := strings.TrimSuffix(entry.Name(), ".json")
+		if !isValidLocaleCode(lang) {
+			return nil, fmt.Errorf("invalid locale file name %q", entry.Name())
+		}
+		langs = append(langs, lang)
 	}
 	return langs, nil
 }

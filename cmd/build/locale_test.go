@@ -44,6 +44,27 @@ func TestGetLocalesListsOnlyTopLevelJSONFiles(t *testing.T) {
 	}
 }
 
+func TestGetLocalesRejectsInvalidLocaleFileName(t *testing.T) {
+	t.Chdir(t.TempDir())
+
+	writeFixture(t, "src/locales/en.json", "{}")
+	writeFixture(t, "src/locales/..json", "{}")
+
+	if _, err := getLocales(); err == nil {
+		t.Fatal("getLocales should reject invalid locale file names")
+	}
+}
+
+func TestLoadLocaleRejectsInvalidLocaleCode(t *testing.T) {
+	t.Chdir(t.TempDir())
+
+	for _, lang := range []string{"../en", "en/extra", "EN", ""} {
+		if _, err := loadLocale(lang); err == nil {
+			t.Errorf("loadLocale(%q) should fail", lang)
+		}
+	}
+}
+
 func TestDetermineLangsRejectsUnknownLocales(t *testing.T) {
 	t.Chdir(t.TempDir())
 
