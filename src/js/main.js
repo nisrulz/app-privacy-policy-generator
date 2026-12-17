@@ -323,21 +323,19 @@ function nextVisibleStep(step, state) {
   return LAST_STEP;
 }
 
-function previousVisibleStep(step, state) {
-  for (var target = step; target >= STEPS.START; target -= 1) {
-    if (!shouldSkipStep(target, state)) return target;
-  }
-  return STEPS.START;
-}
-
 function resolveVisibleStep(step, state) {
   return shouldSkipStep(step, state) ? nextVisibleStep(step, state) : step;
 }
 
+function resolveStepTarget(step, state) {
+  var raw = Number(step);
+  if (!Number.isInteger(raw) || raw < STEPS.START || raw > LAST_STEP) return null;
+  return resolveVisibleStep(raw, state);
+}
+
 function restoredStep(state) {
-  var saved = Number(readPersisted(STEP_KEY));
-  if (!Number.isInteger(saved) || saved < STEPS.START || saved > LAST_STEP) return STEPS.START;
-  return resolveVisibleStep(saved, state);
+  var saved = resolveStepTarget(readPersisted(STEP_KEY), state);
+  return saved === null ? STEPS.START : saved;
 }
 
 function useWizard(state) {
@@ -432,26 +430,23 @@ function useWizard(state) {
     wizard.wizardStep = nextVisibleStep(wizard.wizardStep + 1, state);
   };
 
-  wizard.prevStep = function () {
-    if (wizard.wizardStep <= STEPS.START) return;
-    wizard.wizardStep = previousVisibleStep(wizard.wizardStep - 1, state);
-  };
-
-  wizard.canGoToStep = function (step) {
-    var raw = Number(step);
-    if (!Number.isInteger(raw) || raw < STEPS.START || raw > LAST_STEP) return false;
-    var target = resolveVisibleStep(raw, state);
+  function canReachStep(target) {
     if (target <= wizard.wizardStep) return true;
     if (!wizard.canAdvance) return false;
     return REQUIRED_STEPS.every(function (required) {
       return required >= target || wizard.isStepValid(required);
     });
+  }
+
+  wizard.canGoToStep = function (step) {
+    var target = resolveStepTarget(step, state);
+    return target !== null && canReachStep(target);
   };
 
   wizard.goToStep = function (step) {
-    var raw = Number(step);
-    if (!wizard.canGoToStep(raw)) return;
-    wizard.wizardStep = resolveVisibleStep(raw, state);
+    var target = resolveStepTarget(step, state);
+    if (target === null || !canReachStep(target)) return;
+    wizard.wizardStep = target;
   };
 
   wizard.isAppOpenSource = function () {
