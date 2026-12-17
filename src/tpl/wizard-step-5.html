@@ -1,39 +1,31 @@
 {{ define "wizardStep5" }}
-<section class="columns" id="step-5" v-if="wizardStep==5">
-	<div class="column card">
-		<div class="card-content">
-			{{ template "wizardMobileLogo" . }}{{ template "wizardProgress" dict "value" 56 }}<div
-				class="scrollable content">
-				<div class="control">[[ translate('wizard.step5.selectPlatform') ]]<span
-						class="tag is-primary is-light">[[selectedPlatformsLabel]]</span>
-					<br>
-					<input v-model="platforms.Android" id="platform-android" type="checkbox" :aria-invalid="!isStepValid(5)" aria-describedby="platform-error"><label
-						for="platform-android"> [[ translate('wizard.step5.android') ]]</label>
-					<br>
-					<input v-model="platforms.iOS" id="platform-ios" type="checkbox" :aria-invalid="!isStepValid(5)" aria-describedby="platform-error"><label for="platform-ios"> [[
-						translate('wizard.step5.ios') ]]
-					</label>
-					<br>
-					<input v-model="platforms.KaiOS" id="platform-kaios" type="checkbox" :aria-invalid="!isStepValid(5)" aria-describedby="platform-error"><label for="platform-kaios"> [[
-						translate('wizard.step5.kaios') ]]
-					</label>
-					<br>
-					<input v-model="platforms.Windows" id="platform-windows" type="checkbox" :aria-invalid="!isStepValid(5)" aria-describedby="platform-error"><label
-						for="platform-windows"> [[ translate('wizard.step5.windows') ]]</label>
-					<br>
-					<input v-model="platforms.Web" id="platform-web" type="checkbox" :aria-invalid="!isStepValid(5)" aria-describedby="platform-error"><label for="platform-web"> [[
-						translate('wizard.step5.web') ]]
-					</label>
-					<p class="help is-danger" id="platform-error" v-show="!isStepValid(5)">[[ translate('wizard.step5.platformRequired')
-						]]</p>
+<section class="wizard-step" id="step-5" v-if="wizardStep==5">
+	<div class="wizard-main">
+		<div class="wizard-scroll">
+			<h2 class="wizard-title">[[ translate('wizard.step5.title') ]]</h2>
+			<p class="wizard-subtitle wizard-heading-help">[[ translate('wizard.step5.subtitle') ]]</p>
+			<div class="control">
+				<div class="wizard-choices">
+					<wizard-check-card v-model="isLocationTracked" input-id="locationcheckbox"><strong>[[
+							translate('wizard.step5.locationTracked') ]]
+						</strong>
+					</wizard-check-card>
+					<wizard-check-card v-model="isAIUsed" input-id="aicheckbox"><strong>[[
+							translate('wizard.step5.aiUsed') ]]
+						</strong>
+					</wizard-check-card>
+					<wizard-check-card v-model="hasDataDeletion" input-id="datadeletioncheckbox"><strong>[[
+							translate('wizard.step5.dataDeletion') ]]
+						</strong>
+					</wizard-check-card>
 				</div>
 			</div>
 		</div>
-		<footer class="card-footer"><button type="button" class="card-footer-item" @click="prevStep">[[ translate('wizard.step5.previous')
-				]]
-			</button><button type="button" class="card-footer-item" @click="nextStep" :disabled="!canAdvance">[[ translate('wizard.step5.next') ]]</button>
-		</footer>
+		<wizard-dock :value="progress">
+			<button type="button" class="card-footer-item" @click="nextStep" :disabled="!canAdvance">[[
+				translate('wizard.step5.next') ]]
+			</button>
+		</wizard-dock>
 	</div>
-	{{ template "wizardSidebar" . }}
 </section>
 {{ end }}

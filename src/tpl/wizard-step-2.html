@@ -1,26 +1,27 @@
 {{ define "wizardStep2" }}
-<section class="columns" id="step-2" v-if="wizardStep==2">
-	<div class="column card">
-		<div class="card-content">
-			{{ template "wizardMobileLogo" . }}{{ template "wizardProgress" dict "value" 16 }}<div
-				class="scrollable content">
-				<div class="control">[[ translate('wizard.step2.type') ]]<label class="radio">
-						<input v-model="typeOfPolicyInt" :value="1" type="radio"> [[ translate('wizard.step2.simple') ]]
-					</label>
-					{{ if $.NoTracking }}<label class="radio">
-							<input v-model="typeOfPolicyInt" :value="2" type="radio"> [[ translate('wizard.step2.noTracking')
-							]]
-						</label>
+<section class="wizard-step" id="step-2" v-if="wizardStep==2">
+	<div class="wizard-main">
+		<div class="wizard-scroll">
+			<h2 class="wizard-title">[[ translate('wizard.step2.title') ]]</h2>
+			<p class="wizard-subtitle wizard-heading-help">[[ translate('wizard.step2.subtitle') ]]</p>
+			<div class="control">
+				<p class="wizard-subtitle">[[ translate('wizard.step2.type') ]]</p>
+				<div class="wizard-choices">
+					<wizard-choice-card v-model="typeOfPolicyInt" :value="1">[[
+						translate('wizard.step2.simple') ]]
+					</wizard-choice-card>
+					{{ if $.NoTracking }}<wizard-choice-card v-model="typeOfPolicyInt" :value="2">[[
+							translate('wizard.step2.noTracking') ]]
+						</wizard-choice-card>
 					{{ end }}
-					{{ if $.Gdpr }}<label class="radio">
-							<input v-model="typeOfPolicyInt" :value="3" type="radio"> [[ translate('wizard.step2.gdpr') ]]
-						</label>
+					{{ if $.Gdpr }}<wizard-choice-card v-model="typeOfPolicyInt" :value="3">[[
+							translate('wizard.step2.gdpr') ]]
+						</wizard-choice-card>
 					{{ end }}
 				</div>
-				<p class="help has-text-grey" v-if="typeOfPolicyInt===1">[[ translate('wizard.step2.simpleHelp') ]]</p>
-				<p class="help has-text-grey" v-if="typeOfPolicyInt===2">[[ translate('wizard.step2.noTrackingHelp') ]]</p>
-				<p class="help has-text-grey" v-if="typeOfPolicyInt===3">[[ translate('wizard.step2.gdprHelp') ]]</p>
-				<br>
+				<p class="help has-text-grey">[[ policyTypeHelp ]]</p>
+			</div>
+			<div class="wizard-field-grid">
 				<div class="control">
 					<div class="field"><label class="label" for="appName">[[ translate('wizard.step2.appName')
 							]]
@@ -38,7 +39,6 @@
 							v-show="!isNonEmpty(appName)">[[ translate('wizard.step2.appNameRequired') ]]</p>
 					</div>
 				</div>
-				<br>
 				<div class="control">
 					<div class="field"><label class="label" for="appContact">[[ translate('wizard.step2.contactInfo')
 							]]
@@ -62,8 +62,7 @@
 						</p>
 					</div>
 				</div>
-				<br>
-				<div class="control" v-show="typeOfPolicyInt==3">
+				<div class="control" v-show="isGdprPolicy">
 					<div class="field"><label class="label" for="euRepresentative">[[
 							translate('wizard.step2.euRepresentative') ]]
 						</label>
@@ -77,13 +76,11 @@
 				</div>
 			</div>
 		</div>
-		<footer class="card-footer"><button type="button" class="card-footer-item" @click="prevStep">[[ translate('wizard.step2.previous')
-				]]
-			</button><button type="button" class="card-footer-item" @click="nextStep" :disabled="!canAdvance">[[
+		<wizard-dock :value="progress">
+			<button type="button" class="card-footer-item" @click="nextStep" :disabled="!canAdvance">[[
 				translate('wizard.step2.next') ]]
 			</button>
-		</footer>
+		</wizard-dock>
 	</div>
-	{{ template "wizardSidebar" . }}
 </section>
 {{ end }}

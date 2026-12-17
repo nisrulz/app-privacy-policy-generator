@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import { gotoApp, clickStart, clickNext, expectStep, fillStep2, navigateToStep2 } from './helpers';
+import { navigateToStep2, fillStep2, clickNext, expectStep } from './helpers';
 
 test.describe('Effective date in output', () => {
   test('generated policy includes the effective date from step 3', async ({ page }) => {
@@ -14,13 +14,15 @@ test.describe('Effective date in output', () => {
     await expectStep(page, 5);
     await clickNext(page);
     await expectStep(page, 6);
-    await page.locator('#devName').fill('John Doe');
     await clickNext(page);
     await expectStep(page, 7);
+    await page.locator('#devName').fill('John Doe');
     await clickNext(page);
     await expectStep(page, 8);
+    await clickNext(page);
+    await expectStep(page, 9);
 
-    await page.locator('button.card-footer-item').filter({ hasText: 'Privacy Policy' }).click();
+    await page.locator('button.wizard-doc-card').filter({ hasText: 'Privacy Policy' }).click();
     await page.waitForTimeout(500);
     await expect(page.locator('.modal.is-active')).toBeVisible();
     const content = await page.locator('#privacy_simple_content').innerText();
@@ -39,13 +41,15 @@ test.describe('Effective date in output', () => {
     await expectStep(page, 5);
     await clickNext(page);
     await expectStep(page, 6);
-    await page.locator('#devName').fill('John Doe');
     await clickNext(page);
     await expectStep(page, 7);
+    await page.locator('#devName').fill('John Doe');
     await clickNext(page);
     await expectStep(page, 8);
+    await clickNext(page);
+    await expectStep(page, 9);
 
-    await page.locator('button.card-footer-item').filter({ hasText: 'Terms' }).click();
+    await page.locator('button.wizard-doc-card').filter({ hasText: 'Terms' }).click();
     await page.waitForTimeout(500);
     await expect(page.locator('.modal.is-active')).toBeVisible();
     const content = await page.locator('#tandc_content').innerText();

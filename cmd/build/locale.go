@@ -5,12 +5,23 @@ import (
 	"fmt"
 	"os"
 	"path/filepath"
+	"regexp"
 	"strings"
+	"text/template"
 )
+
+var localeCodePattern = regexp.MustCompile(`^[a-z]{2}(?:-[A-Za-z]{2})?$`)
 
 type LocaleData map[string]string
 
+func isValidLocaleCode(lang string) bool {
+	return localeCodePattern.MatchString(lang)
+}
+
 func loadLocale(lang string) (LocaleData, error) {
+	if !isValidLocaleCode(lang) {
+		return nil, fmt.Errorf("invalid locale code %q", lang)
+	}
 	path := fmt.Sprintf("src/locales/%s.json", lang)
 	data, err := os.ReadFile(path)
 	if err != nil {
@@ -33,10 +44,14 @@ func getLocales() ([]string, error) {
 
 	var langs []string
 	for _, entry := range entries {
-		if !entry.IsDir() && strings.HasSuffix(entry.Name(), ".json") {
-			lang := strings.TrimSuffix(entry.Name(), ".json")
-			langs = append(langs, lang)
+		if entry.IsDir() || !strings.HasSuffix(entry.Name(), ".json") {
+			continue
 		}
+		lang := strings.TrimSuffix(entry.Name(), ".json")
+		if !isValidLocaleCode(lang) {
+			return nil, fmt.Errorf("invalid locale file name %q", entry.Name())
+		}
+		langs = append(langs, lang)
 	}
 	return langs, nil
 }
@@ -79,16 +94,21 @@ func buildLocalesRegistry() error {
 }
 
 func buildLocales(langs []string) error {
+	tmpl, err := parsePageTemplates()
+	if err != nil {
+		return err
+	}
+
 	for _, lang := range langs {
 		lang = strings.TrimSpace(lang)
-		if err := buildSingleLocale(lang); err != nil {
+		if err := buildSingleLocale(tmpl, lang); err != nil {
 			return fmt.Errorf("build locale %s: %w", lang, err)
 		}
 	}
 	return nil
 }
 
-func buildSingleLocale(lang string) error {
+func buildSingleLocale(tmpl *template.Template, lang string) error {
 	outDir := outputDirFor(lang)
 
 	if err := ensureDir(outDir); err != nil {
@@ -116,7 +136,7 @@ func buildSingleLocale(lang string) error {
 		return fmt.Errorf("write locale js for %s: %w", lang, err)
 	}
 
-	if err := renderHTML(lang, outDir, locale); err != nil {
+	if err := renderHTML(tmpl, lang, outDir, locale); err != nil {
 		return fmt.Errorf("render %s: %w", lang, err)
 	}
 

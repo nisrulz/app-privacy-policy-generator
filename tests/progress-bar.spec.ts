@@ -1,20 +1,22 @@
-import { test, expect } from '@playwright/test';
-import { gotoApp, clickStart, clickNext, expectStep, fillStep2, navigateToStep6 } from './helpers';
+import { test, expect, type Page } from '@playwright/test';
+import { clickNext, completeWizard, completeWizardNoTracking, expectStep, fillStep2, navigateToStep2 } from './helpers';
+
+async function expectStep9ProgressFull(page: Page) {
+  const progress = page.locator('#step-9 progress.progress');
+  await expect(progress).toBeVisible();
+  await expect(progress).toHaveAttribute('value', '100');
+}
 
 test.describe('Progress Bar', () => {
   test('step 2 shows progress bar', async ({ page }) => {
-    await gotoApp(page);
-    await clickStart(page);
-    await expectStep(page, 2);
+    await navigateToStep2(page);
 
     const progress = page.locator('#step-2 progress.progress');
     await expect(progress).toBeVisible();
   });
 
   test('progress bar value increases as wizard advances', async ({ page }) => {
-    await gotoApp(page);
-    await clickStart(page);
-    await expectStep(page, 2);
+    await navigateToStep2(page);
 
     const progress2 = page.locator('#step-2 progress.progress');
     const value2 = Number(await progress2.getAttribute('value'));
@@ -29,50 +31,33 @@ test.describe('Progress Bar', () => {
     expect(value3).toBeGreaterThan(value2);
   });
 
-  test('progress bar reaches 100 on step 8', async ({ page }) => {
-    await gotoApp(page);
-    await clickStart(page);
-    await expectStep(page, 2);
-    await fillStep2(page);
-    await clickNext(page);
-    await expectStep(page, 3);
-    await clickNext(page);
-    await expectStep(page, 4);
-    await clickNext(page);
-    await expectStep(page, 5);
-    await clickNext(page);
-    await expectStep(page, 6);
-    await page.locator('#devName').fill('Test');
-    await clickNext(page);
-    await expectStep(page, 7);
-    await clickNext(page);
-    await expectStep(page, 8);
+  test('progress bar reaches 100 on step 9', async ({ page }) => {
+    await completeWizard(page);
 
-    const progress = page.locator('#step-8 progress.progress');
-    await expect(progress).toBeVisible();
-    expect(Number(await progress.getAttribute('value'))).toBe(100);
+    await expectStep9ProgressFull(page);
   });
 
-  test('progress bar uses primary class on step 8', async ({ page }) => {
-    await gotoApp(page);
-    await clickStart(page);
-    await expectStep(page, 2);
-    await fillStep2(page);
-    await clickNext(page);
-    await expectStep(page, 3);
-    await clickNext(page);
-    await expectStep(page, 4);
-    await clickNext(page);
-    await expectStep(page, 5);
-    await clickNext(page);
-    await expectStep(page, 6);
-    await page.locator('#devName').fill('Test');
-    await clickNext(page);
-    await expectStep(page, 7);
-    await clickNext(page);
-    await expectStep(page, 8);
+  test('progress bar uses primary class on step 9', async ({ page }) => {
+    await completeWizard(page);
 
-    const progress = page.locator('#step-8 progress.progress');
+    const progress = page.locator('#step-9 progress.progress');
     await expect(progress).toHaveClass(/is-primary/);
+  });
+
+  test('progress bar reaches 100 for No Tracking on step 9', async ({ page }) => {
+    await completeWizardNoTracking(page);
+
+    await expectStep9ProgressFull(page);
+  });
+
+  test('progress reflects visible steps when selecting No Tracking', async ({ page }) => {
+    await navigateToStep2(page);
+    const progress = page.locator('#step-2 progress.progress');
+
+    await expect(progress).toHaveAttribute('value', '22');
+    await page.locator('input[type="radio"][value="2"]').check();
+    await expect(progress).toHaveAttribute('value', '29');
+    await page.locator('input[type="radio"][value="1"]').check();
+    await expect(progress).toHaveAttribute('value', '22');
   });
 });

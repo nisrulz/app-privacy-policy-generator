@@ -6,6 +6,7 @@ test('precaches the app shell without eager review or Markdown downloads', async
   const registration = await readFile('src/js/swRegister.js', 'utf8');
   const precache = source.match(/const PRECACHE_URLS = \[([\s\S]*?)\];/)?.[1];
 
+  expect(precache).toContain('"/js/boot.min.js"');
   expect(precache).toContain('"/js/themeToggle.min.js"');
   expect(precache).toContain('"/js/swRegister.min.js"');
   expect(precache).toContain('"/de/js/locale.min.js"');

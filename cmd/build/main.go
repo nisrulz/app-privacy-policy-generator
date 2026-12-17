@@ -65,8 +65,9 @@ func runBuild(langs []string, clean bool) error {
 		{"STEP 4: Minify JS", buildMinifyJS},
 		{"STEP 5: Copy vendor assets", copyVendorAssets},
 		{"STEP 6: Per-locale builds", func() error { return buildLocales(langs) }},
-		{"STEP 7: Build sitemap", func() error { return buildSitemap(langs) }},
-		{"STEP 8: Cache-busting", cacheBust},
+		{"STEP 7: Build reviews page", renderReviews},
+		{"STEP 8: Build sitemap", func() error { return buildSitemap(langs) }},
+		{"STEP 9: Cache-busting", cacheBust},
 	}
 
 	if clean {

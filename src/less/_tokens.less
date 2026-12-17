@@ -1,0 +1,159 @@
+// Single source of truth for colour, elevation, and shape tokens.
+// Both style.less and reviews.less import this file.
+//
+// Rules:
+// - `--color-accent` is a fill colour only. Do not use it for text or thin lines.
+// - `--color-accent-text` is the readable accent for text, icons, and borders.
+// - `--color-on-accent` is the text colour on an accent fill.
+
+:root {
+  color-scheme: light;
+
+  --color-bg: #f4f5fa;
+  --color-surface: #ffffff;
+  --color-surface-alt: #f8f9fc;
+  --color-chip: #eceef5;
+  --color-border: #dfe2ea;
+  --color-border-strong: #c5cad8;
+
+  --color-text: #1b1f2a;
+  --color-text-secondary: #4a5265;
+  --color-text-muted: #5d6578;
+
+  --color-accent: #2563eb;
+  --color-accent-hover: #1d4ed8;
+  --color-accent-text: #1d4ed8;
+  --color-accent-soft: #e8effd;
+  --color-on-accent: #ffffff;
+  --color-focus-ring: rgba(37, 99, 235, 0.35);
+  --color-backdrop: rgba(20, 22, 34, 0.55);
+
+  --color-danger: #b91c1c;
+  --color-danger-soft: #fdecec;
+  --color-danger-border: #e8b4b4;
+  --color-danger-invert: #ffffff;
+  --color-warning: #92400e;
+  --color-warning-soft: #fff7e8;
+  --color-warning-border: #f0d29a;
+  --color-warning-invert: #ffffff;
+  --color-success: #166534;
+  --color-success-soft: #eaf7ee;
+  --color-success-border: #b7dcc3;
+  --color-success-invert: #ffffff;
+  --color-link-invert: #ffffff;
+
+  --shadow-sm: 0 1px 3px rgba(27, 31, 42, 0.06);
+  --shadow-md: 0 4px 16px rgba(27, 31, 42, 0.1);
+  --shadow-lg: 0 12px 40px rgba(27, 31, 42, 0.16);
+
+  --radius-sm: 6px;
+  --radius: 8px;
+  --radius-lg: 20px;
+  --radius-pill: 9999px;
+  --transition: 0.16s cubic-bezier(0.22, 1, 0.36, 1);
+
+  // Legacy aliases kept so existing rules keep working.
+  --wz-bg: var(--color-bg);
+  --wz-sheet: var(--color-surface);
+  --wz-text: var(--color-text);
+  --wz-muted: var(--color-text-muted);
+  --wz-border: var(--color-border);
+  --wz-field: var(--color-surface-alt);
+  --wz-primary: var(--color-accent);
+  --wz-on-primary: var(--color-on-accent);
+  --wz-primary-soft: var(--color-accent-soft);
+  --text: var(--color-text);
+  --text-muted: var(--color-text-muted);
+  --bg: var(--color-bg);
+  --surface: var(--color-surface);
+  --surface-hover: var(--color-surface-alt);
+  --border: var(--color-border);
+  --border-focus: var(--color-accent);
+  --text-secondary: var(--color-text-secondary);
+  --accent: var(--color-accent);
+  --accent-hover: var(--color-accent-hover);
+  --accent-soft: var(--color-accent-soft);
+  --chip-bg: var(--color-chip);
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --color-bg: #0e1017;
+  --color-surface: #161923;
+  --color-surface-alt: #1e2230;
+  --color-chip: #242938;
+  --color-border: #2b3040;
+  --color-border-strong: #3d4456;
+
+  --color-text: #e7e9f0;
+  --color-text-secondary: #b9bfd0;
+  --color-text-muted: #98a0b4;
+
+  --color-accent: #2563eb;
+  --color-accent-hover: #1d4ed8;
+  --color-accent-text: #60a5fa;
+  --color-accent-soft: #16233f;
+  --color-on-accent: #ffffff;
+  --color-focus-ring: rgba(96, 165, 250, 0.4);
+  --color-backdrop: rgba(0, 0, 0, 0.65);
+
+  --color-danger: #fca5a5;
+  --color-danger-soft: #3a1515;
+  --color-danger-border: #6a2a2a;
+  --color-danger-invert: #2a0a0a;
+  --color-warning: #fcd34d;
+  --color-warning-soft: #3a2c12;
+  --color-warning-border: #6b5a2a;
+  --color-warning-invert: #2a1c00;
+  --color-success: #86efac;
+  --color-success-soft: #122a1c;
+  --color-success-border: #2f6a4a;
+  --color-success-invert: #04220f;
+  --color-link-invert: #0b1220;
+
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.35);
+  --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.45);
+  --shadow-lg: 0 12px 40px rgba(0, 0, 0, 0.55);
+}
+
+// Alternate accents. The default (no attribute) is royal blue.
+:root[data-accent="violet"] {
+  --color-accent: #7c3aed;
+  --color-accent-hover: #6d28d9;
+  --color-accent-text: #6d28d9;
+  --color-accent-soft: #f1eafe;
+  --color-on-accent: #ffffff;
+  --color-focus-ring: rgba(124, 58, 237, 0.35);
+  --color-link-invert: #ffffff;
+}
+
+:root[data-accent="teal"] {
+  --color-accent: #0f766e;
+  --color-accent-hover: #115e59;
+  --color-accent-text: #0f766e;
+  --color-accent-soft: #e6f7f4;
+  --color-on-accent: #ffffff;
+  --color-focus-ring: rgba(15, 118, 110, 0.35);
+  --color-link-invert: #ffffff;
+}
+
+[data-theme="dark"][data-accent="violet"] {
+  --color-accent: #a78bfa;
+  --color-accent-hover: #8b5cf6;
+  --color-accent-text: #c4b5fd;
+  --color-accent-soft: #241a3f;
+  --color-on-accent: #1e1b4b;
+  --color-focus-ring: rgba(196, 181, 253, 0.4);
+  --color-link-invert: #1e1b4b;
+}
+
+[data-theme="dark"][data-accent="teal"] {
+  --color-accent: #2dd4bf;
+  --color-accent-hover: #5eead4;
+  --color-accent-text: #5eead4;
+  --color-accent-soft: #10322f;
+  --color-on-accent: #042f2e;
+  --color-focus-ring: rgba(94, 234, 212, 0.4);
+  --color-link-invert: #042f2e;
+}

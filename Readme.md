@@ -29,6 +29,26 @@
 
 Fill out the wizard, select the data your app collects, and generate a privacy policy or Terms & Conditions. Choose Simple, No Tracking, or GDPR. The text adapts to mobile, web, or combined platforms. You can also set the age of consent, AI disclosure, location tracking, and PII fields. Export the result as a preview, HTML, or Markdown file, then copy or download it. The app also works offline as a PWA.
 
+## Screenshots
+
+### Desktop
+
+| Start | Step 2 | Last step | Reviews |
+| ----- | ------ | --------- | ------- |
+| <img src="img/screenshots/desktop/start.png" alt="Start page on desktop" width="200"> | <img src="img/screenshots/desktop/step-2.png" alt="Step 2 on desktop" width="200"> | <img src="img/screenshots/desktop/step-9.png" alt="Last step on desktop" width="200"> | <img src="img/screenshots/desktop/reviews.png" alt="Reviews page on desktop" width="200"> |
+
+### Tablet landscape
+
+| Start | Step 2 | Last step | Reviews |
+| ----- | ------ | --------- | ------- |
+| <img src="img/screenshots/tablet-landscape/start.png" alt="Start page on tablet landscape" width="180"> | <img src="img/screenshots/tablet-landscape/step-2.png" alt="Step 2 on tablet landscape" width="180"> | <img src="img/screenshots/tablet-landscape/step-9.png" alt="Last step on tablet landscape" width="180"> | <img src="img/screenshots/tablet-landscape/reviews.png" alt="Reviews page on tablet landscape" width="180"> |
+
+### Mobile screen (gated)
+
+| Start | Step 2 | Last step | Reviews |
+| ----- | ------ | --------- | ------- |
+| <img src="img/screenshots/mobile-screen/start.png" alt="Start page on mobile screen (gated)" width="110"> | <img src="img/screenshots/mobile-screen/step-2.png" alt="Step 2 on mobile screen (gated)" width="110"> | <img src="img/screenshots/mobile-screen/step-9.png" alt="Last step on mobile screen (gated)" width="110"> | <img src="img/screenshots/mobile-screen/reviews.png" alt="Reviews page on mobile screen (gated)" width="110"> |
+
 ## Quick Start
 
 ```sh
@@ -37,14 +57,14 @@ make check
 make serve
 ```
 
-Requires [Go](https://go.dev/dl/) 1.25 or later.
+Requires [Go](https://go.dev/dl/) 1.27 or later.
 
 ## Docs
 
 | Doc | What's in it |
 | ----- | ------------- |
 | [Development](docs/development.md) | Tech stack, build, serve locally, deploy |
-| [Security](docs/security.md) | Validation, exports, reviews data, hosting headers, caching |
+| [Security](docs/security.md) | Input validation, exports, reviews sanitizer, YAML validation, CSP and hosting headers, caching |
 | [Localization](docs/localization.md) | Add a new language translation |
 | [Changelog](changelogs/) | Release notes for each version |
 | [AGENTS.md](AGENTS.md) | AI agent conventions and project layout |
@@ -57,9 +77,8 @@ For feature proposals, open an issue first.
 
 ```sh
 make format
-make check
-make serve        # dev server on :8000
 make check        # Go checks and E2E tests (installs Node dependencies on demand)
+make serve        # dev server on :8000
 ```
 
 ## Support

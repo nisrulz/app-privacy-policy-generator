@@ -1,16 +1,4 @@
 {{ define "footer" }}
-<script src="/js/vendor/vue.global.prod.js"></script>
-{{ if eq .Lang "en" }}
-<script src="/js/locale.min.js"></script>
-{{ else }}
-<script src="/{{ .Lang }}/js/locale.min.js"></script>
-{{ end }}
-<script src="/js/locales.min.js"></script>
-<script src="/js/thirdpartyservices.min.js"></script>
-<script src="/js/utils.min.js"></script>
-<script src="/js/main.min.js"></script>
-{{ if $.Flycricket }}
-<script src="/js/flycricket.min.js"></script>
-{{ end }}
+<script src="/js/boot.min.js" data-app-scripts="/js/vendor/vue.global.prod.js,{{ if eq .Lang "en" }}/js/locale.min.js{{ else }}/{{ escape .Lang }}/js/locale.min.js{{ end }},/js/locales.min.js,/js/thirdpartyservices.min.js,/js/utils.min.js,/js/a11y.min.js,/js/main.min.js{{ if $.Flycricket }},/js/flycricket.min.js{{ end }}"></script>
 <script src="/js/swRegister.min.js"></script>
 {{ end }}

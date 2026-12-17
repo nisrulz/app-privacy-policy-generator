@@ -17,13 +17,15 @@ test.describe('T&C conditional sections', () => {
     await expectStep(page, 5);
     await clickNext(page);
     await expectStep(page, 6);
-    await page.locator('#devName').fill('John Doe');
     await clickNext(page);
     await expectStep(page, 7);
+    await page.locator('#devName').fill('John Doe');
     await clickNext(page);
     await expectStep(page, 8);
+    await clickNext(page);
+    await expectStep(page, 9);
 
-    await page.locator('button.card-footer-item').filter({ hasText: 'Terms' }).click();
+    await page.locator('button.wizard-doc-card').filter({ hasText: 'Terms' }).click();
     await page.waitForTimeout(500);
     const content = await page.locator('#tandc_content').innerText();
     // Open source license text should be present (not commercial)
@@ -32,7 +34,7 @@ test.describe('T&C conditional sections', () => {
 
   test('T&C shows commercial license when app type is not Open Source', async ({ page }) => {
     await completeWizard(page);
-    await page.locator('button.card-footer-item').filter({ hasText: 'Terms' }).click();
+    await page.locator('button.wizard-doc-card').filter({ hasText: 'Terms' }).click();
     await page.waitForTimeout(500);
     const content = await page.locator('#tandc_content').innerText();
     expect(content).toContain('License');
@@ -40,7 +42,7 @@ test.describe('T&C conditional sections', () => {
 
   test('T&C includes jailbreak warning for mobile platforms', async ({ page }) => {
     await completeWizard(page);
-    await page.locator('button.card-footer-item').filter({ hasText: 'Terms' }).click();
+    await page.locator('button.wizard-doc-card').filter({ hasText: 'Terms' }).click();
     await page.waitForTimeout(500);
     const content = await page.locator('#tandc_content').innerText();
     // Android is default, so jailbreak section should appear
@@ -49,7 +51,7 @@ test.describe('T&C conditional sections', () => {
 
   test('T&C shows mobile data and charges sections for mobile apps', async ({ page }) => {
     await completeWizard(page);
-    await page.locator('button.card-footer-item').filter({ hasText: 'Terms' }).click();
+    await page.locator('button.wizard-doc-card').filter({ hasText: 'Terms' }).click();
     await page.waitForTimeout(500);
     const content = await page.locator('#tandc_content').innerText();
     expect(content).toContain('mobile');
@@ -64,19 +66,21 @@ test.describe('T&C conditional sections', () => {
     await expectStep(page, 3);
     await clickNext(page);
     await expectStep(page, 4);
+    await clickNext(page);
+    await expectStep(page, 5);
     // Enable AI
     await page.locator('label[for="aicheckbox"]').click();
     await clickNext(page);
-    await expectStep(page, 5);
-    await clickNext(page);
     await expectStep(page, 6);
-    await page.locator('#devName').fill('John Doe');
     await clickNext(page);
     await expectStep(page, 7);
+    await page.locator('#devName').fill('John Doe');
     await clickNext(page);
     await expectStep(page, 8);
+    await clickNext(page);
+    await expectStep(page, 9);
 
-    await page.locator('button.card-footer-item').filter({ hasText: 'Terms' }).click();
+    await page.locator('button.wizard-doc-card').filter({ hasText: 'Terms' }).click();
     await page.waitForTimeout(500);
     const content = await page.locator('#tandc_content').innerText();
     expect(content).toContain('AI');
@@ -98,13 +102,15 @@ test.describe('T&C conditional sections', () => {
     await expectStep(page, 5);
     await clickNext(page);
     await expectStep(page, 6);
-    await page.locator('#devName').fill('John Doe');
     await clickNext(page);
     await expectStep(page, 7);
+    await page.locator('#devName').fill('John Doe');
     await clickNext(page);
     await expectStep(page, 8);
+    await clickNext(page);
+    await expectStep(page, 9);
 
-    await page.locator('button.card-footer-item').filter({ hasText: 'Terms' }).click();
+    await page.locator('button.wizard-doc-card').filter({ hasText: 'Terms' }).click();
     await page.waitForTimeout(500);
     const content = await page.locator('#tandc_content').innerText();
     expect(content).toContain('EU Rep GmbH');
@@ -123,16 +129,18 @@ test.describe('T&C conditional sections', () => {
     await expectStep(page, 5);
     await clickNext(page);
     await expectStep(page, 6);
-    await page.locator('#devName').fill('John Doe');
     await clickNext(page);
     await expectStep(page, 7);
+    await page.locator('#devName').fill('John Doe');
+    await clickNext(page);
+    await expectStep(page, 8);
     // Enable a service with terms link
     const firstLabel = page.locator('.scrollable-thirdparty.content label').first();
     await firstLabel.click();
     await clickNext(page);
-    await expectStep(page, 8);
+    await expectStep(page, 9);
 
-    await page.locator('button.card-footer-item').filter({ hasText: 'Terms' }).click();
+    await page.locator('button.wizard-doc-card').filter({ hasText: 'Terms' }).click();
     await page.waitForTimeout(500);
     const content = await page.locator('#tandc_content').innerText();
     expect(content).toContain('Third');

@@ -1,0 +1,46 @@
+// Shared mobile gate screen. Both bundles must define
+// --text and --text-muted (or alias them to their own vars).
+.mobile-screen {
+  display: none;
+}
+
+@media (max-width: 1023.98px) {
+  .mobile-screen {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100dvh;
+    padding: 1.5rem;
+    text-align: center;
+  }
+
+  .mobile-screen-image {
+    width: min(420px, 78vw);
+    height: auto;
+  }
+
+  .mobile-screen-kicker {
+    margin-top: 20px;
+    color: var(--text-muted);
+    font-size: 0.875rem;
+    font-weight: 500;
+  }
+
+  .mobile-screen-headline {
+    max-width: 18em;
+    margin-top: 8px;
+    color: var(--text);
+    font-size: 1.5rem;
+    font-weight: 600;
+    line-height: 1.25;
+  }
+
+  .mobile-screen-body {
+    max-width: 26em;
+    margin-top: 12px;
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+    line-height: 1.6;
+  }
+}

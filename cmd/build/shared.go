@@ -8,8 +8,9 @@ import (
 )
 
 var generatedFiles = map[string]bool{
-	"index.html":  true,
-	"sitemap.xml": true,
+	"index.html":   true,
+	"reviews.html": true,
+	"sitemap.xml":  true,
 }
 
 var cssGeneratedFiles = map[string]bool{
@@ -32,6 +33,36 @@ func cleanPublicAt(publicDir string, langs []string) error {
 		}
 	}
 
+	root := filepath.Dir(filepath.Clean(publicDir))
+	trashRun := ""
+
+	moveToTrash := func(path string) error {
+		if trashRun == "" {
+			trashDir := filepath.Join(root, ".trash")
+			if err := os.MkdirAll(trashDir, 0755); err != nil {
+				return fmt.Errorf("create .trash directory: %w", err)
+			}
+			runDir, err := os.MkdirTemp(trashDir, "clean-")
+			if err != nil {
+				return fmt.Errorf("create trash run directory: %w", err)
+			}
+			trashRun = runDir
+		}
+
+		rel, err := filepath.Rel(root, path)
+		if err != nil {
+			return fmt.Errorf("resolve trash path for %s: %w", path, err)
+		}
+		dest := filepath.Join(trashRun, rel)
+		if err := os.MkdirAll(filepath.Dir(dest), 0755); err != nil {
+			return fmt.Errorf("create trash directory %s: %w", filepath.Dir(dest), err)
+		}
+		if err := os.Rename(path, dest); err != nil {
+			return fmt.Errorf("move %s to .trash: %w", path, err)
+		}
+		return nil
+	}
+
 	entries, err := os.ReadDir(publicDir)
 	if err != nil {
 		if os.IsNotExist(err) {
@@ -45,8 +76,8 @@ func cleanPublicAt(publicDir string, langs []string) error {
 		path := filepath.Join(publicDir, name)
 
 		if generatedDirs[name] || generatedFiles[name] {
-			if err := os.RemoveAll(path); err != nil {
-				return fmt.Errorf("remove %s: %w", path, err)
+			if err := moveToTrash(path); err != nil {
+				return err
 			}
 			continue
 		}
@@ -59,8 +90,8 @@ func cleanPublicAt(publicDir string, langs []string) error {
 			for _, sub := range subEntries {
 				if cssGeneratedFiles[sub.Name()] {
 					subPath := filepath.Join(path, sub.Name())
-					if err := os.RemoveAll(subPath); err != nil {
-						return fmt.Errorf("remove %s: %w", subPath, err)
+					if err := moveToTrash(subPath); err != nil {
+						return err
 					}
 				}
 			}

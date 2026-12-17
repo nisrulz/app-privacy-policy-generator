@@ -20,11 +20,13 @@ description: >
 ```yml
 - name: Service Name
   enabled: false
-  logo: images/third_party_logos/name.png
+  logo: /images/third_party_logos/name.png
   link:
     privacy: https://example.com/privacy
     terms: https://example.com/terms
 ```
+
+The build requires a non-empty `name`. The logo path must start with `/images/third_party_logos/` and must not contain `..`. Link values must use HTTPS, must not include credentials, and may use only the `privacy` and `terms` keys.
 
 ## Logo Requirements
 

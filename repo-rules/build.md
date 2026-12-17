@@ -12,9 +12,9 @@ Compiles `src/` to `public/index.html`, `public/css/style.min.css`, and `public/
 ## Pipeline
 
 1. Go compiles `src/less/style.less` to `public/css/style.min.css` via `toakleaf/less.go`.
-2. Go parses `src/includes/yaml/thirdpartyservices.yml` to `public/tmp/thirdpartyservices.js`.
-3. Go builds the locales registry from `src/locales/` to `public/js/locales.min.js`.
-4. Go renders `src/tpl/` (`text/template`, entry `page.html`) to `public/index.html`.
+2. Go validates every entry in `src/includes/yaml/thirdpartyservices.yml`, parses it to `public/tmp/thirdpartyservices.js`, and recomputes `logoTone` from each local logo. Entries with invalid logo paths, non-HTTPS links, credentials in URLs, or unknown link types fail the build.
+3. Go builds the locales registry from `src/locales/` to `public/js/locales.min.js`. Locale file names must match `^[a-z]{2}(?:-[A-Za-z]{2})?$`.
+4. Go renders `src/tpl/` (`text/template`, entry `page.html`) to `public/index.html`. Dynamic locale fields pass through the `escape` helper.
 5. Go minifies every `src/js/*.js` and `public/tmp/*.js` to `public/js/<name>.min.js`.
 6. Go mirrors each `src/includes/vendor/<type>/` directory to `public/<type>/vendor/`.
 7. Per locale, Go renders HTML with a `lang` override and generates `locale.min.js`.
@@ -22,7 +22,7 @@ Compiles `src/` to `public/index.html`, `public/css/style.min.css`, and `public/
 
 ## Dev server and CSS
 
-`make serve` builds and serves `public/` on port 8000 via a Go HTTP server. `public/css/vendor/bulma.min.css` is purged out of band: run `make purge-css` after template or Bulma class changes, then `make build`. Node.js is required for `purge-css` only.
+`make serve` builds and serves `public/` on port 8000 via a Go HTTP server bound to loopback. It sends the production security headers, uses the stricter CSP for `/reviews.html`, and sets request timeouts. `public/css/vendor/bulma.min.css` is purged out of band: run `make purge-css` after template or Bulma class changes, then `make build`. Node.js is required for `purge-css` only.
 
 ## Vendored assets
 

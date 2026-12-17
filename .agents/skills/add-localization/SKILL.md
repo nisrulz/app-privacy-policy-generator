@@ -17,7 +17,7 @@ description: >
 cp src/locales/en.json src/locales/{code}.json
 ```
 
-Use the ISO 639-1 language code (e.g., `es`, `fr`, `de`, `ja`, `pt`, `zh`).
+Use a locale file name that matches `^[a-z]{2}(?:-[A-Za-z]{2})?$` (e.g., `es`, `fr`, `de`, `ja`, `pt`, `pt-BR`). Invalid names fail the build.
 
 ### 2. Translate all string values
 
@@ -33,9 +33,9 @@ Edit the new JSON file. **Only translate values, never keys.**
 "wizard.step1.tagline_es": "Genera un documento personalizado..."
 ```
 
-### 3. Preserve `{{ variable }}` placeholders
+### 3. Preserve `{{ variable }}` placeholders and plain text
 
-Keep placeholders like `{{ appName }}`, `{{ platformDesc }}`, `{{ deviceType }}` unchanged in the translated text.
+Keep placeholders like `{{ appName }}`, `{{ platformDesc }}`, `{{ deviceType }}` unchanged in the translated text. Use plain text only. The app renders all translated values with escaped Vue text interpolation.
 
 ### 4. Build
 
@@ -62,5 +62,5 @@ Open `public/index.html` — the language switcher dropdown now includes the new
 ## Important Notes
 
 - **Legal text needs professional review**: Have a native-speaking lawyer review legal template translations.
-- **Don't translate third-party service names** in `thirdpartyservices.yml` — only the `name` field in the locale JSON if you add locale-specific names.
+- **Translate third-party service names in `thirdpartyservices.yml`** with `name_{code}` fields when needed. Do not add service names to locale JSON files.
 - **Meta tags** (`meta.*` keys) are updated dynamically via JS after page load.

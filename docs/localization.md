@@ -8,7 +8,7 @@ The build creates a separate `index.html` file for each language. Add a locale b
 
 ### Step 1: Create a locale file
 
-Copy `src/locales/en.json` to `src/locales/{code}.json` where `{code}` is your language code (e.g. `es`, `fr`, `de`, `ja`, `pt`).
+Copy `src/locales/en.json` to `src/locales/{code}.json` where `{code}` is your language code (e.g. `es`, `fr`, `de`, `ja`, `pt`). Locale file names must match `^[a-z]{2}(?:-[A-Za-z]{2})?$`. Invalid names fail the build.
 
 ```sh
 cp src/locales/en.json src/locales/es.json
@@ -32,7 +32,7 @@ Edit the JSON file and replace English values with your translations. Do not cha
 make build
 ```
 
-The Go build tool picks up all JSON files in `src/locales/` automatically. No registration needed.
+The Go build tool picks up all valid JSON files in `src/locales/` automatically. No registration needed. Non-English locales are written to `public/{code}/index.html` and `public/{code}/js/locale.min.js`.
 
 Use `make build` to build the new locale during development.
 
@@ -76,9 +76,9 @@ In Spanish:
 
 ---
 
-## HTML in strings
+## Plain text strings
 
-Some locale values contain HTML (`<strong>` tags, links, etc.). Vue renders these with `v-html`. You can use HTML in your translations too, but in most cases plain text works fine.
+Locale values are plain text. Vue escapes every translated value when it renders. Keep strings as plain text and preserve `{{ variableName }}` placeholders.
 
 ---
 
@@ -101,7 +101,7 @@ Service names in [`src/includes/yaml/thirdpartyservices.yml`](src/includes/yaml/
   name_es: Servicios de Google Play
   name_fr: Services Google Play
   enabled: false
-  logo: images/third_party_logos/gps.png
+  logo: /images/third_party_logos/gps.png
   link:
     privacy: https://www.google.com/policies/privacy/
     terms: https://policies.google.com/terms
@@ -116,3 +116,4 @@ The app uses the locale-specific name when available and falls back to the defau
 - Privacy policies and Terms & Conditions are legal documents. If you translate them, have a native-speaking legal professional review your translation before using it.
 - The Vue directives (`v-if`, `v-for`) in the Go templates are language-independent. They work the same for all languages.
 - All translatable content lives in the JSON locale files. The Go templates under [`src/tpl`](../src/tpl) contain structural markup and `translate('key')` calls. Do not edit them for a translation-only change.
+- The build escapes locale-driven Go template fields. Do not add raw HTML to locale strings or to new template fields.

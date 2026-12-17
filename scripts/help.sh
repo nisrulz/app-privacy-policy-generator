@@ -1,38 +1,35 @@
 #!/bin/bash
 
-cat <<'EOF'
+cat <<'EOF_HELP'
+App Privacy Policy Generator
+------------------------------------------------------------------------------------
 
-Build
-  build              Build the project
-  clean              Clean public/ directory
-  compress-images    Compress images in public/images
-  purge-css          Purge unused Bulma CSS
-  serve              Build and serve locally
-                     Example: make serve PORT="9090"
-  watch              Watch for changes and rebuild
+  make help              Show available commands
+  make build             Build the project into public/
+  make clean             Move build and test output to .trash
+  make format            Format Go source, templates, and tidy modules
+  make check             Run Go, script, golden, and Playwright checks
+  make serve             Build and serve on http://localhost:8000
+  make watch             Watch for changes and rebuild
+  make compress-images   Compress images in public/images
+  make purge-css         Purge unused Bulma CSS
+  make update-deps       Update Go dependencies
+  make update-vendor     Update vendored turndown from npm and rebuild
+  make test-ui           Run Playwright tests in UI mode
+  make test-debug        Run Playwright tests in debug mode
+  make browsers          Install full Chromium for the headed modes
+  make firebase-preview  Build and preview via Firebase local server
+  make deploy            Deploy to Firebase Hosting
+  make release           Create a GitHub release from changelogs/<version>.md
+  make reviews           Generate reviews page
 
-Code Quality
-  format             Format Go source, templates, and tidy modules
-  check              Run Go, script, golden, and Playwright checks
-  test-ui            Run Playwright tests in UI mode
-  test-debug         Run Playwright tests in debug mode
-  browsers           Install full Chromium for the headed modes
-  update-deps        Update Go dependencies
-  update-vendor      Update vendored turndown from npm and rebuild
+------------------------------------------------------------------------------------
+      Options:                             Examples:
 
-Node.js is only required for the Playwright test commands and update-vendor.
+      PORT=8000                            make serve PORT="9090"
 
-Data
-  reviews            Generate reviews page
-                     Example: make reviews FORCE="true"
+      FORCE=false                          make reviews FORCE="true"
 
-Deploy
-  deploy             Deploy to Firebase Hosting
-                     Example: make deploy VERSION="3.0.9"
-  release            Create a GitHub release from changelogs/<version>.md
-                     Example: make release VERSION="5.2.3"
-                     Without VERSION it releases the newest untagged changelog
-                     A missing changelog can be generated with OpenCode
-  firebase-preview   Build and preview via Firebase local server
-
-EOF
+      VERSION=<latest changelog>           make deploy VERSION="3.0.9"
+                                           make release VERSION="5.2.3"
+EOF_HELP

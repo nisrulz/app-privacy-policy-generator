@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test';
+import { test, expect, type Page } from '@playwright/test';
 import { completeWizard, completeWizardNoTracking, completeWizardGDPR } from './helpers';
 
 test.use({ serviceWorkers: 'block' });
@@ -6,7 +6,7 @@ test.use({ serviceWorkers: 'block' });
 test.describe('Export and Modals', () => {
   test('format group highlights only the active view', async ({ page }) => {
     await completeWizard(page);
-    await page.locator('button.card-footer-item').filter({ hasText: 'Privacy Policy' }).click();
+    await page.locator('button.wizard-doc-card').filter({ hasText: 'Privacy Policy' }).click();
 
     const modal = page.locator('.modal.is-active');
     const html = modal.getByRole('button', { name: 'HTML' });
@@ -60,7 +60,7 @@ test.describe('Export and Modals', () => {
     test('T&C modal HTML export shows raw HTML', async ({ page }) => {
       await completeWizard(page);
 
-      await page.locator('button.card-footer-item').filter({ hasText: 'Terms & Conditions' }).click();
+      await page.locator('button.wizard-doc-card').filter({ hasText: 'Terms & Conditions' }).click();
       await expect(page.locator('.modal.is-active')).toBeVisible();
 
       await page.locator('.modal.is-active').getByRole('button', { name: 'HTML' }).click();
@@ -74,7 +74,7 @@ test.describe('Export and Modals', () => {
     test('T&C modal Markdown export shows markdown', async ({ page }) => {
       await completeWizard(page);
 
-      await page.locator('button.card-footer-item').filter({ hasText: 'Terms & Conditions' }).click();
+      await page.locator('button.wizard-doc-card').filter({ hasText: 'Terms & Conditions' }).click();
       await expect(page.locator('.modal.is-active')).toBeVisible();
 
       await page.locator('.modal.is-active').getByRole('button', { name: 'Markdown' }).click();
@@ -87,7 +87,7 @@ test.describe('Export and Modals', () => {
     test('T&C preview button switches back from HTML/Markdown view', async ({ page }) => {
       await completeWizard(page);
 
-      await page.locator('button.card-footer-item').filter({ hasText: 'Terms & Conditions' }).click();
+      await page.locator('button.wizard-doc-card').filter({ hasText: 'Terms & Conditions' }).click();
       await expect(page.locator('.modal.is-active')).toBeVisible();
 
       await page.locator('.modal.is-active').getByRole('button', { name: 'HTML' }).click();
@@ -102,7 +102,7 @@ test.describe('Export and Modals', () => {
       await page.route('**/js/vendor/turndown.js*', (route) => route.abort());
       await completeWizard(page);
 
-      await page.locator('button.card-footer-item').filter({ hasText: 'Terms & Conditions' }).click();
+      await page.locator('button.wizard-doc-card').filter({ hasText: 'Terms & Conditions' }).click();
       const modal = page.locator('.modal.is-active');
       await modal.getByRole('button', { name: 'Markdown' }).click();
       await expect(page.locator('.export-status')).toContainText('Could not prepare the export.');
@@ -111,7 +111,7 @@ test.describe('Export and Modals', () => {
     test('copies the selected export', async ({ page, context }) => {
       await context.grantPermissions(['clipboard-read', 'clipboard-write']);
       await completeWizard(page);
-      await page.locator('button.card-footer-item').filter({ hasText: 'Terms & Conditions' }).click();
+      await page.locator('button.wizard-doc-card').filter({ hasText: 'Terms & Conditions' }).click();
       const modal = page.locator('.modal.is-active');
       await modal.getByRole('button', { name: 'HTML' }).click();
 
@@ -130,7 +130,7 @@ test.describe('Export and Modals', () => {
     test('Simple policy preview button switches back from HTML view', async ({ page }) => {
       await completeWizard(page);
 
-      await page.locator('button.card-footer-item').filter({ hasText: 'Privacy Policy' }).click();
+      await page.locator('button.wizard-doc-card').filter({ hasText: 'Privacy Policy' }).click();
       await expect(page.locator('.modal.is-active')).toBeVisible();
 
       await page.locator('.modal.is-active').getByRole('button', { name: 'HTML' }).click();
@@ -143,7 +143,7 @@ test.describe('Export and Modals', () => {
     test('No Tracking policy has HTML and Markdown export', async ({ page }) => {
       await completeWizardNoTracking(page);
 
-      await page.locator('button.card-footer-item').filter({ hasText: 'Privacy Policy' }).click();
+      await page.locator('button.wizard-doc-card').filter({ hasText: 'Privacy Policy' }).click();
       await expect(page.locator('.modal.is-active')).toBeVisible();
 
       await expect(page.locator('.modal.is-active').getByRole('button', { name: 'HTML' })).toBeVisible();
@@ -153,11 +153,96 @@ test.describe('Export and Modals', () => {
     test('GDPR policy has HTML and Markdown export', async ({ page }) => {
       await completeWizardGDPR(page);
 
-      await page.locator('button.card-footer-item').filter({ hasText: 'Privacy Policy' }).click();
+      await page.locator('button.wizard-doc-card').filter({ hasText: 'Privacy Policy' }).click();
       await expect(page.locator('.modal.is-active')).toBeVisible();
 
       await expect(page.locator('.modal.is-active').getByRole('button', { name: 'HTML' })).toBeVisible();
       await expect(page.locator('.modal.is-active').getByRole('button', { name: 'Markdown' })).toBeVisible();
+    });
+  });
+
+  test.describe('Flycricket deploy', () => {
+    async function stubFlycricket(page: Page) {
+      await page.evaluate(() => {
+        (window as any).__flycricketDeploys = [];
+        (window as any).fc_deploy = function (contentId: string) {
+          (window as any).__flycricketDeploys.push(contentId);
+        };
+      });
+    }
+
+    async function deployFromCard(page: Page, cardName: string) {
+      await page.locator('button.wizard-doc-card').filter({ hasText: cardName }).click();
+      const modal = page.locator('.modal.is-active');
+      await expect(modal).toBeVisible();
+      await modal.getByRole('button', { name: 'Deploy to Flycricket' }).click();
+    }
+
+    test('Simple policy deploy buttons call the helper with the simple content id', async ({ page }) => {
+      await completeWizard(page);
+      await stubFlycricket(page);
+
+      await deployFromCard(page, 'Privacy Policy');
+      await expect.poll(() => page.evaluate(() => (window as any).__flycricketDeploys)).toEqual(['privacy_simple_content']);
+
+      await page.keyboard.press('Escape');
+      await deployFromCard(page, 'Terms & Conditions');
+      await expect.poll(() => page.evaluate(() => (window as any).__flycricketDeploys)).toEqual([
+        'privacy_simple_content',
+        'privacy_simple_content',
+      ]);
+    });
+
+    test('sends clean paragraph HTML without line-break tags or newlines', async ({ page }) => {
+      await completeWizardGDPR(page);
+      await page.evaluate(() => {
+        (window as any).__fcPayload = null;
+        HTMLFormElement.prototype.submit = function () {
+          const bodyField = document.getElementById('fc-body') as HTMLInputElement;
+          const termsField = document.getElementById('fc-terms') as HTMLInputElement;
+          (window as any).__fcPayload = {
+            body: bodyField.value,
+            terms: termsField.value,
+          };
+        };
+      });
+
+      await deployFromCard(page, 'Privacy Policy');
+      const payload = await page.evaluate(() => (window as any).__fcPayload);
+
+      expect(payload).not.toBeNull();
+      expect(payload.body).toContain('<p><strong>');
+      expect(payload.body).toContain('<ul><li>');
+      expect(payload.body).toContain('<a href="https://ico.org.uk"');
+      expect(payload.body).not.toContain('<br');
+      expect(payload.body).not.toContain('<p></p>');
+      expect(payload.body).not.toMatch(/[\r\n]/);
+      expect(payload.terms).toContain('<p>These terms and conditions apply to the');
+      expect(payload.terms).not.toContain('<br');
+      expect(payload.terms).not.toMatch(/[\r\n]/);
+    });
+
+    test('No Tracking policy deploy button calls the helper with the no-tracking content id', async ({ page }) => {
+      await completeWizardNoTracking(page);
+      await stubFlycricket(page);
+
+      await deployFromCard(page, 'Privacy Policy');
+      await expect.poll(() => page.evaluate(() => (window as any).__flycricketDeploys)).toEqual(['privacy_notrack_content']);
+    });
+
+    test('GDPR policy and Terms deploy buttons call the helper with the GDPR content id', async ({ page }) => {
+      await completeWizardGDPR(page);
+      await stubFlycricket(page);
+
+      await deployFromCard(page, 'Privacy Policy');
+      await expect.poll(() => page.evaluate(() => (window as any).__flycricketDeploys)).toEqual(['privacy_gdpr_content']);
+
+      await page.keyboard.press('Escape');
+      await deployFromCard(page, 'Terms & Conditions');
+      await expect.poll(() => page.evaluate(() => (window as any).__flycricketDeploys)).toEqual([
+        'privacy_gdpr_content',
+        'privacy_gdpr_content',
+      ]);
     });
   });
 
@@ -185,15 +270,17 @@ test.describe('Export and Modals', () => {
       await expect(page.locator('.modal.is-active')).not.toBeVisible();
     });
 
-    test('FAQ modal can be closed with OK button', async ({ page }) => {
+    test('FAQ modal uses the close icon only', async ({ page }) => {
       await page.goto('/');
       await page.waitForLoadState('networkidle');
 
       await page.locator('button.has-info').first().click();
-      await expect(page.locator('.modal.is-active')).toBeVisible();
+      const dialog = page.locator('.modal.is-active');
+      await expect(dialog).toBeVisible();
+      await expect(dialog.locator('.modal-card-foot')).toHaveCount(0);
 
-      await page.locator('.modal.is-active button.is-info').click();
-      await expect(page.locator('.modal.is-active')).not.toBeVisible();
+      await dialog.locator('button.delete').click();
+      await expect(dialog).not.toBeVisible();
     });
 
     test('dialog traps focus, closes with Escape, and restores focus', async ({ page }) => {

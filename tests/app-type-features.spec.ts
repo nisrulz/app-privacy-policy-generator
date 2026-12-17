@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import { gotoApp, clickStart, clickNext, expectStep, fillStep2, navigateToStep4, completeWizard } from './helpers';
+import { gotoApp, clickStart, clickNext, expectStep, fillStep2, navigateToStep4, navigateToStep5 } from './helpers';
 
 test.describe('App Type and Feature Flags', () => {
   test.describe('App Type', () => {
@@ -19,15 +19,12 @@ test.describe('App Type and Feature Flags', () => {
       await expect(page.locator('input[type="radio"][value="Free"]')).toBeChecked();
     });
 
-    test('can select different app types and tag updates', async ({ page }) => {
+    test('can select different app types', async ({ page }) => {
       await navigateToStep4(page);
 
       await page.locator('input[type="radio"][value="Commercial"]').check();
       await expect(page.locator('input[type="radio"][value="Commercial"]')).toBeChecked();
       await expect(page.locator('input[type="radio"][value="Free"]')).not.toBeChecked();
-
-      const tag = page.locator('#step-4 .tag.is-primary.is-light');
-      await expect(tag).toContainText('Commercial');
     });
 
     test('app type affects platform description in policy', async ({ page }) => {
@@ -45,13 +42,15 @@ test.describe('App Type and Feature Flags', () => {
       await expectStep(page, 5);
       await clickNext(page);
       await expectStep(page, 6);
-      await page.locator('#devName').fill('Type Test');
       await clickNext(page);
       await expectStep(page, 7);
+      await page.locator('#devName').fill('Type Test');
       await clickNext(page);
       await expectStep(page, 8);
+      await clickNext(page);
+      await expectStep(page, 9);
 
-      await page.locator('button.card-footer-item').filter({ hasText: 'Privacy Policy' }).click();
+      await page.locator('button.wizard-doc-card').filter({ hasText: 'Privacy Policy' }).click();
       await expect(page.locator('.modal.is-active')).toBeVisible();
 
       const content = await page.locator('#privacy_simple_content').textContent();
@@ -60,8 +59,8 @@ test.describe('App Type and Feature Flags', () => {
   });
 
   test.describe('Feature Flags', () => {
-    test('feature checkboxes labels are visible on step 4', async ({ page }) => {
-      await navigateToStep4(page);
+    test('feature checkboxes labels are visible on step 5', async ({ page }) => {
+      await navigateToStep5(page);
 
       await expect(page.locator('label[for="locationcheckbox"]')).toBeVisible();
       await expect(page.locator('label[for="aicheckbox"]')).toBeVisible();
@@ -69,7 +68,7 @@ test.describe('App Type and Feature Flags', () => {
     });
 
     test('feature checkboxes are unchecked by default', async ({ page }) => {
-      await navigateToStep4(page);
+      await navigateToStep5(page);
 
       await expect(page.locator('#locationcheckbox')).not.toBeChecked();
       await expect(page.locator('#aicheckbox')).not.toBeChecked();
@@ -77,7 +76,7 @@ test.describe('App Type and Feature Flags', () => {
     });
 
     test('can toggle feature checkboxes via labels', async ({ page }) => {
-      await navigateToStep4(page);
+      await navigateToStep5(page);
 
       await page.locator('label[for="locationcheckbox"]').click();
       await page.locator('label[for="aicheckbox"]').click();
@@ -97,19 +96,21 @@ test.describe('App Type and Feature Flags', () => {
       await expectStep(page, 3);
       await clickNext(page);
       await expectStep(page, 4);
+      await clickNext(page);
+      await expectStep(page, 5);
 
       await page.locator('label[for="locationcheckbox"]').click();
       await clickNext(page);
-      await expectStep(page, 5);
-      await clickNext(page);
       await expectStep(page, 6);
-      await page.locator('#devName').fill('Feature Test');
       await clickNext(page);
       await expectStep(page, 7);
+      await page.locator('#devName').fill('Feature Test');
       await clickNext(page);
       await expectStep(page, 8);
+      await clickNext(page);
+      await expectStep(page, 9);
 
-      await page.locator('button.card-footer-item').filter({ hasText: 'Privacy Policy' }).click();
+      await page.locator('button.wizard-doc-card').filter({ hasText: 'Privacy Policy' }).click();
       await expect(page.locator('.modal.is-active')).toBeVisible();
 
       const content = await page.locator('#privacy_simple_content').textContent();
@@ -125,19 +126,21 @@ test.describe('App Type and Feature Flags', () => {
       await expectStep(page, 3);
       await clickNext(page);
       await expectStep(page, 4);
+      await clickNext(page);
+      await expectStep(page, 5);
 
       await page.locator('label[for="aicheckbox"]').click();
       await clickNext(page);
-      await expectStep(page, 5);
-      await clickNext(page);
       await expectStep(page, 6);
-      await page.locator('#devName').fill('Feature Test');
       await clickNext(page);
       await expectStep(page, 7);
+      await page.locator('#devName').fill('Feature Test');
       await clickNext(page);
       await expectStep(page, 8);
+      await clickNext(page);
+      await expectStep(page, 9);
 
-      await page.locator('button.card-footer-item').filter({ hasText: 'Privacy Policy' }).click();
+      await page.locator('button.wizard-doc-card').filter({ hasText: 'Privacy Policy' }).click();
       await expect(page.locator('.modal.is-active')).toBeVisible();
 
       const content = await page.locator('#privacy_simple_content').textContent();
@@ -153,19 +156,21 @@ test.describe('App Type and Feature Flags', () => {
       await expectStep(page, 3);
       await clickNext(page);
       await expectStep(page, 4);
+      await clickNext(page);
+      await expectStep(page, 5);
 
       await page.locator('label[for="datadeletioncheckbox"]').click();
       await clickNext(page);
-      await expectStep(page, 5);
-      await clickNext(page);
       await expectStep(page, 6);
-      await page.locator('#devName').fill('Feature Test');
       await clickNext(page);
       await expectStep(page, 7);
+      await page.locator('#devName').fill('Feature Test');
       await clickNext(page);
       await expectStep(page, 8);
+      await clickNext(page);
+      await expectStep(page, 9);
 
-      await page.locator('button.card-footer-item').filter({ hasText: 'Privacy Policy' }).click();
+      await page.locator('button.wizard-doc-card').filter({ hasText: 'Privacy Policy' }).click();
       await expect(page.locator('.modal.is-active')).toBeVisible();
 
       const content = await page.locator('#privacy_simple_content').textContent();
@@ -183,6 +188,8 @@ test.describe('App Type and Feature Flags', () => {
       await expectStep(page, 3);
       await clickNext(page);
       await expectStep(page, 4);
+      await clickNext(page);
+      await expectStep(page, 6);
 
       await expect(page.locator('label[for="locationcheckbox"]')).not.toBeVisible();
       await expect(page.locator('label[for="aicheckbox"]')).not.toBeVisible();

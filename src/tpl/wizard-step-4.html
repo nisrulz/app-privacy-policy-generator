@@ -1,56 +1,34 @@
 {{ define "wizardStep4" }}
-<section class="columns" id="step-4" v-if="wizardStep==4">
-	<div class="column card">
-		<div class="card-content">
-			{{ template "wizardMobileLogo" . }}{{ template "wizardProgress" dict "value" 42 }}<div
-				class="scrollable content">
-				<div class="control">[[ translate('wizard.step4.selectAppType') ]]<span
-						class="tag is-primary is-light">[[typeOfApp]]</span>
-					<br><label class="radio">
-						<input v-model="typeOfApp" value="Free" type="radio"> [[ translate('wizard.step4.free') ]]
-					</label>
-					<br><label class="radio">
-						<input v-model="typeOfApp" value="Open Source" type="radio"> [[
+<section class="wizard-step" id="step-4" v-if="wizardStep==4">
+	<div class="wizard-main">
+		<div class="wizard-scroll">
+			<h2 class="wizard-title">[[ translate('wizard.step4.title') ]]</h2>
+			<p class="wizard-subtitle wizard-heading-help">[[ translate('wizard.step4.subtitle') ]]</p>
+			<div class="control">
+				<div class="wizard-choices">
+					<wizard-choice-card v-model="typeOfApp" value="Free">[[
+						translate('wizard.step4.free') ]]
+					</wizard-choice-card>
+					<wizard-choice-card v-model="typeOfApp" value="Open Source">[[
 						translate('wizard.step4.openSource') ]]
-					</label>
-					<br><label class="radio">
-						<input v-model="typeOfApp" value="Freemium" type="radio"> [[ translate('wizard.step4.freemium')
-						]]
-					</label>
-					<br><label class="radio">
-						<input v-model="typeOfApp" value="Ad Supported" type="radio"> [[
+					</wizard-choice-card>
+					<wizard-choice-card v-model="typeOfApp" value="Freemium">[[
+						translate('wizard.step4.freemium') ]]
+					</wizard-choice-card>
+					<wizard-choice-card v-model="typeOfApp" value="Ad Supported">[[
 						translate('wizard.step4.adSupported') ]]
-					</label>
-					<br><label class="radio">
-						<input v-model="typeOfApp" value="Commercial" type="radio"> [[
+					</wizard-choice-card>
+					<wizard-choice-card v-model="typeOfApp" value="Commercial">[[
 						translate('wizard.step4.commercial') ]]
-					</label>
-				</div>
-				<br>
-				<div class="block" v-show="typeOfPolicyInt!=2">
-					<input v-model="isLocationTracked" id="locationcheckbox" type="checkbox"><label
-						for="locationcheckbox"><span class="checkbox-logo">📍</span><strong>[[
-							translate('wizard.step4.locationTracked') ]]
-						</strong>
-					</label>
-					<br>
-					<input v-model="isAIUsed" id="aicheckbox" type="checkbox"><label for="aicheckbox"><span
-							class="checkbox-logo">🤖</span><strong>[[ translate('wizard.step4.aiUsed') ]]</strong>
-					</label>
-					<br>
-					<input v-model="hasDataDeletion" id="datadeletioncheckbox" type="checkbox"><label
-						for="datadeletioncheckbox"><span class="checkbox-logo">🗑️</span><strong>[[
-							translate('wizard.step4.dataDeletion') ]]
-						</strong>
-					</label>
+					</wizard-choice-card>
 				</div>
 			</div>
 		</div>
-		<footer class="card-footer"><button type="button" class="card-footer-item" @click="prevStep">[[ translate('wizard.step4.previous')
-				]]
-			</button><button type="button" class="card-footer-item" @click="nextStep" :disabled="!canAdvance">[[ translate('wizard.step4.next') ]]</button>
-		</footer>
+		<wizard-dock :value="progress">
+			<button type="button" class="card-footer-item" @click="nextStep" :disabled="!canAdvance">[[
+				translate('wizard.step4.next') ]]
+			</button>
+		</wizard-dock>
 	</div>
-	{{ template "wizardSidebar" . }}
 </section>
 {{ end }}

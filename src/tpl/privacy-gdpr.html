@@ -1,13 +1,13 @@
 {{ define "privacyGDPRBody" }}
 <section class="modal-card-body modal-box">
 	<div id="privacy_gdpr_content" v-show="contentRenderType==1"><strong>[[ translate('gdpr.title') ]]</strong>
-		<p v-html="translateHtml('gdpr.intro')"></p>
+		<p>[[ translate('gdpr.intro') ]]</p>
 		<br><strong>[[ translate('gdpr.controllerTitle') ]]</strong>
 		<p>[[ translate('gdpr.controllerText') ]]</p>
 		<ul>
-			<li v-html="translateHtml('gdpr.controllerName')"></li>
+			<li>[[ translate('gdpr.controllerName') ]]</li>
 			<li v-if="businessAddress">[[ translate('gdpr.controllerAddress') ]]</li>
-			<li v-html="translateHtml('gdpr.controllerEmail')"></li>
+			<li>[[ translate('gdpr.controllerEmail') ]]</li>
 		</ul>
 		<p>[[ translate('gdpr.controllerInquiry') ]]</p>
 		<p v-if="euRepresentative">[[ translate('gdpr.euRepresentative') ]]</p>
@@ -27,9 +27,9 @@
 		<br><strong>[[ translate('gdpr.automatedTitle') ]]</strong>
 		<p>[[ translate('gdpr.automatedText') ]]</p>
 		<br><strong>[[ translate('gdpr.autoCollectTitle') ]]</strong>
-		<p v-html="translateHtml('gdpr.autoCollectText')"></p>
+		<p>[[ translate('gdpr.autoCollectText') ]]</p>
 		<br><strong>[[ translate('gdpr.locationTitle') ]]</strong>
-		<p v-if="!isLocationTracked" v-html="translateHtml('gdpr.locationNo')"></p>
+		<p v-if="!isLocationTracked">[[ translate('gdpr.locationNo') ]]</p>
 		<div v-if="isLocationTracked">
 			<p>[[ translate('gdpr.locationYes') ]]</p>
 			<ul>
@@ -78,12 +78,12 @@
 		<p>[[ translate('gdpr.dpaText') ]]</p>
 		<br><strong>[[ translate('gdpr.optOutTitle') ]]</strong>
 		<div v-if="isMobileApp || isWindowsApp">
-			<p v-html="translateHtml('gdpr.optOutUninstall')"></p>
+			<p>[[ translate('gdpr.optOutUninstall') ]]</p>
 		</div>
 		<div v-if="isWebApp">
-			<p v-html="translateHtml('gdpr.optOutCease')"></p>
+			<p>[[ translate('gdpr.optOutCease') ]]</p>
 		</div>
-		<p v-html="translateHtml('gdpr.optOutContact')"></p>
+		<p>[[ translate('gdpr.optOutContact') ]]</p>
 		<br><strong>[[ translate('gdpr.retentionTitle') ]]</strong>
 		<p>[[ translate('gdpr.retentionIntro') ]]</p>
 		<ul>
@@ -92,21 +92,21 @@
 			<li>[[ translate('gdpr.retention.aggregated') ]]</li>
 			<li>[[ translate('gdpr.retention.legal') ]]</li>
 		</ul>
-		<p v-html="translateHtml('gdpr.retentionDeletion')"></p>
+		<p>[[ translate('gdpr.retentionDeletion') ]]</p>
 		<div v-if="hasDataDeletion">
 			<br><strong>[[ translate('gdpr.dataDeletionTitle') ]]</strong>
-			<p v-html="translateHtml('gdpr.dataDeletionText')"></p>
+			<p>[[ translate('gdpr.dataDeletionText') ]]</p>
 			<p>[[ translate('gdpr.dataDeletionVerify') ]]</p>
 		</div>
 		<br><strong>[[ translate('gdpr.childrenTitle') ]]</strong>
-		<p v-html="translateHtml('gdpr.childrenIntro')"></p>
+		<p>[[ translate('gdpr.childrenIntro') ]]</p>
 		<div v-if="hasThirdPartyServicesSelected">
 			<br>
-			<p v-html="translateHtml('gdpr.childrenWithServices')"></p>
+			<p>[[ translate('gdpr.childrenWithServices') ]]</p>
 		</div>
 		<div v-else>
 			<br>
-			<p v-html="translateHtml('gdpr.childrenWithoutServices')"></p>
+			<p>[[ translate('gdpr.childrenWithoutServices') ]]</p>
 		</div>
 		<br><strong>[[ translate('gdpr.securityTitle') ]]</strong>
 		<p>[[ translate('gdpr.securityText') ]]</p>
@@ -115,9 +115,9 @@
 		<br><strong>[[ translate('gdpr.changesTitle') ]]</strong>
 		<p>[[ translate('gdpr.changesText') ]]</p>
 		<br>
-		<p v-html="translateHtml('gdpr.changesPrev')"></p>
+		<p>[[ translate('gdpr.changesPrev') ]]</p>
 		<br>
-		<p v-html="translateHtml('gdpr.effectiveDate')"></p>
+		<p>[[ translate('gdpr.effectiveDate') ]]</p>
 		<br><strong>[[ translate('gdpr.gdprRightsTitle') ]]</strong>
 		<p>[[ translate('gdpr.gdprRightsIntro') ]]</p>
 		<ul>
@@ -130,10 +130,10 @@
 			<li>[[ translate('gdpr.gdprRights.withdraw') ]]</li>
 			<li>[[ translate('gdpr.gdprRights.automated') ]]</li>
 		</ul>
-		<p>[[ translate('gdpr.gdprRightsComplaint') ]]<a href="https://edpb.ec.europa.eu/about-edpb/members_en"
+		<p>[[ translate('gdpr.gdprRightsComplaint') ]] <a href="https://edpb.ec.europa.eu/about-edpb/members_en"
 				target="_blank" rel="noopener noreferrer">https://edpb.ec.europa.eu/about-edpb/members_en</a>
 		</p>
-		<p>[[ translate('gdpr.gdprRightsICO') ]]<a href="https://ico.org.uk" target="_blank"
+		<p>[[ translate('gdpr.gdprRightsICO') ]] <a href="https://ico.org.uk" target="_blank"
 				rel="noopener noreferrer">https://ico.org.uk</a>
 		</p>
 		<br><strong>[[ translate('gdpr.ccpaTitle') ]]</strong>
@@ -146,12 +146,12 @@
 			<li>[[ translate('gdpr.ccpa.limit') ]]</li>
 			<li>[[ translate('gdpr.ccpa.nonDiscrimination') ]]</li>
 		</ul>
-		<p v-html="translateHtml('gdpr.ccpaExercise')"></p>
+		<p>[[ translate('gdpr.ccpaExercise') ]]</p>
 		<br><strong>[[ translate('gdpr.consentTitle') ]]</strong>
 		<p>[[ translate('gdpr.consentText') ]]</p>
 		<br><strong>[[ translate('gdpr.contactTitle') ]]</strong>
-		<p v-html="translateHtml('gdpr.contactText')"></p>
-		<p v-html="translateHtml('gdpr.contactDeletion')"></p>
+		<p>[[ translate('gdpr.contactText') ]]</p>
+		<p>[[ translate('gdpr.contactDeletion') ]]</p>
 		{{ template "attribution" dict "type" "privacy policy" }}
 	</div>
 	<textarea class="textarea" id="privacy_gdpr_txtarea"
@@ -159,11 +159,11 @@
 		@click="selectText" readonly="readonly" v-show="contentRenderType==2"></textarea>
 </section>
 <footer class="modal-card-foot">
-	{{ template "outputButtons" dict "contentId" "privacy_gdpr_content" "textareaId" "privacy_gdpr_txtarea" }}{{ template "exportSecondaryActions" dict "textareaId" "privacy_gdpr_txtarea" "method" "fc_deploy('privacy_gdpr_content')" "enabled" $.Flycricket }}</footer>
+	{{ template "outputButtons" dict "contentId" "privacy_gdpr_content" "textareaId" "privacy_gdpr_txtarea" }}{{ template "exportSecondaryActions" dict "textareaId" "privacy_gdpr_txtarea" "method" "deployToFlycricket()" "enabled" $.Flycricket }}</footer>
 {{ end }}
 
 {{ define "privacyGDPRModal" }}
-<div class="modal" id="modal-privacy-gdpr" role="dialog" aria-modal="true" aria-labelledby="privacy-gdpr-title" tabindex="-1" v-bind:class="{'is-active': showGDPRPrivacyModal}" v-show="typeOfPolicyInt==3">
+<div class="modal" id="modal-privacy-gdpr" role="dialog" aria-modal="true" aria-labelledby="privacy-gdpr-title" tabindex="-1" v-bind:class="{'is-active': showGDPRPrivacyModal}" v-show="isGdprPolicy">
 	<div class="modal-background" @click="toggleGDPRPrivacyModalVisibility"></div>
 	<div class="modal-card">
 		<header class="modal-card-head">

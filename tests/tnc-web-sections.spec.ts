@@ -15,19 +15,21 @@ test.describe('T&C web-specific sections', () => {
     await expectStep(page, 4);
     await clickNext(page);
     await expectStep(page, 5);
+    await clickNext(page);
+    await expectStep(page, 6);
 
     await page.locator('label[for="platform-android"]').click();
     await page.locator('label[for="platform-web"]').click();
 
     await clickNext(page);
-    await expectStep(page, 6);
+    await expectStep(page, 7);
     await page.locator('#devName').fill('John Doe');
     await clickNext(page);
-    await expectStep(page, 7);
-    await clickNext(page);
     await expectStep(page, 8);
+    await clickNext(page);
+    await expectStep(page, 9);
 
-    await page.locator('button.card-footer-item').filter({ hasText: 'Terms' }).click();
+    await page.locator('button.wizard-doc-card').filter({ hasText: 'Terms' }).click();
     await page.waitForTimeout(500);
     await expect(page.locator('.modal.is-active')).toBeVisible();
     const content = await page.locator('#tandc_content').innerText();
@@ -47,19 +49,21 @@ test.describe('T&C web-specific sections', () => {
     await expectStep(page, 4);
     await clickNext(page);
     await expectStep(page, 5);
+    await clickNext(page);
+    await expectStep(page, 6);
 
     await page.locator('label[for="platform-android"]').click();
     await page.locator('label[for="platform-web"]').click();
 
     await clickNext(page);
-    await expectStep(page, 6);
+    await expectStep(page, 7);
     await page.locator('#devName').fill('John Doe');
     await clickNext(page);
-    await expectStep(page, 7);
-    await clickNext(page);
     await expectStep(page, 8);
+    await clickNext(page);
+    await expectStep(page, 9);
 
-    await page.locator('button.card-footer-item').filter({ hasText: 'Terms' }).click();
+    await page.locator('button.wizard-doc-card').filter({ hasText: 'Terms' }).click();
     await page.waitForTimeout(500);
     await expect(page.locator('.modal.is-active')).toBeVisible();
     const content = await page.locator('#tandc_content').innerText();

@@ -1,46 +1,34 @@
 {{ define "wizardStep8" }}
-<section class="columns" id="step-8" v-if="wizardStep==8">
-	<div class="column card">
-		<div class="card-content">
-			{{ template "wizardMobileLogo" . }}{{ template "wizardProgress" dict "value" 100 }}<div
-				class="scrollable content">
-				<div class="notification is-warning">
-					<p>[[ translate('wizard.step8.supportTitle') ]]<a rel="noopener noreferrer" target="_blank"
-							href="https://github.com/sponsors/nisrulz">[[ translate('wizard.step8.sponsor') ]]</a>,
-						<a rel="noopener noreferrer" target="_blank" href="https://ko-fi.com/nisrulz">[[
-							translate('wizard.step8.buyMeCoffee') ]]
-						</a>,
-						<a rel="noopener noreferrer" target="_blank"
-							href="https://app-privacy-policy-generator.nisrulz.com/">[[
-							translate('wizard.step8.shareIt') ]]
-						</a>, or
-						<a href="/reviews.html" target="_blank" rel="noopener noreferrer">[[
-							translate('wizard.step8.leaveReview') ]]
-						</a>.
-					</p>
-				</div>
-				<p>[[ translate('wizard.step8.chooseDoc') ]]<br><button type="button" class="link-button has-info"
-						@click="toggleFaqModalVisibility">[[ translate('wizard.step8.readFaq') ]]</button>
-					<p class="has-text-grey-light">[[ translate('wizard.step8.disclaimerNote') ]]</p>
-					<p class="mb-0"><button type="button" class="link-button has-text-danger"
-							@click="toggleDisclaimerModalVisibility">[[ translate('wizard.step8.readDisclaimer') ]]</button>
-					</p>
+<section class="wizard-step" id="step-8" v-if="wizardStep==8">
+	<div class="wizard-main">
+		<div class="wizard-scroll wizard-scroll--fixed">
+			<h2 class="wizard-title">[[ translate('wizard.step8.title') ]]</h2>
+			<div class="thirdparty-section">
+				<p class="wizard-subtitle wizard-heading-help">[[ translate('wizard.step8.includeLinks') ]]</p>
+				<input id="thirdPartySearch" class="input" v-model.trim="thirdPartySearch" type="search"
+					:placeholder="translate('wizard.step8.searchPlaceholder')"
+					:aria-label="translate('wizard.step8.searchPlaceholder')">
+				<p class="help is-danger" v-if="thirdPartySearch && filteredThirdPartyServices.length === 0">
+					[[ translate('wizard.step8.noMatches') ]]
 				</p>
+				<div class="scrollable-thirdparty content">
+					<div v-for="item in filteredThirdPartyServices" :key="item.name">
+						<input v-model="item.enabled" :id="'list-switch-' + item.name" type="checkbox"><label
+							:for="'list-switch-' + item.name">
+							<img class="checkbox-logo" :class="'logo-tone-' + (item.logoTone || 'color')" :alt="tpsName(item)"
+								:src="item.logo" loading="lazy" decoding="async"><span>[[ tpsName(item)
+								]]
+							</span>
+						</label>
+					</div>
+				</div>
 			</div>
 		</div>
-		<footer class="card-footer"><button type="button" class="card-footer-item" @click="prevStep">[[ translate('wizard.step8.previous')
-				]]
-			</button><button type="button" class="card-footer-item" @click="togglePrivacyModalVisibility"
-				v-if="typeOfPolicyInt==1">[[ translate('wizard.step8.privacyPolicy') ]]</button>
-			{{ if $.NoTracking }}<button type="button" class="card-footer-item" @click="toggleNoTrackingPrivacyPolicyModalVisibility" v-if="typeOfPolicyInt==2">[[ translate('wizard.step8.privacyPolicy') ]]</button>
-			{{ end }}
-			{{ if $.Gdpr }}<button type="button" class="card-footer-item" @click="toggleGDPRPrivacyModalVisibility" v-if="typeOfPolicyInt==3">[[ translate('wizard.step8.privacyPolicy') ]]</button>
-			{{ end }}
-			<button type="button" class="card-footer-item" @click="toggleTermsModalVisibility">[[
-				translate('wizard.step8.termsConditions') ]]
+		<wizard-dock :value="progress">
+			<button type="button" class="card-footer-item" @click="nextStep" :disabled="!canAdvance">[[
+				translate('wizard.step8.next') ]]
 			</button>
-		</footer>
+		</wizard-dock>
 	</div>
-	{{ template "wizardSidebar" . }}
 </section>
 {{ end }}

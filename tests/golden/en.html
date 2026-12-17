@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 
-<html lang="en" data-theme="light" data-markdown-src="/js/vendor/turndown.js?v=f46330e27d6009ec">
+<html lang="en" translate="no" data-theme="light" data-markdown-src="/js/vendor/turndown.js?v=f46330e27d6009ec">
 	<head>
 		
-		<script src="/js/themeToggle.min.js?v=c8858fc5977a3dd8"></script>
+		<script src="/js/themeToggle.min.js?v=e02d55c3d321597d"></script>
 		
 		
 
@@ -31,6 +31,7 @@ along with this program.  If not, see
 <meta charset="UTF-8">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="google" content="notranslate">
 <meta name="mobile-web-app-capable" content="yes">
 <link rel="canonical" href="https://app-privacy-policy-generator.nisrulz.com/">
 <link rel="alternate" hreflang="de" href="https://app-privacy-policy-generator.nisrulz.com/de/">
@@ -47,8 +48,8 @@ along with this program.  If not, see
 
 
 <link rel="manifest" href="/site.webmanifest">
-<meta name="theme-color" content="#485fc7">
-<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#1a1a2e">
+<meta name="theme-color" content="#f4f5fa">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0e1017">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 
@@ -83,91 +84,100 @@ along with this program.  If not, see
 
 <link rel="stylesheet" href="/css/vendor/normalize.min.css?v=a69188bd0ea0d05a">
 <link rel="stylesheet" href="/css/vendor/bulma.min.css?v=3c1331086b9d37af">
-<link rel="preload" as="image" href="/images/side_image/side_image.webp" fetchpriority="high">
-<link rel="preload" as="script" href="/js/vendor/vue.global.prod.js?v=fc75657124c97f32">
-<link rel="preload" as="script" href="/js/main.min.js?v=83f849b7483df37d">
-<link rel="stylesheet" href="/css/style.min.css?v=734a74149d06bf7e">
+<link rel="preload" as="image" href="/images/app_graphics/girl_img.png" media="(min-width: 1024px)" fetchpriority="high">
+<link rel="preload" as="script" href="/js/vendor/vue.global.prod.js?v=fc75657124c97f32" media="(min-width: 1024px)">
+<link rel="preload" as="script" href="/js/main.min.js?v=b9a3cefa89284852" media="(min-width: 1024px)">
+<link rel="stylesheet" href="/css/style.min.css?v=f56f3b3867016399">
 
 
 	</head>
 
 	<body class="bg-pattern">
-		<main class="container" id="app">
+		<main class="container" id="app" v-cloak>
 			
+<div class="wizard-sheet">
+	
+<header class="wizard-topbar">
+	
+<a class="brand-logo" href="/" @click.prevent="goToStep(1)"
+	aria-label="App Privacy Policy Generator">
+	<img class="brand-mark" src="/logo.svg" alt="" aria-hidden="true">
+	<span class="brand-wordmark" aria-hidden="true"></span>
+</a>
 
-<section class="columns has-text-centered" id="step-1" v-if="wizardStep==1">
-	<div class="column is-full"><a class="title" href="https://github.com/nisrulz/app-privacy-policy-generator"
-			target="_blank" rel="noopener noreferrer" :aria-label="translate(&quot;meta.title&quot;)">
-			<img class="center-block hero-image" src="/images/side_image/side_image.webp" :data-theme-logo="true"
+	<div class="wizard-topbar-tools">
+		<a class="topbar-github" href="https://github.com/nisrulz/app-privacy-policy-generator" target="_blank"
+			rel="noopener noreferrer" aria-label="GitHub">
+			<span class="github-mark" aria-hidden="true"></span>
+		</a>
+		<a class="topbar-reviews" href="/reviews.html" target="_blank" rel="noopener noreferrer"
+			:aria-label="translate('wizard.step1.guestbook')" :title="translate('wizard.step1.guestbook')">
+			<span class="reviews-mark" aria-hidden="true"></span>
+		</a>
+		<button type="button" class="topbar-settings" :aria-label="translate('misc.settings')"
+			:title="translate('misc.settings')" @click="toggleSettingsModalVisibility">
+			<span class="settings-mark" aria-hidden="true"></span>
+		</button>
+		<locale-select :options="availableLocales" :current="currentLocale" @select="switchLocale"></locale-select>
+	</div>
+</header>
+
+	
+<section class="wizard-step wizard-step-start" id="step-1" v-if="wizardStep==1">
+	<div class="wizard-start">
+		<a href="https://github.com/nisrulz/app-privacy-policy-generator" target="_blank"
+			rel="noopener noreferrer" :aria-label="translate(&quot;meta.title&quot;)">
+			<img class="wizard-start-img" src="/images/app_graphics/girl_img.png" :data-theme-logo="true"
 				:alt="translate(&quot;wizard.step1.heroAlt&quot;)" width="2024" height="1132" fetchpriority="high">
 		</a>
-		<p class="is-size-8 mt-2">[[ translate('wizard.step1.tagline') ]]</p>
-		<p class="mt-2"><a href="/reviews.html" target="_blank" rel="noopener noreferrer">[[
-				translate('wizard.step1.guestbook') ]]
-			</a> /
-			<button type="button" class="link-button has-info" @click="toggleFaqModalVisibility">[[ translate('wizard.step1.readFaq')
+		<p class="wizard-start-tagline">[[ translate('wizard.step1.tagline') ]]</p>
+		<p class="wizard-start-links">
+			<a href="/reviews.html" target="_blank" rel="noopener noreferrer">[[ translate('wizard.step1.guestbook')
 				]]
-			</button> /
+			</a>
+			<button type="button" class="link-button has-info" @click="toggleFaqModalVisibility">[[
+				translate('wizard.step1.readFaq') ]]
+			</button>
 			<button type="button" class="link-button" @click="toggleDisclaimerModalVisibility">[[
-				translate('wizard.step1.disclaimer') ]]</button>
-			/
+				translate('wizard.step1.disclaimer') ]]
+			</button>
 			<a href="https://github.com/nisrulz/app-privacy-policy-generator" target="_blank"
-				rel="noopener noreferrer">GitHub</a> /
+				rel="noopener noreferrer">GitHub</a>
 			<a href="https://ko-fi.com/nisrulz" target="_blank" rel="noopener noreferrer">[[
 				translate('wizard.step1.buyMeCoffee') ]]
-			</a> /
-			<label for="locale-select" class="sr-only">[[ translate('misc.locale') ]]</label>
-			<select id="locale-select" name="locale" class="locale-dropdown" @change="switchLocale($event.target.value)"
-				:aria-label="translate(&quot;misc.locale&quot;)">
-				<option v-for="loc in availableLocales" :key="loc.code" :value="loc.code"
-					:selected="loc.code === currentLocale">[[ loc.flag ]] [[ loc.code.toUpperCase() ]]</option>
-			</select>
-			 /
-				<button type="button" class="theme-toggle" :aria-label="translate('misc.themeToggle')"
-					:title="translate('misc.themeToggle')" @click="toggleTheme()">🌙</button>
-			
+			</a>
 		</p>
-		<hr><button class="button is-primary start-btn" @click="nextStep">[[ translate('wizard.step1.start') ]]</button>
+		<button class="button is-primary start-btn" @click="nextStep">[[ translate('wizard.step1.start') ]]</button>
 	</div>
 </section>
 
-
-<section class="columns" id="step-2" v-if="wizardStep==2">
-	<div class="column card">
-		<div class="card-content">
+	<div class="wizard-stage" v-if="wizardStep>1">
+		<wizard-side-nav :current="wizardStep" :steps="visibleSteps" @navigate="goToStep"></wizard-side-nav>
+		<div class="wizard-stage-body">
 			
-<p class="is-hidden-desktop"><a
-		href="https://github.com/nisrulz/app-privacy-policy-generator#app-privacy-policy-generator" target="_blank"
-		rel="noopener noreferrer">
-		<img class="is-size-1" src="/images/text_logo/text_logo.svg" :data-theme-logo="true">
-	</a>
-</p>
-
-
-
-<div class="wizard-progress-row">
-	<progress class="progress is-small is-link" value="16" max="100"></progress>
-	<button type="button" class="link-button has-text-danger" @click="resetForm()">[[ translate('misc.startOver') ]]</button>
-</div>
-<div
-				class="scrollable content">
-				<div class="control">[[ translate('wizard.step2.type') ]]<label class="radio">
-						<input v-model="typeOfPolicyInt" :value="1" type="radio"> [[ translate('wizard.step2.simple') ]]
-					</label>
-					<label class="radio">
-							<input v-model="typeOfPolicyInt" :value="2" type="radio"> [[ translate('wizard.step2.noTracking')
-							]]
-						</label>
+<section class="wizard-step" id="step-2" v-if="wizardStep==2">
+	<div class="wizard-main">
+		<div class="wizard-scroll">
+			<h2 class="wizard-title">[[ translate('wizard.step2.title') ]]</h2>
+			<p class="wizard-subtitle wizard-heading-help">[[ translate('wizard.step2.subtitle') ]]</p>
+			<div class="control">
+				<p class="wizard-subtitle">[[ translate('wizard.step2.type') ]]</p>
+				<div class="wizard-choices">
+					<wizard-choice-card v-model="typeOfPolicyInt" :value="1">[[
+						translate('wizard.step2.simple') ]]
+					</wizard-choice-card>
+					<wizard-choice-card v-model="typeOfPolicyInt" :value="2">[[
+							translate('wizard.step2.noTracking') ]]
+						</wizard-choice-card>
 					
-					<label class="radio">
-							<input v-model="typeOfPolicyInt" :value="3" type="radio"> [[ translate('wizard.step2.gdpr') ]]
-						</label>
+					<wizard-choice-card v-model="typeOfPolicyInt" :value="3">[[
+							translate('wizard.step2.gdpr') ]]
+						</wizard-choice-card>
 					
 				</div>
-				<p class="help has-text-grey" v-if="typeOfPolicyInt===1">[[ translate('wizard.step2.simpleHelp') ]]</p>
-				<p class="help has-text-grey" v-if="typeOfPolicyInt===2">[[ translate('wizard.step2.noTrackingHelp') ]]</p>
-				<p class="help has-text-grey" v-if="typeOfPolicyInt===3">[[ translate('wizard.step2.gdprHelp') ]]</p>
-				<br>
+				<p class="help has-text-grey">[[ policyTypeHelp ]]</p>
+			</div>
+			<div class="wizard-field-grid">
 				<div class="control">
 					<div class="field"><label class="label" for="appName">[[ translate('wizard.step2.appName')
 							]]
@@ -185,7 +195,6 @@ along with this program.  If not, see
 							v-show="!isNonEmpty(appName)">[[ translate('wizard.step2.appNameRequired') ]]</p>
 					</div>
 				</div>
-				<br>
 				<div class="control">
 					<div class="field"><label class="label" for="appContact">[[ translate('wizard.step2.contactInfo')
 							]]
@@ -209,8 +218,7 @@ along with this program.  If not, see
 						</p>
 					</div>
 				</div>
-				<br>
-				<div class="control" v-show="typeOfPolicyInt==3">
+				<div class="control" v-show="isGdprPolicy">
 					<div class="field"><label class="label" for="euRepresentative">[[
 							translate('wizard.step2.euRepresentative') ]]
 						</label>
@@ -224,87 +232,80 @@ along with this program.  If not, see
 				</div>
 			</div>
 		</div>
-		<footer class="card-footer"><button type="button" class="card-footer-item" @click="prevStep">[[ translate('wizard.step2.previous')
-				]]
-			</button><button type="button" class="card-footer-item" @click="nextStep" :disabled="!canAdvance">[[
+		<wizard-dock :value="progress">
+			<button type="button" class="card-footer-item" @click="nextStep" :disabled="!canAdvance">[[
 				translate('wizard.step2.next') ]]
 			</button>
-		</footer>
+		</wizard-dock>
 	</div>
-	
-<div class="column is-information is-hidden-touch"><a href="https://github.com/nisrulz/app-privacy-policy-generator"
-		target="_blank" rel="noopener noreferrer">
-		<img class="center-block sidebar-img" src="/images/side_image/side_image.webp" :data-theme-logo="true">
-	</a>
-	<p class="mt-2 has-text-centered"><a href="https://github.com/nisrulz/app-privacy-policy-generator" target="_blank"
-			rel="noopener noreferrer">GitHub</a> /
-		<button type="button" class="theme-toggle" :aria-label="translate('misc.themeToggle')"
-			:title="translate('misc.themeToggle')" @click="toggleTheme()">🌙</button>
-	</p>
-</div>
-
 </section>
 
-
-<section class="columns" id="step-3" v-if="wizardStep==3">
-	<div class="column card">
-		<div class="card-content">
 			
-<p class="is-hidden-desktop"><a
-		href="https://github.com/nisrulz/app-privacy-policy-generator#app-privacy-policy-generator" target="_blank"
-		rel="noopener noreferrer">
-		<img class="is-size-1" src="/images/text_logo/text_logo.svg" :data-theme-logo="true">
-	</a>
-</p>
-
-
-
-<div class="wizard-progress-row">
-	<progress class="progress is-small is-link" value="28" max="100"></progress>
-	<button type="button" class="link-button has-text-danger" @click="resetForm()">[[ translate('misc.startOver') ]]</button>
-</div>
-<div
-				class="scrollable content">
-				<div class="control" v-show="typeOfPolicyInt==3">
+<section class="wizard-step" id="step-3" v-if="wizardStep==3">
+	<div class="wizard-main">
+		<div class="wizard-scroll">
+			<h2 class="wizard-title">[[ translate('wizard.step3.title') ]]</h2>
+			<p class="wizard-subtitle wizard-heading-help">[[ translate('wizard.step3.subtitle') ]]</p>
+			<div class="wizard-field-grid">
+				<div class="control is-full" v-show="isGdprPolicy">
 					<div class="field"><label class="label" for="businessAddress">[[
 							translate('wizard.step3.businessAddress') ]]
 						</label>
 						<div class="control">
 							<input class="input" id="businessAddress"
-								v-bind:class="{ 'is-danger': (typeOfPolicyInt==3 &amp;&amp; businessAddress.length == 0) }"
-								:aria-invalid="typeOfPolicyInt==3 &amp;&amp; !isNonEmpty(businessAddress)"
+								v-bind:class="{ 'is-danger': isBusinessAddressInvalid }"
+								:aria-invalid="isBusinessAddressInvalid"
 								aria-describedby="businessAddress-error"
 								:placeholder="translate('wizard.step3.businessAddressPlaceholder')"
 								v-model="businessAddress" type="text">
 						</div>
-						<p class="help has-text-grey"
-							v-show="!(typeOfPolicyInt==3 &amp;&amp; businessAddress.length == 0)">[[
+						<p class="help has-text-grey" v-show="!isBusinessAddressInvalid">[[
 							translate('wizard.step3.businessAddressHelp') ]]
 						</p>
 						<p class="help is-danger" id="businessAddress-error"
-							v-show="(typeOfPolicyInt==3 &amp;&amp; businessAddress.length == 0)">
+							v-show="isBusinessAddressInvalid">
 							[[ translate('wizard.step3.businessAddressRequired') ]]
 						</p>
 					</div>
 				</div>
-				<br>
 				<div class="control">
 					<div class="field"><label class="label" for="effectiveFromDate">[[
 							translate('wizard.step3.effectiveDate') ]]
 						</label>
 						<div class="control">
-							<input class="input is-primary" id="effectiveFromDate"
-								v-bind:class="{ 'is-danger': !isDateValid(effectiveFromDate) }"
-								:aria-invalid="!isDateValid(effectiveFromDate)" aria-describedby="effectiveFromDate-error"
+							<input class="input" id="effectiveFromDate"
+								v-bind:class="{ 'is-danger': isEffectiveDateInvalid }"
+								:aria-invalid="isEffectiveDateInvalid" aria-describedby="effectiveFromDate-error"
 								v-model="effectiveFromDate" required="" type="date">
 						</div>
-						<p class="help is-danger" id="effectiveFromDate-error" v-show="!isDateValid(effectiveFromDate)">[[
+						<p class="help has-text-grey" v-show="!isEffectiveDateInvalid">[[
+							translate('wizard.step3.effectiveDateHelp') ]]
+						</p>
+						<p class="help is-danger" id="effectiveFromDate-error" v-show="isEffectiveDateInvalid">[[
 							translate('wizard.step3.effectiveDateRequired') ]]
 						</p>
 					</div>
 				</div>
-				<br>
-				<div class="control" v-show="typeOfPolicyInt!=2">
+				<div class="control">
+					<div class="field"><label class="label" for="ageOfDigitalConsent">[[
+							translate('wizard.step3.ageOfConsent') ]]
+						</label>
+						<div class="control">
+							<input class="input" id="ageOfDigitalConsent"
+								v-bind:class="{ 'is-danger': isAgeInvalid }"
+								:aria-invalid="isAgeInvalid" aria-describedby="ageOfDigitalConsent-error"
+								:placeholder="translate('wizard.step3.ageOfConsentPlaceholder')"
+								v-model.number="ageOfDigitalConsent" type="number" min="13" max="18">
+						</div>
+						<p class="help has-text-grey" v-show="!isAgeInvalid">[[
+							translate('wizard.step3.ageOfConsentHelp') ]]
+						</p>
+						<p class="help is-danger" id="ageOfDigitalConsent-error" v-show="isAgeInvalid">[[
+							translate('wizard.step3.ageOfConsentInvalid') ]]
+						</p>
+					</div>
+				</div>
+				<div class="control is-full" v-show="showPidInfo">
 					<div class="field"><label class="label" for="pidInfoIn">[[ translate('wizard.step3.pidInfo')
 							]]
 						</label>
@@ -316,317 +317,211 @@ along with this program.  If not, see
 						<p class="help has-text-grey">[[ translate('wizard.step3.pidInfoHelp') ]]</p>
 					</div>
 				</div>
-				<br>
-				<div class="control">
-					<div class="field"><label class="label" for="ageOfDigitalConsent">[[
-							translate('wizard.step3.ageOfConsent') ]]
-						</label>
-						<div class="control">
-							<input class="input" id="ageOfDigitalConsent"
-								v-bind:class="{ 'is-danger': !isAgeValid(ageOfDigitalConsent) }"
-								:aria-invalid="!isAgeValid(ageOfDigitalConsent)" aria-describedby="ageOfDigitalConsent-error"
-								:placeholder="translate('wizard.step3.ageOfConsentPlaceholder')"
-								v-model.number="ageOfDigitalConsent" type="number" min="13" max="18">
-						</div>
-						<p class="help has-text-grey" v-show="isAgeValid(ageOfDigitalConsent)">[[
-							translate('wizard.step3.ageOfConsentHelp') ]]
-						</p>
-						<p class="help is-danger" id="ageOfDigitalConsent-error" v-show="!isAgeValid(ageOfDigitalConsent)">[[
-							translate('wizard.step3.ageOfConsentInvalid') ]]
-						</p>
-					</div>
-				</div>
 			</div>
 		</div>
-		<footer class="card-footer"><button type="button" class="card-footer-item" @click="prevStep">[[ translate('wizard.step3.previous')
-				]]
-			</button><button type="button" class="card-footer-item" @click="nextStep" :disabled="!canAdvance">[[ translate('wizard.step3.next') ]]</button>
-		</footer>
+		<wizard-dock :value="progress">
+			<button type="button" class="card-footer-item" @click="nextStep" :disabled="!canAdvance">[[
+				translate('wizard.step3.next') ]]
+			</button>
+		</wizard-dock>
 	</div>
-	
-<div class="column is-information is-hidden-touch"><a href="https://github.com/nisrulz/app-privacy-policy-generator"
-		target="_blank" rel="noopener noreferrer">
-		<img class="center-block sidebar-img" src="/images/side_image/side_image.webp" :data-theme-logo="true">
-	</a>
-	<p class="mt-2 has-text-centered"><a href="https://github.com/nisrulz/app-privacy-policy-generator" target="_blank"
-			rel="noopener noreferrer">GitHub</a> /
-		<button type="button" class="theme-toggle" :aria-label="translate('misc.themeToggle')"
-			:title="translate('misc.themeToggle')" @click="toggleTheme()">🌙</button>
-	</p>
-</div>
-
 </section>
 
-
-<section class="columns" id="step-4" v-if="wizardStep==4">
-	<div class="column card">
-		<div class="card-content">
 			
-<p class="is-hidden-desktop"><a
-		href="https://github.com/nisrulz/app-privacy-policy-generator#app-privacy-policy-generator" target="_blank"
-		rel="noopener noreferrer">
-		<img class="is-size-1" src="/images/text_logo/text_logo.svg" :data-theme-logo="true">
-	</a>
-</p>
-
-
-
-<div class="wizard-progress-row">
-	<progress class="progress is-small is-link" value="42" max="100"></progress>
-	<button type="button" class="link-button has-text-danger" @click="resetForm()">[[ translate('misc.startOver') ]]</button>
-</div>
-<div
-				class="scrollable content">
-				<div class="control">[[ translate('wizard.step4.selectAppType') ]]<span
-						class="tag is-primary is-light">[[typeOfApp]]</span>
-					<br><label class="radio">
-						<input v-model="typeOfApp" value="Free" type="radio"> [[ translate('wizard.step4.free') ]]
-					</label>
-					<br><label class="radio">
-						<input v-model="typeOfApp" value="Open Source" type="radio"> [[
+<section class="wizard-step" id="step-4" v-if="wizardStep==4">
+	<div class="wizard-main">
+		<div class="wizard-scroll">
+			<h2 class="wizard-title">[[ translate('wizard.step4.title') ]]</h2>
+			<p class="wizard-subtitle wizard-heading-help">[[ translate('wizard.step4.subtitle') ]]</p>
+			<div class="control">
+				<div class="wizard-choices">
+					<wizard-choice-card v-model="typeOfApp" value="Free">[[
+						translate('wizard.step4.free') ]]
+					</wizard-choice-card>
+					<wizard-choice-card v-model="typeOfApp" value="Open Source">[[
 						translate('wizard.step4.openSource') ]]
-					</label>
-					<br><label class="radio">
-						<input v-model="typeOfApp" value="Freemium" type="radio"> [[ translate('wizard.step4.freemium')
-						]]
-					</label>
-					<br><label class="radio">
-						<input v-model="typeOfApp" value="Ad Supported" type="radio"> [[
+					</wizard-choice-card>
+					<wizard-choice-card v-model="typeOfApp" value="Freemium">[[
+						translate('wizard.step4.freemium') ]]
+					</wizard-choice-card>
+					<wizard-choice-card v-model="typeOfApp" value="Ad Supported">[[
 						translate('wizard.step4.adSupported') ]]
-					</label>
-					<br><label class="radio">
-						<input v-model="typeOfApp" value="Commercial" type="radio"> [[
+					</wizard-choice-card>
+					<wizard-choice-card v-model="typeOfApp" value="Commercial">[[
 						translate('wizard.step4.commercial') ]]
-					</label>
-				</div>
-				<br>
-				<div class="block" v-show="typeOfPolicyInt!=2">
-					<input v-model="isLocationTracked" id="locationcheckbox" type="checkbox"><label
-						for="locationcheckbox"><span class="checkbox-logo">📍</span><strong>[[
-							translate('wizard.step4.locationTracked') ]]
-						</strong>
-					</label>
-					<br>
-					<input v-model="isAIUsed" id="aicheckbox" type="checkbox"><label for="aicheckbox"><span
-							class="checkbox-logo">🤖</span><strong>[[ translate('wizard.step4.aiUsed') ]]</strong>
-					</label>
-					<br>
-					<input v-model="hasDataDeletion" id="datadeletioncheckbox" type="checkbox"><label
-						for="datadeletioncheckbox"><span class="checkbox-logo">🗑️</span><strong>[[
-							translate('wizard.step4.dataDeletion') ]]
-						</strong>
-					</label>
+					</wizard-choice-card>
 				</div>
 			</div>
 		</div>
-		<footer class="card-footer"><button type="button" class="card-footer-item" @click="prevStep">[[ translate('wizard.step4.previous')
-				]]
-			</button><button type="button" class="card-footer-item" @click="nextStep" :disabled="!canAdvance">[[ translate('wizard.step4.next') ]]</button>
-		</footer>
+		<wizard-dock :value="progress">
+			<button type="button" class="card-footer-item" @click="nextStep" :disabled="!canAdvance">[[
+				translate('wizard.step4.next') ]]
+			</button>
+		</wizard-dock>
 	</div>
-	
-<div class="column is-information is-hidden-touch"><a href="https://github.com/nisrulz/app-privacy-policy-generator"
-		target="_blank" rel="noopener noreferrer">
-		<img class="center-block sidebar-img" src="/images/side_image/side_image.webp" :data-theme-logo="true">
-	</a>
-	<p class="mt-2 has-text-centered"><a href="https://github.com/nisrulz/app-privacy-policy-generator" target="_blank"
-			rel="noopener noreferrer">GitHub</a> /
-		<button type="button" class="theme-toggle" :aria-label="translate('misc.themeToggle')"
-			:title="translate('misc.themeToggle')" @click="toggleTheme()">🌙</button>
-	</p>
-</div>
-
 </section>
 
-
-<section class="columns" id="step-5" v-if="wizardStep==5">
-	<div class="column card">
-		<div class="card-content">
 			
-<p class="is-hidden-desktop"><a
-		href="https://github.com/nisrulz/app-privacy-policy-generator#app-privacy-policy-generator" target="_blank"
-		rel="noopener noreferrer">
-		<img class="is-size-1" src="/images/text_logo/text_logo.svg" :data-theme-logo="true">
-	</a>
-</p>
-
-
-
-<div class="wizard-progress-row">
-	<progress class="progress is-small is-link" value="56" max="100"></progress>
-	<button type="button" class="link-button has-text-danger" @click="resetForm()">[[ translate('misc.startOver') ]]</button>
-</div>
-<div
-				class="scrollable content">
-				<div class="control">[[ translate('wizard.step5.selectPlatform') ]]<span
-						class="tag is-primary is-light">[[selectedPlatformsLabel]]</span>
-					<br>
-					<input v-model="platforms.Android" id="platform-android" type="checkbox" :aria-invalid="!isStepValid(5)" aria-describedby="platform-error"><label
-						for="platform-android"> [[ translate('wizard.step5.android') ]]</label>
-					<br>
-					<input v-model="platforms.iOS" id="platform-ios" type="checkbox" :aria-invalid="!isStepValid(5)" aria-describedby="platform-error"><label for="platform-ios"> [[
-						translate('wizard.step5.ios') ]]
-					</label>
-					<br>
-					<input v-model="platforms.KaiOS" id="platform-kaios" type="checkbox" :aria-invalid="!isStepValid(5)" aria-describedby="platform-error"><label for="platform-kaios"> [[
-						translate('wizard.step5.kaios') ]]
-					</label>
-					<br>
-					<input v-model="platforms.Windows" id="platform-windows" type="checkbox" :aria-invalid="!isStepValid(5)" aria-describedby="platform-error"><label
-						for="platform-windows"> [[ translate('wizard.step5.windows') ]]</label>
-					<br>
-					<input v-model="platforms.Web" id="platform-web" type="checkbox" :aria-invalid="!isStepValid(5)" aria-describedby="platform-error"><label for="platform-web"> [[
-						translate('wizard.step5.web') ]]
-					</label>
-					<p class="help is-danger" id="platform-error" v-show="!isStepValid(5)">[[ translate('wizard.step5.platformRequired')
-						]]</p>
+<section class="wizard-step" id="step-5" v-if="wizardStep==5">
+	<div class="wizard-main">
+		<div class="wizard-scroll">
+			<h2 class="wizard-title">[[ translate('wizard.step5.title') ]]</h2>
+			<p class="wizard-subtitle wizard-heading-help">[[ translate('wizard.step5.subtitle') ]]</p>
+			<div class="control">
+				<div class="wizard-choices">
+					<wizard-check-card v-model="isLocationTracked" input-id="locationcheckbox"><strong>[[
+							translate('wizard.step5.locationTracked') ]]
+						</strong>
+					</wizard-check-card>
+					<wizard-check-card v-model="isAIUsed" input-id="aicheckbox"><strong>[[
+							translate('wizard.step5.aiUsed') ]]
+						</strong>
+					</wizard-check-card>
+					<wizard-check-card v-model="hasDataDeletion" input-id="datadeletioncheckbox"><strong>[[
+							translate('wizard.step5.dataDeletion') ]]
+						</strong>
+					</wizard-check-card>
 				</div>
 			</div>
 		</div>
-		<footer class="card-footer"><button type="button" class="card-footer-item" @click="prevStep">[[ translate('wizard.step5.previous')
-				]]
-			</button><button type="button" class="card-footer-item" @click="nextStep" :disabled="!canAdvance">[[ translate('wizard.step5.next') ]]</button>
-		</footer>
+		<wizard-dock :value="progress">
+			<button type="button" class="card-footer-item" @click="nextStep" :disabled="!canAdvance">[[
+				translate('wizard.step5.next') ]]
+			</button>
+		</wizard-dock>
 	</div>
-	
-<div class="column is-information is-hidden-touch"><a href="https://github.com/nisrulz/app-privacy-policy-generator"
-		target="_blank" rel="noopener noreferrer">
-		<img class="center-block sidebar-img" src="/images/side_image/side_image.webp" :data-theme-logo="true">
-	</a>
-	<p class="mt-2 has-text-centered"><a href="https://github.com/nisrulz/app-privacy-policy-generator" target="_blank"
-			rel="noopener noreferrer">GitHub</a> /
-		<button type="button" class="theme-toggle" :aria-label="translate('misc.themeToggle')"
-			:title="translate('misc.themeToggle')" @click="toggleTheme()">🌙</button>
-	</p>
-</div>
-
 </section>
 
-
-<section class="columns" id="step-6" v-if="wizardStep==6">
-	<div class="column card">
-		<div class="card-content">
 			
-<p class="is-hidden-desktop"><a
-		href="https://github.com/nisrulz/app-privacy-policy-generator#app-privacy-policy-generator" target="_blank"
-		rel="noopener noreferrer">
-		<img class="is-size-1" src="/images/text_logo/text_logo.svg" :data-theme-logo="true">
-	</a>
-</p>
-
-
-
-<div class="wizard-progress-row">
-	<progress class="progress is-small is-link" value="70" max="100"></progress>
-	<button type="button" class="link-button has-text-danger" @click="resetForm()">[[ translate('misc.startOver') ]]</button>
-</div>
-<div
-				class="scrollable content">
-				<div class="control">[[ translate('wizard.step6.selectOwner') ]]<span
-						class="tag is-primary is-light">[[typeOfDev]]</span>
-					<br><label class="radio">
-						<input v-model="typeOfDev" value="Individual" type="radio"> [[
-						translate('wizard.step6.individual') ]]
-					</label>
-					<br><label class="radio">
-						<input v-model="typeOfDev" value="Company" type="radio"> [[ translate('wizard.step6.company') ]]
-					</label>
+<section class="wizard-step" id="step-6" v-if="wizardStep==6">
+	<div class="wizard-main">
+		<div class="wizard-scroll">
+			<h2 class="wizard-title">[[ translate('wizard.step6.title') ]]</h2>
+			<p class="wizard-subtitle wizard-heading-help">[[ translate('wizard.step6.subtitle') ]]</p>
+			<div class="control">
+				<div class="wizard-choices">
+					<wizard-check-card v-model="platforms.Android" input-id="platform-android"
+						:aria-invalid="isPlatformMissing" aria-describedby="platform-error">[[
+						translate('wizard.step6.android') ]]
+					</wizard-check-card>
+					<wizard-check-card v-model="platforms.iOS" input-id="platform-ios"
+						:aria-invalid="isPlatformMissing" aria-describedby="platform-error">[[
+						translate('wizard.step6.ios') ]]
+					</wizard-check-card>
+					<wizard-check-card v-model="platforms.KaiOS" input-id="platform-kaios"
+						:aria-invalid="isPlatformMissing" aria-describedby="platform-error">[[
+						translate('wizard.step6.kaios') ]]
+					</wizard-check-card>
+					<wizard-check-card v-model="platforms.Windows" input-id="platform-windows"
+						:aria-invalid="isPlatformMissing" aria-describedby="platform-error">[[
+						translate('wizard.step6.windows') ]]
+					</wizard-check-card>
+					<wizard-check-card v-model="platforms.Web" input-id="platform-web"
+						:aria-invalid="isPlatformMissing" aria-describedby="platform-error">[[
+						translate('wizard.step6.web') ]]
+					</wizard-check-card>
 				</div>
-				<br>
-				<div class="control" v-if="typeOfDev=='Company'">
-					<div class="field"><label class="label" for="companyName">[[ translate('wizard.step6.companyName')
+				<p class="help is-danger" id="platform-error" v-show="isPlatformMissing">[[
+					translate('wizard.step6.platformRequired') ]]
+				</p>
+			</div>
+		</div>
+		<wizard-dock :value="progress">
+			<button type="button" class="card-footer-item" @click="nextStep" :disabled="!canAdvance">[[
+				translate('wizard.step6.next') ]]
+			</button>
+		</wizard-dock>
+	</div>
+</section>
+
+			
+<section class="wizard-step" id="step-7" v-if="wizardStep==7">
+	<div class="wizard-main">
+		<div class="wizard-scroll">
+			<h2 class="wizard-title">[[ translate('wizard.step7.title') ]]</h2>
+			<p class="wizard-subtitle wizard-heading-help">[[ translate('wizard.step7.subtitle') ]]</p>
+			<div class="control">
+				<div class="wizard-choices">
+					<wizard-choice-card v-model="typeOfDev" value="Individual">[[
+						translate('wizard.step7.individual') ]]
+					</wizard-choice-card>
+					<wizard-choice-card v-model="typeOfDev" value="Company">[[
+						translate('wizard.step7.company') ]]
+					</wizard-choice-card>
+				</div>
+			</div>
+			<div class="wizard-field-grid">
+				<div class="control" v-if="isCompanyOwner">
+					<div class="field"><label class="label" for="companyName">[[ translate('wizard.step7.companyName')
 							]]
 						</label>
 						<div class="control">
 							<input class="input" id="companyName"
 								v-bind:class="{ 'is-danger': !isNonEmpty(companyName) }"
 								:aria-invalid="!isNonEmpty(companyName)" aria-describedby="companyName-error"
-								:placeholder="translate('wizard.step6.companyNamePlaceholder')" v-model="companyName"
+								:placeholder="translate('wizard.step7.companyNamePlaceholder')" v-model="companyName"
 								required="" type="text">
 						</div>
+						<p class="help has-text-grey" v-show="isNonEmpty(companyName)">[[
+							translate('wizard.step7.companyNameHelp') ]]
+						</p>
 						<p class="help" id="companyName-error"
 							v-bind:class="{ 'is-danger': !isNonEmpty(companyName) }"
 							v-show="!isNonEmpty(companyName)">[[
-							translate('wizard.step6.companyNameRequired') ]]
+							translate('wizard.step7.companyNameRequired') ]]
 						</p>
 					</div>
 				</div>
-				<div class="control" v-if="typeOfDev=='Individual'">
-					<div class="field"><label class="label" for="devName">[[ translate('wizard.step6.devName')
+				<div class="control" v-if="isIndividualOwner">
+					<div class="field"><label class="label" for="devName">[[ translate('wizard.step7.devName')
 							]]
 						</label>
 						<div class="control">
 							<input class="input" id="devName"
 								v-bind:class="{ 'is-danger': !isNonEmpty(devName) }"
 								:aria-invalid="!isNonEmpty(devName)" aria-describedby="devName-error"
-								:placeholder="translate('wizard.step6.devNamePlaceholder')" v-model="devName"
+								:placeholder="translate('wizard.step7.devNamePlaceholder')" v-model="devName"
 								required="" type="text">
 						</div>
+						<p class="help has-text-grey" v-show="isNonEmpty(devName)">[[
+							translate('wizard.step7.devNameHelp') ]]
+						</p>
 						<p class="help" id="devName-error"
 							v-bind:class="{ 'is-danger': !isNonEmpty(devName) }"
 							v-show="!isNonEmpty(devName)">[[
-							translate('wizard.step6.devNameRequired') ]]
+							translate('wizard.step7.devNameRequired') ]]
 						</p>
 					</div>
 				</div>
 			</div>
 		</div>
-		<footer class="card-footer"><button type="button" class="card-footer-item" @click="prevStep">[[ translate('wizard.step6.previous')
-				]]
-			</button><button type="button" class="card-footer-item" @click="nextStep" :disabled="!canAdvance">[[
-				translate('wizard.step6.next') ]]
+		<wizard-dock :value="progress">
+			<button type="button" class="card-footer-item" @click="nextStep" :disabled="!canAdvance">[[
+				translate('wizard.step7.next') ]]
 			</button>
-		</footer>
+		</wizard-dock>
 	</div>
-	
-<div class="column is-information is-hidden-touch"><a href="https://github.com/nisrulz/app-privacy-policy-generator"
-		target="_blank" rel="noopener noreferrer">
-		<img class="center-block sidebar-img" src="/images/side_image/side_image.webp" :data-theme-logo="true">
-	</a>
-	<p class="mt-2 has-text-centered"><a href="https://github.com/nisrulz/app-privacy-policy-generator" target="_blank"
-			rel="noopener noreferrer">GitHub</a> /
-		<button type="button" class="theme-toggle" :aria-label="translate('misc.themeToggle')"
-			:title="translate('misc.themeToggle')" @click="toggleTheme()">🌙</button>
-	</p>
-</div>
-
 </section>
 
-
-<section class="columns" id="step-7" v-if="wizardStep==7">
-	<div class="column card">
-		<div class="card-content">
 			
-<p class="is-hidden-desktop"><a
-		href="https://github.com/nisrulz/app-privacy-policy-generator#app-privacy-policy-generator" target="_blank"
-		rel="noopener noreferrer">
-		<img class="is-size-1" src="/images/text_logo/text_logo.svg" :data-theme-logo="true">
-	</a>
-</p>
-
-
-
-<div class="wizard-progress-row">
-	<progress class="progress is-small is-link" value="84" max="100"></progress>
-	<button type="button" class="link-button has-text-danger" @click="resetForm()">[[ translate('misc.startOver') ]]</button>
-</div>
-<div
-				class="thirdparty-section">
-				<p><b>[[ translate('wizard.step7.includeLinks') ]]</b><span class="tag is-primary is-light">[[
-						translate('wizard.step7.scrollForMore') ]]
-					</span>
-				</p>
+<section class="wizard-step" id="step-8" v-if="wizardStep==8">
+	<div class="wizard-main">
+		<div class="wizard-scroll wizard-scroll--fixed">
+			<h2 class="wizard-title">[[ translate('wizard.step8.title') ]]</h2>
+			<div class="thirdparty-section">
+				<p class="wizard-subtitle wizard-heading-help">[[ translate('wizard.step8.includeLinks') ]]</p>
 				<input id="thirdPartySearch" class="input" v-model.trim="thirdPartySearch" type="search"
-					:placeholder="translate('wizard.step7.searchPlaceholder')"
-					:aria-label="translate('wizard.step7.searchPlaceholder')">
+					:placeholder="translate('wizard.step8.searchPlaceholder')"
+					:aria-label="translate('wizard.step8.searchPlaceholder')">
 				<p class="help is-danger" v-if="thirdPartySearch && filteredThirdPartyServices.length === 0">
-					[[ translate('wizard.step7.noMatches') ]]
+					[[ translate('wizard.step8.noMatches') ]]
 				</p>
 				<div class="scrollable-thirdparty content">
 					<div v-for="item in filteredThirdPartyServices" :key="item.name">
 						<input v-model="item.enabled" :id="'list-switch-' + item.name" type="checkbox"><label
 							:for="'list-switch-' + item.name">
-							<img class="checkbox-logo" :alt="tpsName(item)" :src="item.logo"><span>[[ tpsName(item)
+							<img class="checkbox-logo" :class="'logo-tone-' + (item.logoTone || 'color')" :alt="tpsName(item)"
+								:src="item.logo" loading="lazy" decoding="async"><span>[[ tpsName(item)
 								]]
 							</span>
 						</label>
@@ -634,99 +529,73 @@ along with this program.  If not, see
 				</div>
 			</div>
 		</div>
-		<footer class="card-footer"><button type="button" class="card-footer-item" @click="prevStep">[[ translate('wizard.step7.previous')
-				]]
-			</button><button type="button" class="card-footer-item" @click="nextStep" :disabled="!canAdvance">[[ translate('wizard.step7.next') ]]</button>
-		</footer>
-	</div>
-	
-<div class="column is-information is-hidden-touch"><a href="https://github.com/nisrulz/app-privacy-policy-generator"
-		target="_blank" rel="noopener noreferrer">
-		<img class="center-block sidebar-img" src="/images/side_image/side_image.webp" :data-theme-logo="true">
-	</a>
-	<p class="mt-2 has-text-centered"><a href="https://github.com/nisrulz/app-privacy-policy-generator" target="_blank"
-			rel="noopener noreferrer">GitHub</a> /
-		<button type="button" class="theme-toggle" :aria-label="translate('misc.themeToggle')"
-			:title="translate('misc.themeToggle')" @click="toggleTheme()">🌙</button>
-	</p>
-</div>
-
-</section>
-
-
-<section class="columns" id="step-8" v-if="wizardStep==8">
-	<div class="column card">
-		<div class="card-content">
-			
-<p class="is-hidden-desktop"><a
-		href="https://github.com/nisrulz/app-privacy-policy-generator#app-privacy-policy-generator" target="_blank"
-		rel="noopener noreferrer">
-		<img class="is-size-1" src="/images/text_logo/text_logo.svg" :data-theme-logo="true">
-	</a>
-</p>
-
-
-
-<div class="wizard-progress-row">
-	<progress class="progress is-small is-primary" value="100" max="100"></progress>
-	<button type="button" class="link-button has-text-danger" @click="resetForm()">[[ translate('misc.startOver') ]]</button>
-</div>
-<div
-				class="scrollable content">
-				<div class="notification is-warning">
-					<p>[[ translate('wizard.step8.supportTitle') ]]<a rel="noopener noreferrer" target="_blank"
-							href="https://github.com/sponsors/nisrulz">[[ translate('wizard.step8.sponsor') ]]</a>,
-						<a rel="noopener noreferrer" target="_blank" href="https://ko-fi.com/nisrulz">[[
-							translate('wizard.step8.buyMeCoffee') ]]
-						</a>,
-						<a rel="noopener noreferrer" target="_blank"
-							href="https://app-privacy-policy-generator.nisrulz.com/">[[
-							translate('wizard.step8.shareIt') ]]
-						</a>, or
-						<a href="/reviews.html" target="_blank" rel="noopener noreferrer">[[
-							translate('wizard.step8.leaveReview') ]]
-						</a>.
-					</p>
-				</div>
-				<p>[[ translate('wizard.step8.chooseDoc') ]]<br><button type="button" class="link-button has-info"
-						@click="toggleFaqModalVisibility">[[ translate('wizard.step8.readFaq') ]]</button>
-					<p class="has-text-grey-light">[[ translate('wizard.step8.disclaimerNote') ]]</p>
-					<p class="mb-0"><button type="button" class="link-button has-text-danger"
-							@click="toggleDisclaimerModalVisibility">[[ translate('wizard.step8.readDisclaimer') ]]</button>
-					</p>
-				</p>
-			</div>
-		</div>
-		<footer class="card-footer"><button type="button" class="card-footer-item" @click="prevStep">[[ translate('wizard.step8.previous')
-				]]
-			</button><button type="button" class="card-footer-item" @click="togglePrivacyModalVisibility"
-				v-if="typeOfPolicyInt==1">[[ translate('wizard.step8.privacyPolicy') ]]</button>
-			<button type="button" class="card-footer-item" @click="toggleNoTrackingPrivacyPolicyModalVisibility" v-if="typeOfPolicyInt==2">[[ translate('wizard.step8.privacyPolicy') ]]</button>
-			
-			<button type="button" class="card-footer-item" @click="toggleGDPRPrivacyModalVisibility" v-if="typeOfPolicyInt==3">[[ translate('wizard.step8.privacyPolicy') ]]</button>
-			
-			<button type="button" class="card-footer-item" @click="toggleTermsModalVisibility">[[
-				translate('wizard.step8.termsConditions') ]]
+		<wizard-dock :value="progress">
+			<button type="button" class="card-footer-item" @click="nextStep" :disabled="!canAdvance">[[
+				translate('wizard.step8.next') ]]
 			</button>
-		</footer>
+		</wizard-dock>
 	</div>
-	
-<div class="column is-information is-hidden-touch"><a href="https://github.com/nisrulz/app-privacy-policy-generator"
-		target="_blank" rel="noopener noreferrer">
-		<img class="center-block sidebar-img" src="/images/side_image/side_image.webp" :data-theme-logo="true">
-	</a>
-	<p class="mt-2 has-text-centered"><a href="https://github.com/nisrulz/app-privacy-policy-generator" target="_blank"
-			rel="noopener noreferrer">GitHub</a> /
-		<button type="button" class="theme-toggle" :aria-label="translate('misc.themeToggle')"
-			:title="translate('misc.themeToggle')" @click="toggleTheme()">🌙</button>
-	</p>
-</div>
-
 </section>
 
+			
+<section class="wizard-step" id="step-9" v-if="wizardStep==9">
+	<div class="wizard-main">
+		<div class="wizard-scroll">
+			<h2 class="wizard-title">[[ translate('wizard.step9.title') ]]</h2>
+			<p class="wizard-subtitle wizard-heading-help">[[ translate('wizard.step9.chooseDoc') ]]</p>
+			<div class="wizard-doc-cards">
+				<button type="button" class="wizard-doc-card" v-if="isSimplePolicy" @click="togglePrivacyModalVisibility">
+					<span class="wizard-doc-title">[[ translate('wizard.step9.privacyPolicy') ]]</span>
+					<span class="wizard-doc-desc">[[ translate('wizard.step9.docDesc') ]]</span>
+				</button>
+				<button type="button" class="wizard-doc-card" v-if="isNoTrackingPolicy"
+						@click="toggleNoTrackingPrivacyPolicyModalVisibility">
+						<span class="wizard-doc-title">[[ translate('wizard.step9.privacyPolicy') ]]</span>
+						<span class="wizard-doc-desc">[[ translate('wizard.step9.docDesc') ]]</span>
+					</button>
+				
+				<button type="button" class="wizard-doc-card" v-if="isGdprPolicy"
+						@click="toggleGDPRPrivacyModalVisibility">
+						<span class="wizard-doc-title">[[ translate('wizard.step9.privacyPolicy') ]]</span>
+						<span class="wizard-doc-desc">[[ translate('wizard.step9.docDesc') ]]</span>
+					</button>
+				
+				<button type="button" class="wizard-doc-card" @click="toggleTermsModalVisibility">
+					<span class="wizard-doc-title">[[ translate('wizard.step9.termsConditions') ]]</span>
+					<span class="wizard-doc-desc">[[ translate('wizard.step9.docDesc') ]]</span>
+				</button>
+			</div>
+			<p class="wizard-footnote is-highlight">[[ translate('wizard.step9.supportTitle') ]] <a rel="noopener noreferrer" target="_blank"
+					href="https://github.com/sponsors/nisrulz">[[ translate('wizard.step9.sponsor') ]]</a>,
+				<a rel="noopener noreferrer" target="_blank" href="https://ko-fi.com/nisrulz">[[
+					translate('wizard.step9.buyMeCoffee') ]]
+				</a>,
+				<a rel="noopener noreferrer" target="_blank" href="https://app-privacy-policy-generator.nisrulz.com/">[[
+					translate('wizard.step9.shareIt') ]]
+				</a>, or
+				<a href="/reviews.html" target="_blank" rel="noopener noreferrer">[[
+					translate('wizard.step9.leaveReview') ]]
+				</a>.
+			</p>
+			<p class="wizard-footnote is-highlight-warn">[[ translate('wizard.step9.disclaimerNote') ]] <button type="button"
+					class="link-button wizard-quiet-link" @click="toggleDisclaimerModalVisibility">[[
+					translate('wizard.step9.readDisclaimer') ]]
+				</button> · <button type="button"
+					class="link-button wizard-quiet-link" @click="toggleFaqModalVisibility">[[
+					translate('wizard.step9.readFaq') ]]
+				</button>
+			</p>
+		</div>
+		<wizard-dock :value="progress"></wizard-dock>
+	</div>
+</section>
+
+		</div>
+	</div>
+</div>
 
 
-<div class="modal" id="modal-privacy-simple" role="dialog" aria-modal="true" aria-labelledby="privacy-simple-title" tabindex="-1" v-bind:class="{'is-active': showPrivacyModal}" v-show="typeOfPolicyInt==1">
+<div class="modal" id="modal-privacy-simple" role="dialog" aria-modal="true" aria-labelledby="privacy-simple-title" tabindex="-1" v-bind:class="{'is-active': showPrivacyModal}" v-show="isSimplePolicy">
 	<div class="modal-background" @click="togglePrivacyModalVisibility"></div>
 	<div class="modal-card">
 		<header class="modal-card-head">
@@ -736,14 +605,14 @@ along with this program.  If not, see
 		
 <section class="modal-card-body modal-box">
 	<div id="privacy_simple_content" v-show="contentRenderType==1"><strong>[[ translate('simple.title') ]]</strong>
-		<p v-html="translateHtml('simple.intro')"></p>
+		<p>[[ translate('simple.intro') ]]</p>
 		<br><strong>[[ translate('simple.infoCollectionTitle') ]]</strong>
 		<p>[[ translate('simple.infoCollectionIntro') ]]
 			<ul>
 				<li>[[ translate('simple.infoCollection.ip') ]]</li>
 				<li>[[ translate('simple.infoCollection.pages') ]]</li>
 				<li>[[ translate('simple.infoCollection.time') ]]</li>
-				<li v-html="translateHtml('simple.infoCollection.os')"></li>
+				<li>[[ translate('simple.infoCollection.os') ]]</li>
 			</ul>
 		</p>
 		<br><strong>[[ translate('simple.cookiesTitle') ]]</strong>
@@ -758,9 +627,9 @@ along with this program.  If not, see
 			</ul>
 		</div>
 		<br><strong>[[ translate('simple.yourRightsTitle') ]]</strong>
-		<p v-html="translateHtml('simple.yourRightsText')"></p>
+		<p>[[ translate('simple.yourRightsText') ]]</p>
 		<br><strong>[[ translate('simple.ccpaTitle') ]]</strong>
-		<p v-html="translateHtml('simple.ccpaText')"></p>
+		<p>[[ translate('simple.ccpaText') ]]</p>
 		<div v-if="isAIUsed">
 			<br><strong>[[ translate('simple.aiTitle') ]]</strong>
 			<p>[[ translate('simple.aiText') ]]</p>
@@ -768,7 +637,7 @@ along with this program.  If not, see
 		</div>
 		<p>[[ translate('simple.marketingText') ]]</p>
 		<br>
-		<p v-html="translateHtml('simple.piiText')"></p>
+		<p>[[ translate('simple.piiText') ]]</p>
 		<br><strong>[[ translate('simple.thirdPartyTitle') ]]</strong>
 		<p>[[ translate('simple.thirdPartyText') ]]</p>
 		<br><strong>[[ translate('simple.dataTransfersTitle') ]]</strong>
@@ -798,12 +667,12 @@ along with this program.  If not, see
 		</p>
 		<br><strong>[[ translate('simple.optOutTitle') ]]</strong>
 		<div v-if="isMobileApp || isWindowsApp">
-			<p v-html="translateHtml('simple.optOutUninstall')"></p>
+			<p>[[ translate('simple.optOutUninstall') ]]</p>
 		</div>
 		<div v-if="isWebApp">
-			<p v-html="translateHtml('simple.optOutCease')"></p>
+			<p>[[ translate('simple.optOutCease') ]]</p>
 		</div>
-		<p v-html="translateHtml('simple.optOutContact')"></p>
+		<p>[[ translate('simple.optOutContact') ]]</p>
 		<br><strong>[[ translate('simple.retentionTitle') ]]</strong>
 		<p>[[ translate('simple.retentionIntro') ]]</p>
 		<ul>
@@ -812,21 +681,21 @@ along with this program.  If not, see
 			<li>[[ translate('simple.retention.aggregated') ]]</li>
 			<li>[[ translate('simple.retention.legal') ]]</li>
 		</ul>
-		<p v-html="translateHtml('simple.retentionDeletion')"></p>
+		<p>[[ translate('simple.retentionDeletion') ]]</p>
 		<div v-if="hasDataDeletion">
 			<br><strong>[[ translate('simple.dataDeletionTitle') ]]</strong>
-			<p v-html="translateHtml('simple.dataDeletionText')"></p>
+			<p>[[ translate('simple.dataDeletionText') ]]</p>
 			<p>[[ translate('simple.dataDeletionVerify') ]]</p>
 		</div>
 		<br><strong>[[ translate('simple.childrenTitle') ]]</strong>
-		<p v-html="translateHtml('simple.childrenIntro')"></p>
+		<p>[[ translate('simple.childrenIntro') ]]</p>
 		<div v-if="hasThirdPartyServicesSelected">
 			<br>
-			<p v-html="translateHtml('simple.childrenWithServices')"></p>
+			<p>[[ translate('simple.childrenWithServices') ]]</p>
 		</div>
 		<div v-else>
 			<br>
-			<p v-html="translateHtml('simple.childrenWithoutServices')"></p>
+			<p>[[ translate('simple.childrenWithoutServices') ]]</p>
 		</div>
 		<br><strong>[[ translate('simple.securityTitle') ]]</strong>
 		<p>[[ translate('simple.securityText') ]]</p>
@@ -835,16 +704,16 @@ along with this program.  If not, see
 		<br><strong>[[ translate('simple.changesTitle') ]]</strong>
 		<p>[[ translate('simple.changesText') ]]</p>
 		<br>
-		<p v-html="translateHtml('simple.changesPrev')"></p>
+		<p>[[ translate('simple.changesPrev') ]]</p>
 		<br>
-		<p v-html="translateHtml('simple.effectiveDate')"></p>
+		<p>[[ translate('simple.effectiveDate') ]]</p>
 		<br><strong>[[ translate('simple.consentTitle') ]]</strong>
 		<p>[[ translate('simple.consentText') ]]</p>
 		<br><strong>[[ translate('simple.contactTitle') ]]</strong>
-		<p v-html="translateHtml('simple.contactText')"></p>
+		<p>[[ translate('simple.contactText') ]]</p>
 		
 <hr>
-<p><span v-html="translateHtml('modal.attribution.privacy policy')"></span><a
+<p><span>[[ translate('modal.attribution.privacy policy') ]]</span><a
 		href="https://app-privacy-policy-generator.nisrulz.com/" target="_blank" rel="noopener noreferrer">App Privacy
 		Policy Generator
 	</a>
@@ -893,10 +762,11 @@ along with this program.  If not, see
 		</button>
 	</p>
 	<p class="control">
-		<button class="button is-info is-small flycricket-deploy" @click="deployFcSimple()">[[
-			translate('modal.btn.deployFlycricket') ]]
-		</button>
-	</p>
+			<button class="button is-info is-small flycricket-deploy" @click="deployToFlycricket()">[[
+				translate('modal.btn.deployFlycricket') ]]
+			</button>
+		</p>
+	
 </div>
 </footer>
 
@@ -905,7 +775,7 @@ along with this program.  If not, see
 
 
 	
-<div class="modal" id="modal-privacy-no-tracking" role="dialog" aria-modal="true" aria-labelledby="privacy-no-tracking-title" tabindex="-1" v-bind:class="{'is-active': showNoTrackingPrivacyPolicyModal}" v-show="typeOfPolicyInt==2">
+<div class="modal" id="modal-privacy-no-tracking" role="dialog" aria-modal="true" aria-labelledby="privacy-no-tracking-title" tabindex="-1" v-bind:class="{'is-active': showNoTrackingPrivacyPolicyModal}" v-show="isNoTrackingPolicy">
 	<div class="modal-background" @click="toggleNoTrackingPrivacyPolicyModalVisibility"></div>
 	<div class="modal-card">
 		<header class="modal-card-head">
@@ -915,11 +785,11 @@ along with this program.  If not, see
 		
 <section class="modal-card-body modal-box">
 	<div id="privacy_notrack_content" v-show="contentRenderType==1"><strong>[[ translate('noTracking.title') ]]</strong>
-		<p v-html="translateHtml('noTracking.intro')"></p>
+		<p>[[ translate('noTracking.intro') ]]</p>
 		<br><strong>[[ translate('noTracking.infoTitle') ]]</strong>
 		<p>[[ translate('noTracking.infoText') ]]</p>
 		<br><strong>[[ translate('noTracking.locationTitle') ]]</strong>
-		<p v-html="translateHtml('noTracking.locationText')"></p>
+		<p>[[ translate('noTracking.locationText') ]]</p>
 		<br><strong>[[ translate('noTracking.thirdPartyTitle') ]]</strong>
 		<p>[[ translate('noTracking.thirdPartyText') ]]</p>
 		<br><strong>[[ translate('noTracking.optOutTitle') ]]</strong>
@@ -929,30 +799,30 @@ along with this program.  If not, see
 		<div v-if="isWebApp">
 			<p>[[ translate('noTracking.optOutCease') ]]</p>
 		</div>
-		<p v-html="translateHtml('noTracking.optOutContact')"></p>
+		<p>[[ translate('noTracking.optOutContact') ]]</p>
 		<br><strong>[[ translate('noTracking.childrenTitle') ]]</strong>
-		<p v-html="translateHtml('noTracking.childrenText')"></p>
+		<p>[[ translate('noTracking.childrenText') ]]</p>
 		<br><strong>[[ translate('noTracking.securityTitle') ]]</strong>
 		<p>[[ translate('noTracking.securityText') ]]</p>
 		<br><strong>[[ translate('noTracking.breachTitle') ]]</strong>
 		<p>[[ translate('noTracking.breachText') ]]</p>
 		<br>
 		<div v-if="hasDataDeletion"><strong>[[ translate('noTracking.dataDeletionTitle') ]]</strong>
-			<p v-html="translateHtml('noTracking.dataDeletionText')"></p>
+			<p>[[ translate('noTracking.dataDeletionText') ]]</p>
 			<br>
 		</div><strong>[[ translate('noTracking.changesTitle') ]]</strong>
 		<p>[[ translate('noTracking.changesText') ]]</p>
 		<br>
-		<p v-html="translateHtml('noTracking.changesPrev')"></p>
+		<p>[[ translate('noTracking.changesPrev') ]]</p>
 		<br>
-		<p v-html="translateHtml('noTracking.effectiveDate')"></p>
+		<p>[[ translate('noTracking.effectiveDate') ]]</p>
 		<br><strong>[[ translate('noTracking.consentTitle') ]]</strong>
 		<p>[[ translate('noTracking.consentText') ]]</p>
 		<br><strong>[[ translate('noTracking.contactTitle') ]]</strong>
-		<p v-html="translateHtml('noTracking.contactText')"></p>
+		<p>[[ translate('noTracking.contactText') ]]</p>
 		
 <hr>
-<p><span v-html="translateHtml('modal.attribution.privacy policy')"></span><a
+<p><span>[[ translate('modal.attribution.privacy policy') ]]</span><a
 		href="https://app-privacy-policy-generator.nisrulz.com/" target="_blank" rel="noopener noreferrer">App Privacy
 		Policy Generator
 	</a>
@@ -1001,10 +871,11 @@ along with this program.  If not, see
 		</button>
 	</p>
 	<p class="control">
-		<button class="button is-info is-small flycricket-deploy" @click="fc_deploy('privacy_notrack_content')">[[
-			translate('modal.btn.deployFlycricket') ]]
-		</button>
-	</p>
+			<button class="button is-info is-small flycricket-deploy" @click="deployToFlycricket()">[[
+				translate('modal.btn.deployFlycricket') ]]
+			</button>
+		</p>
+	
 </div>
 </footer>
 
@@ -1014,7 +885,7 @@ along with this program.  If not, see
 
 
 	
-<div class="modal" id="modal-privacy-gdpr" role="dialog" aria-modal="true" aria-labelledby="privacy-gdpr-title" tabindex="-1" v-bind:class="{'is-active': showGDPRPrivacyModal}" v-show="typeOfPolicyInt==3">
+<div class="modal" id="modal-privacy-gdpr" role="dialog" aria-modal="true" aria-labelledby="privacy-gdpr-title" tabindex="-1" v-bind:class="{'is-active': showGDPRPrivacyModal}" v-show="isGdprPolicy">
 	<div class="modal-background" @click="toggleGDPRPrivacyModalVisibility"></div>
 	<div class="modal-card">
 		<header class="modal-card-head">
@@ -1024,13 +895,13 @@ along with this program.  If not, see
 		
 <section class="modal-card-body modal-box">
 	<div id="privacy_gdpr_content" v-show="contentRenderType==1"><strong>[[ translate('gdpr.title') ]]</strong>
-		<p v-html="translateHtml('gdpr.intro')"></p>
+		<p>[[ translate('gdpr.intro') ]]</p>
 		<br><strong>[[ translate('gdpr.controllerTitle') ]]</strong>
 		<p>[[ translate('gdpr.controllerText') ]]</p>
 		<ul>
-			<li v-html="translateHtml('gdpr.controllerName')"></li>
+			<li>[[ translate('gdpr.controllerName') ]]</li>
 			<li v-if="businessAddress">[[ translate('gdpr.controllerAddress') ]]</li>
-			<li v-html="translateHtml('gdpr.controllerEmail')"></li>
+			<li>[[ translate('gdpr.controllerEmail') ]]</li>
 		</ul>
 		<p>[[ translate('gdpr.controllerInquiry') ]]</p>
 		<p v-if="euRepresentative">[[ translate('gdpr.euRepresentative') ]]</p>
@@ -1050,9 +921,9 @@ along with this program.  If not, see
 		<br><strong>[[ translate('gdpr.automatedTitle') ]]</strong>
 		<p>[[ translate('gdpr.automatedText') ]]</p>
 		<br><strong>[[ translate('gdpr.autoCollectTitle') ]]</strong>
-		<p v-html="translateHtml('gdpr.autoCollectText')"></p>
+		<p>[[ translate('gdpr.autoCollectText') ]]</p>
 		<br><strong>[[ translate('gdpr.locationTitle') ]]</strong>
-		<p v-if="!isLocationTracked" v-html="translateHtml('gdpr.locationNo')"></p>
+		<p v-if="!isLocationTracked">[[ translate('gdpr.locationNo') ]]</p>
 		<div v-if="isLocationTracked">
 			<p>[[ translate('gdpr.locationYes') ]]</p>
 			<ul>
@@ -1101,12 +972,12 @@ along with this program.  If not, see
 		<p>[[ translate('gdpr.dpaText') ]]</p>
 		<br><strong>[[ translate('gdpr.optOutTitle') ]]</strong>
 		<div v-if="isMobileApp || isWindowsApp">
-			<p v-html="translateHtml('gdpr.optOutUninstall')"></p>
+			<p>[[ translate('gdpr.optOutUninstall') ]]</p>
 		</div>
 		<div v-if="isWebApp">
-			<p v-html="translateHtml('gdpr.optOutCease')"></p>
+			<p>[[ translate('gdpr.optOutCease') ]]</p>
 		</div>
-		<p v-html="translateHtml('gdpr.optOutContact')"></p>
+		<p>[[ translate('gdpr.optOutContact') ]]</p>
 		<br><strong>[[ translate('gdpr.retentionTitle') ]]</strong>
 		<p>[[ translate('gdpr.retentionIntro') ]]</p>
 		<ul>
@@ -1115,21 +986,21 @@ along with this program.  If not, see
 			<li>[[ translate('gdpr.retention.aggregated') ]]</li>
 			<li>[[ translate('gdpr.retention.legal') ]]</li>
 		</ul>
-		<p v-html="translateHtml('gdpr.retentionDeletion')"></p>
+		<p>[[ translate('gdpr.retentionDeletion') ]]</p>
 		<div v-if="hasDataDeletion">
 			<br><strong>[[ translate('gdpr.dataDeletionTitle') ]]</strong>
-			<p v-html="translateHtml('gdpr.dataDeletionText')"></p>
+			<p>[[ translate('gdpr.dataDeletionText') ]]</p>
 			<p>[[ translate('gdpr.dataDeletionVerify') ]]</p>
 		</div>
 		<br><strong>[[ translate('gdpr.childrenTitle') ]]</strong>
-		<p v-html="translateHtml('gdpr.childrenIntro')"></p>
+		<p>[[ translate('gdpr.childrenIntro') ]]</p>
 		<div v-if="hasThirdPartyServicesSelected">
 			<br>
-			<p v-html="translateHtml('gdpr.childrenWithServices')"></p>
+			<p>[[ translate('gdpr.childrenWithServices') ]]</p>
 		</div>
 		<div v-else>
 			<br>
-			<p v-html="translateHtml('gdpr.childrenWithoutServices')"></p>
+			<p>[[ translate('gdpr.childrenWithoutServices') ]]</p>
 		</div>
 		<br><strong>[[ translate('gdpr.securityTitle') ]]</strong>
 		<p>[[ translate('gdpr.securityText') ]]</p>
@@ -1138,9 +1009,9 @@ along with this program.  If not, see
 		<br><strong>[[ translate('gdpr.changesTitle') ]]</strong>
 		<p>[[ translate('gdpr.changesText') ]]</p>
 		<br>
-		<p v-html="translateHtml('gdpr.changesPrev')"></p>
+		<p>[[ translate('gdpr.changesPrev') ]]</p>
 		<br>
-		<p v-html="translateHtml('gdpr.effectiveDate')"></p>
+		<p>[[ translate('gdpr.effectiveDate') ]]</p>
 		<br><strong>[[ translate('gdpr.gdprRightsTitle') ]]</strong>
 		<p>[[ translate('gdpr.gdprRightsIntro') ]]</p>
 		<ul>
@@ -1153,10 +1024,10 @@ along with this program.  If not, see
 			<li>[[ translate('gdpr.gdprRights.withdraw') ]]</li>
 			<li>[[ translate('gdpr.gdprRights.automated') ]]</li>
 		</ul>
-		<p>[[ translate('gdpr.gdprRightsComplaint') ]]<a href="https://edpb.ec.europa.eu/about-edpb/members_en"
+		<p>[[ translate('gdpr.gdprRightsComplaint') ]] <a href="https://edpb.ec.europa.eu/about-edpb/members_en"
 				target="_blank" rel="noopener noreferrer">https://edpb.ec.europa.eu/about-edpb/members_en</a>
 		</p>
-		<p>[[ translate('gdpr.gdprRightsICO') ]]<a href="https://ico.org.uk" target="_blank"
+		<p>[[ translate('gdpr.gdprRightsICO') ]] <a href="https://ico.org.uk" target="_blank"
 				rel="noopener noreferrer">https://ico.org.uk</a>
 		</p>
 		<br><strong>[[ translate('gdpr.ccpaTitle') ]]</strong>
@@ -1169,15 +1040,15 @@ along with this program.  If not, see
 			<li>[[ translate('gdpr.ccpa.limit') ]]</li>
 			<li>[[ translate('gdpr.ccpa.nonDiscrimination') ]]</li>
 		</ul>
-		<p v-html="translateHtml('gdpr.ccpaExercise')"></p>
+		<p>[[ translate('gdpr.ccpaExercise') ]]</p>
 		<br><strong>[[ translate('gdpr.consentTitle') ]]</strong>
 		<p>[[ translate('gdpr.consentText') ]]</p>
 		<br><strong>[[ translate('gdpr.contactTitle') ]]</strong>
-		<p v-html="translateHtml('gdpr.contactText')"></p>
-		<p v-html="translateHtml('gdpr.contactDeletion')"></p>
+		<p>[[ translate('gdpr.contactText') ]]</p>
+		<p>[[ translate('gdpr.contactDeletion') ]]</p>
 		
 <hr>
-<p><span v-html="translateHtml('modal.attribution.privacy policy')"></span><a
+<p><span>[[ translate('modal.attribution.privacy policy') ]]</span><a
 		href="https://app-privacy-policy-generator.nisrulz.com/" target="_blank" rel="noopener noreferrer">App Privacy
 		Policy Generator
 	</a>
@@ -1226,10 +1097,11 @@ along with this program.  If not, see
 		</button>
 	</p>
 	<p class="control">
-		<button class="button is-info is-small flycricket-deploy" @click="fc_deploy('privacy_gdpr_content')">[[
-			translate('modal.btn.deployFlycricket') ]]
-		</button>
-	</p>
+			<button class="button is-info is-small flycricket-deploy" @click="deployToFlycricket()">[[
+				translate('modal.btn.deployFlycricket') ]]
+			</button>
+		</p>
+	
 </div>
 </footer>
 
@@ -1251,12 +1123,12 @@ along with this program.  If not, see
 <section class="modal-card-body modal-box">
 	<div id="tandc_content" v-show="contentRenderType==1"><strong>[[ translate('tnc.title') ]]</strong>
 		<br>
-		<p v-html="translateHtml('tnc.intro')"></p>
+		<p>[[ translate('tnc.intro') ]]</p>
 		<br>
 		<p>[[ translate('tnc.acceptance') ]]</p>
 		<br>
 		<div v-if="!isAppOpenSource()"><strong>[[ translate('tnc.licenseTitle') ]]</strong>
-			<p v-html="translateHtml('tnc.licenseCommercial')"></p>
+			<p>[[ translate('tnc.licenseCommercial') ]]</p>
 		</div>
 		<div v-else><strong>[[ translate('tnc.licenseTitle') ]]</strong>
 			<p>[[ translate('tnc.licenseOpenSource') ]]</p>
@@ -1270,7 +1142,7 @@ along with this program.  If not, see
 		<br>
 		<p>[[ translate('tnc.terminationEffect') ]]</p>
 		<br>
-		<p v-html="translateHtml('tnc.terminationAge')"></p>
+		<p>[[ translate('tnc.terminationAge') ]]</p>
 		<div v-if="!isAppOpenSource()">
 			<br>
 			<p>[[ translate('tnc.terminationNoDeriv') ]]</p>
@@ -1297,11 +1169,11 @@ along with this program.  If not, see
 		<br>
 		<p>[[ translate('tnc.ugc.visibility') ]]</p>
 		<br>
-		<p v-html="translateHtml('tnc.ugc.report')"></p>
+		<p>[[ translate('tnc.ugc.report') ]]</p>
 		<br>
 		<p>[[ translate('tnc.ugc.inApp') ]]</p>
 		<br>
-		<p v-html="translateHtml('tnc.ugc.review')"></p>
+		<p>[[ translate('tnc.ugc.review') ]]</p>
 		<br>
 		<p>[[ translate('tnc.ugc.license') ]]</p>
 		<br>
@@ -1309,9 +1181,9 @@ along with this program.  If not, see
 		<br>
 		<p>[[ translate('tnc.ugc.modification') ]]</p>
 		<br>
-		<p v-html="translateHtml('tnc.dataStorage')"></p>
+		<p>[[ translate('tnc.dataStorage') ]]</p>
 		<div v-if="isPhoneOs">
-			<p v-html="translateHtml('tnc.jailbreak')"></p>
+			<p>[[ translate('tnc.jailbreak') ]]</p>
 		</div>
 		<div v-if="hasThirdPartyServicesSelected">
 			<p>[[ translate('tnc.thirdPartyTitle') ]]</p>
@@ -1367,7 +1239,7 @@ along with this program.  If not, see
 		<br>
 		<p>[[ translate('tnc.dsaIntro') ]]</p>
 		<br>
-		<p v-html="translateHtml('tnc.dsaPointOfContact')"></p>
+		<p>[[ translate('tnc.dsaPointOfContact') ]]</p>
 		<br>
 		<p v-if="euRepresentative"><strong>[[ translate('tnc.dsaEuRep') ]]</strong>
 		</p>
@@ -1378,7 +1250,7 @@ along with this program.  If not, see
 		<br>
 		<p>[[ translate('tnc.dsaDispute') ]]</p>
 		<br>
-		<p v-html="translateHtml('tnc.dsaTransparency')"></p>
+		<p>[[ translate('tnc.dsaTransparency') ]]</p>
 		<br>
 		<p>[[ translate('tnc.dsaNote') ]]</p>
 		<br><strong>[[ translate('tnc.severabilityTitle') ]]</strong>
@@ -1388,14 +1260,14 @@ along with this program.  If not, see
 		<br><strong>[[ translate('tnc.changesTitle') ]]</strong>
 		<p>[[ translate('tnc.changesText') ]]</p>
 		<br>
-		<p v-html="translateHtml('tnc.changesPrev')"></p>
+		<p>[[ translate('tnc.changesPrev') ]]</p>
 		<br>
-		<p v-html="translateHtml('tnc.effectiveDate')"></p>
+		<p>[[ translate('tnc.effectiveDate') ]]</p>
 		<br><strong>[[ translate('tnc.contactTitle') ]]</strong>
-		<p v-html="translateHtml('tnc.contactText')"></p>
+		<p>[[ translate('tnc.contactText') ]]</p>
 		
 <hr>
-<p><span v-html="translateHtml('modal.attribution.Terms &amp; Conditions')"></span><a
+<p><span>[[ translate('modal.attribution.Terms & Conditions') ]]</span><a
 		href="https://app-privacy-policy-generator.nisrulz.com/" target="_blank" rel="noopener noreferrer">App Privacy
 		Policy Generator
 	</a>
@@ -1444,10 +1316,11 @@ along with this program.  If not, see
 		</button>
 	</p>
 	<p class="control">
-		<button class="button is-info is-small flycricket-deploy" @click="deployFcSimple()">[[
-			translate('modal.btn.deployFlycricket') ]]
-		</button>
-	</p>
+			<button class="button is-info is-small flycricket-deploy" @click="deployToFlycricket()">[[
+				translate('modal.btn.deployFlycricket') ]]
+			</button>
+		</p>
+	
 </div>
 </footer>
 
@@ -1470,9 +1343,6 @@ along with this program.  If not, see
 			<p>[[ translate('disclaimer.text4') ]]</p>
 			<p>[[ translate('disclaimer.text5') ]]</p>
 		</section>
-		<footer class="modal-card-foot"><button class="button is-info" aria-label="close"
-				@click="toggleDisclaimerModalVisibility">[[ translate('modal.btn.ok') ]]</button>
-		</footer>
 	</div>
 </div>
 
@@ -1497,15 +1367,44 @@ along with this program.  If not, see
 			<br><strong>[[ translate('faq.q6') ]]</strong>
 			<p>[[ translate('faq.a6') ]]</p>
 		</section>
-		<footer class="modal-card-foot"><button class="button is-info" aria-label="close"
-				@click="toggleFaqModalVisibility">[[ translate('modal.btn.ok') ]]</button>
-		</footer>
+	</div>
+</div>
+
+
+<div class="modal" id="modal-settings" role="dialog" aria-modal="true" aria-labelledby="settings-title" tabindex="-1" v-bind:class="{ 'is-active': showSettingsModal }">
+	<div class="modal-background" @click="toggleSettingsModalVisibility"></div>
+	<div class="modal-card">
+		<header class="modal-card-head">
+			<p class="modal-card-title no-select" id="settings-title">[[ translate('misc.settings') ]]</p>
+			<button class="delete" aria-label="close" @click="toggleSettingsModalVisibility"></button>
+		</header>
+		<section class="modal-card-body">
+			
+				<div class="settings-row">
+					<span class="settings-row-label">[[ translate('misc.theme') ]]</span>
+					<button type="button" class="theme-toggle" :aria-label="translate('misc.themeToggle')"
+						:title="translate('misc.themeToggle')" @click="toggleTheme()">
+						<span class="theme-icon theme-icon-moon" aria-hidden="true"></span>
+<span class="theme-icon theme-icon-sun" aria-hidden="true"></span>
+					</button>
+				</div>
+			
+			<div class="settings-row">
+				<span class="settings-row-label">[[ translate('misc.accentLabel') ]]</span>
+				<div class="settings-accents" role="group" :aria-label="translate('misc.accentLabel')">
+					<button v-for="a in accentOptions" :key="a.id" type="button" class="accent-dot"
+						:class="'is-' + a.id" :aria-label="translate(a.key)" :title="translate(a.key)"
+						:aria-pressed="currentAccent === a.id" @click="setAccent(a.id)"></button>
+				</div>
+			</div>
+		</section>
 	</div>
 </div>
 
 
 	
-<form id="fc-form" action="https://app.flycricket.com/import/privacy" method="post" target="_blank">
+<form id="fc-form" action="https://app.flycricket.com/import/privacy" method="post" target="_blank"
+	rel="noopener noreferrer">
 	<input type="hidden" name="fc-referrer" value="nishant">
 	<input id="fc-terms" type="hidden" name="fc-terms">
 	<input id="fc-body" type="hidden" name="fc-privacy">
@@ -1516,19 +1415,21 @@ along with this program.  If not, see
 <div class="export-status" role="status" aria-live="polite"
 	:class="{ 'is-visible': exportStatus }">[[ exportStatus ]]</div>
 </main>
+		<div class="boot-spinner" aria-hidden="true">
+			<span class="boot-spinner-ring"></span>
+		</div>
 		
-<script src="/js/vendor/vue.global.prod.js?v=fc75657124c97f32"></script>
+<div class="mobile-screen">
+	<img class="mobile-screen-image" src="/images/app_graphics/girl_img_with_logo.webp" data-theme-logo="true"
+		loading="lazy" decoding="async" alt="App Privacy Policy Generator">
+	<p class="mobile-screen-kicker">Quick note</p>
+	<h1 class="mobile-screen-headline">This app works best on a desktop or tablet.</h1>
+	<p class="mobile-screen-body">Open it on a desktop, or turn your tablet to landscape.</p>
+</div>
 
-<script src="/js/locale.min.js?v=b05c78ac46318411"></script>
-
-<script src="/js/locales.min.js?v=01bd114a2f401120"></script>
-<script src="/js/thirdpartyservices.min.js?v=d547723801354d67"></script>
-<script src="/js/utils.min.js?v=ed1179c870eb9917"></script>
-<script src="/js/main.min.js?v=83f849b7483df37d"></script>
-
-<script src="/js/flycricket.min.js?v=3e7baa13feda5bf4"></script>
-
-<script src="/js/swRegister.min.js?v=2e11008305d867dd"></script>
+		
+<script src="/js/boot.min.js?v=a2032d615f54c12b" data-app-scripts="/js/vendor/vue.global.prod.js?v=fc75657124c97f32,/js/locale.min.js?v=286926e9540be299,/js/locales.min.js?v=01bd114a2f401120,/js/thirdpartyservices.min.js?v=b19d8998970841ac,/js/utils.min.js?v=14e9b4b317c36f02,/js/a11y.min.js?v=ec5e69117c07c462,/js/main.min.js?v=b9a3cefa89284852,/js/flycricket.min.js?v=154084d8140b6f07"></script>
+<script src="/js/swRegister.min.js?v=e0f13e3d0fe28476"></script>
 
 	</body>
 

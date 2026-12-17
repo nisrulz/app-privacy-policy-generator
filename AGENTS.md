@@ -25,6 +25,8 @@ Read a linked file only when the task touches that area.
 | Deploy, release, changelog files | `repo-rules/deployment.md` |
 | Changelog structure | `repo-rules/changelog-template.md` |
 | PR scope and tracked generated files | `repo-rules/contributing.md` |
+| Security, CSP, headers, caching, sanitizer | `docs/security.md` |
+| Locale guide and translation rules | `docs/localization.md` |
 
 ## Always apply
 
@@ -34,6 +36,7 @@ Read a linked file only when the task touches that area.
 - Build output in `public/` is tracked. Commit it with the source change.
 - `public/sw.js`, `public/site.webmanifest`, `public/404.html`, `public/robots.txt`, `public/humans.txt`, and `public/logo.svg` are source files. Edit them directly.
 - Bug fixes only for PRs. Discuss features in an issue first.
+- When asked for web app screenshots, use `node tools/screenshots/capture.cjs`. It writes the images to `img/screenshots/`.
 
 ## Skills
 

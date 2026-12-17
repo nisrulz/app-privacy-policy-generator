@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import { gotoApp } from './helpers';
+import { gotoApp, openSettings } from './helpers';
 
 test.describe('translate() function behavior', () => {
   test('translate substitutes {{param}} placeholders with provided params', async ({ page }) => {
@@ -57,7 +57,8 @@ test.describe('_updateThemeLogo() behavior', () => {
     const lightSrc = await logo.getAttribute('src');
 
     // Toggle to dark
-    await page.locator('button.theme-toggle').click();
+    await openSettings(page);
+    await page.locator('#modal-settings button.theme-toggle').click();
     await page.waitForTimeout(300);
 
     const darkSrc = await logo.getAttribute('src');

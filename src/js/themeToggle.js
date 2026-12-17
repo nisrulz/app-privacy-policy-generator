@@ -1,42 +1,90 @@
 window.themeToggle = (function () {
+  var THEMES = { light: true, dark: true };
+  var ACCENTS = { blue: true, violet: true, teal: true };
+
+  function normalizeTheme(name) {
+    return THEMES[name] ? name : null;
+  }
+
+  function normalizeAccent(name) {
+    return ACCENTS[name] ? name : "blue";
+  }
+
+  function readStorage(key) {
+    try {
+      return localStorage.getItem(key);
+    } catch (_) {
+      return null;
+    }
+  }
+
+  function writeStorage(key, value) {
+    try {
+      localStorage.setItem(key, value);
+    } catch (_) {}
+  }
+
   function isDark() {
-    return document.documentElement.getAttribute('data-theme') === 'dark';
+    return document.documentElement.getAttribute("data-theme") === "dark";
+  }
+
+  function preferredTheme() {
+    return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  }
+
+  function applyTheme(name) {
+    document.documentElement.setAttribute("data-theme", normalizeTheme(name) || preferredTheme());
   }
 
   function updateLogos() {
-    var theme = document.documentElement.getAttribute('data-theme');
-    document.querySelectorAll('img[data-theme-logo]').forEach(function (img) {
-      if (!img.getAttribute('data-light-src')) {
-        img.setAttribute('data-light-src', img.src);
-        img.setAttribute('data-dark-src', img.src.replace(/(\.\w+)$/, '_dark$1'));
+    var theme = document.documentElement.getAttribute("data-theme");
+    document.querySelectorAll("img[data-theme-logo]").forEach(function (img) {
+      if (!img.getAttribute("data-light-src")) {
+        var lightSrc = img.getAttribute("src") || "";
+        img.setAttribute("data-light-src", lightSrc);
+        img.setAttribute("data-dark-src", lightSrc.replace(/(\.\w+)$/, "_dark$1"));
       }
-      img.src = theme === 'dark' ? img.getAttribute('data-dark-src') : img.getAttribute('data-light-src');
-    });
-  }
-
-  function updateGlyphs() {
-    var glyph = isDark() ? '\u2600\uFE0F' : '\uD83C\uDF19';
-    document.querySelectorAll('.theme-toggle').forEach(function (el) {
-      el.textContent = glyph;
+      img.setAttribute(
+        "src",
+        theme === "dark" ? img.getAttribute("data-dark-src") : img.getAttribute("data-light-src")
+      );
     });
   }
 
   function toggle() {
-    var html = document.documentElement;
-    var next = isDark() ? 'light' : 'dark';
-    html.setAttribute('data-theme', next);
-    localStorage.setItem('theme', next);
+    var next = isDark() ? "light" : "dark";
+    applyTheme(next);
+    writeStorage("theme", next);
     updateLogos();
-    updateGlyphs();
   }
 
   function init() {
-    var theme = localStorage.getItem('theme');
-    if (!theme) theme = window.matchMedia('(prefers-color-scheme:dark)').matches ? 'dark' : 'light';
-    document.documentElement.setAttribute('data-theme', theme);
+    applyTheme(readStorage("theme") || preferredTheme());
+  }
+
+  function applyAccent(name) {
+    document.documentElement.setAttribute("data-accent", normalizeAccent(name));
+  }
+
+  function setAccent(name) {
+    var accent = normalizeAccent(name);
+    applyAccent(accent);
+    writeStorage("accent", accent);
+  }
+
+  function initAccent() {
+    var name = readStorage("accent");
+    if (name) applyAccent(name);
   }
 
   init();
+  initAccent();
 
-  return { init: init, toggle: toggle, updateLogos: updateLogos, updateGlyphs: updateGlyphs };
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", updateLogos);
+  } else {
+    updateLogos();
+  }
+
+  return { init: init, toggle: toggle, updateLogos: updateLogos, setAccent: setAccent };
 })();

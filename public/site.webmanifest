@@ -7,8 +7,8 @@
     "scope": "/",
     "display": "standalone",
     "display_override": ["standalone", "minimal-ui"],
-    "theme_color": "#485fc7",
-    "background_color": "#ffffff",
+    "theme_color": "#2563eb",
+    "background_color": "#f4f5fa",
     "categories": ["productivity", "development"],
     "launch_handler": {
         "client_mode": "auto"

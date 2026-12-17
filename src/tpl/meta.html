@@ -2,10 +2,11 @@
 <meta charset="UTF-8">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="google" content="notranslate">
 <meta name="mobile-web-app-capable" content="yes">
-<link rel="canonical" href="{{ .Meta.CanonicalURL }}">
-{{ range .Alternates }}<link rel="alternate" hreflang="{{ .Lang }}" href="{{ .URL }}">
-{{ end }}<link rel="alternate" hreflang="x-default" href="{{ .DefaultURL }}">
+<link rel="canonical" href="{{ escape .Meta.CanonicalURL }}">
+{{ range .Alternates }}<link rel="alternate" hreflang="{{ escape .Lang }}" href="{{ escape .URL }}">
+{{ end }}<link rel="alternate" hreflang="x-default" href="{{ escape .DefaultURL }}">
 {{ end }}
 
 {{ define "metaAppDescription" }}
@@ -20,8 +21,8 @@
 
 {{ define "metaWebappSupport" }}
 <link rel="manifest" href="/site.webmanifest">
-<meta name="theme-color" content="#485fc7">
-<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#1a1a2e">
+<meta name="theme-color" content="#f4f5fa">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0e1017">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 {{ end }}
@@ -38,8 +39,8 @@
 
 {{ define "metaLinkPreview" }}
 <meta property="og:logo" content="/android-chrome-512x512.png">
-<meta property="og:url" content="{{ .Meta.CanonicalURL }}">
-<meta property="og:locale" content="{{ .Meta.OGLocale }}">
+<meta property="og:url" content="{{ escape .Meta.CanonicalURL }}">
+<meta property="og:locale" content="{{ escape .Meta.OGLocale }}">
 <meta property="og:type" content="website">
 <meta property="og:title" content="{{ escape .Meta.OGTitle }}">
 <meta property="og:description" content="{{ escape .Meta.OGDescription }}">
@@ -50,7 +51,7 @@
 <meta property="og:image:height" content="686">
 <meta name="twitter:card" content="summary_large_image">
 <meta property="twitter:domain" content="app-privacy-policy-generator.nisrulz.com">
-<meta property="twitter:url" content="{{ .Meta.CanonicalURL }}">
+<meta property="twitter:url" content="{{ escape .Meta.CanonicalURL }}">
 <meta name="twitter:title" content="{{ escape .Meta.TwitterTitle }}">
 <meta name="twitter:description" content="{{ escape .Meta.TwitterDescription }}">
 <meta name="twitter:image" content="https://app-privacy-policy-generator.nisrulz.com/images/link_preview.jpg">
