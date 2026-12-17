@@ -31,7 +31,7 @@
 							translate('wizard.step3.effectiveDate') ]]
 						</label>
 						<div class="control">
-							<input class="input is-primary" id="effectiveFromDate"
+							<input class="input" id="effectiveFromDate"
 								v-bind:class="{ 'is-danger': isEffectiveDateInvalid }"
 								:aria-invalid="isEffectiveDateInvalid" aria-describedby="effectiveFromDate-error"
 								v-model="effectiveFromDate" required="" type="date">

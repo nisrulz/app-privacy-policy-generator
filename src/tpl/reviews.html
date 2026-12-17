@@ -19,10 +19,10 @@
 			<header class="topbar">
 				{{ template "brandLogo" dict "href" "/" }}
 				<nav class="topbar-tools">
-					<a href="/">Back to Web App</a>
-					<a href="https://ko-fi.com/A443EQ6" target="_blank" rel="noopener noreferrer">Buy Me a Coffee</a>
+					<a href="/">Back to app</a>
+					<a href="https://ko-fi.com/A443EQ6" target="_blank" rel="noopener noreferrer">Buy me a coffee</a>
 					<a href="https://github.com/nisrulz/app-privacy-policy-generator/issues/65" target="_blank"
-						rel="noopener noreferrer">Add a comment</a>
+						rel="noopener noreferrer">Write a review</a>
 					<button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
 						{{ template "themeToggleIcons" }}
 					</button>
@@ -36,7 +36,7 @@
 						<circle cx="11" cy="11" r="8" />
 						<line x1="21" y1="21" x2="16.65" y2="16.65" />
 					</svg>
-					<input type="text" id="searchInput" class="search-input" placeholder="Search reviews...">
+					<input type="text" id="searchInput" class="search-input" placeholder="Search">
 					<button id="clearBtn" class="clear-btn" aria-label="Clear search">&times;</button>
 				</div>
 				<div class="result-count" id="resultCount">Loading reviews...</div>
@@ -75,15 +75,14 @@
 		<div class="welcome-modal" id="welcomeModal" hidden>
 			<div class="welcome-modal-backdrop" data-welcome-close></div>
 			<div class="welcome-modal-card" role="dialog" aria-modal="true" aria-labelledby="welcomeTitle">
-				<img class="welcome-modal-image" src="./downloaded_images/banner.jpg" alt="Banner Image" loading="lazy">
-				<h2 class="welcome-modal-title" id="welcomeTitle">Welcome to our virtual Guest Book!</h2>
-				<p class="welcome-modal-text">Feel free to leave some kind words about App Privacy Policy Generator,
-					share your success stories, or even brag about the big names using our app.
+				<h2 class="welcome-modal-title" id="welcomeTitle">Guest book</h2>
+				<p class="welcome-modal-text">Read what developers say about App Privacy Policy Generator, or add your
+					own review on GitHub.
 				</p>
 				<div class="welcome-modal-actions">
 					<a class="welcome-modal-cta" href="https://github.com/nisrulz/app-privacy-policy-generator/issues/65"
-						target="_blank" rel="noopener noreferrer" data-welcome-close>Click here to comment</a>
-					<button type="button" class="welcome-modal-browse" data-welcome-close>Browse the Guestbook</button>
+						target="_blank" rel="noopener noreferrer" data-welcome-close>Write a review</a>
+					<button type="button" class="welcome-modal-browse" data-welcome-close>Browse reviews</button>
 				</div>
 			</div>
 		</div>

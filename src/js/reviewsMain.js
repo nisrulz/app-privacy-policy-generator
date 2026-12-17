@@ -9,15 +9,15 @@
     "BLOCKQUOTE", "CODE", "PRE", "IMG", "H1", "H2", "H3", "H4",
   ]);
   var SAFE_IMAGE_EXTENSIONS = /\.(?:gif|jpe?g|png|webp)$/i;
-  var REACTION_ICONS = {
-    heart: "\u2764\uFE0F",
-    thumbs_up: "\uD83D\uDC4D",
-    thumbs_down: "\uD83D\uDC4E",
-    laugh: "\uD83D\uDE04",
-    hooray: "\uD83C\uDF89",
-    confused: "\uD83D\uDE15",
-    rocket: "\uD83D\uDE80",
-    eyes: "\uD83D\uDC40",
+  var REACTION_LABELS = {
+    heart: "Heart",
+    thumbs_up: "Helpful",
+    thumbs_down: "Not helpful",
+    laugh: "Funny",
+    hooray: "Hooray",
+    confused: "Confused",
+    rocket: "Rocket",
+    eyes: "Eyes",
   };
   var AVATAR_COLORS = [
     { bg: "#1d4ed8", fg: "#ffffff" },
@@ -160,10 +160,10 @@
     chips.className = "review-reactions";
     Object.keys(reactions).forEach(function (key) {
       var count = reactions[key];
-      if (typeof count === "number" && count > 0 && REACTION_ICONS[key]) {
+      if (typeof count === "number" && count > 0 && REACTION_LABELS[key]) {
         var chip = document.createElement("span");
         chip.className = "reaction-chip";
-        chip.textContent = REACTION_ICONS[key] + " " + count;
+        chip.textContent = REACTION_LABELS[key] + " " + count;
         chips.appendChild(chip);
       }
     });

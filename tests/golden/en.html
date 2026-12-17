@@ -86,8 +86,8 @@ along with this program.  If not, see
 <link rel="stylesheet" href="/css/vendor/bulma.min.css?v=3c1331086b9d37af">
 <link rel="preload" as="image" href="/images/app_graphics/girl_img.png" media="(min-width: 1024px)" fetchpriority="high">
 <link rel="preload" as="script" href="/js/vendor/vue.global.prod.js?v=fc75657124c97f32" media="(min-width: 1024px)">
-<link rel="preload" as="script" href="/js/main.min.js?v=97e767acab5b4a4a" media="(min-width: 1024px)">
-<link rel="stylesheet" href="/css/style.min.css?v=a7c33471ce6f4cb1">
+<link rel="preload" as="script" href="/js/main.min.js?v=820c2e6689bfd3a3" media="(min-width: 1024px)">
+<link rel="stylesheet" href="/css/style.min.css?v=f56f3b3867016399">
 
 
 	</head>
@@ -273,7 +273,7 @@ along with this program.  If not, see
 							translate('wizard.step3.effectiveDate') ]]
 						</label>
 						<div class="control">
-							<input class="input is-primary" id="effectiveFromDate"
+							<input class="input" id="effectiveFromDate"
 								v-bind:class="{ 'is-danger': isEffectiveDateInvalid }"
 								:aria-invalid="isEffectiveDateInvalid" aria-describedby="effectiveFromDate-error"
 								v-model="effectiveFromDate" required="" type="date">
@@ -509,7 +509,7 @@ along with this program.  If not, see
 		<div class="wizard-scroll wizard-scroll--fixed">
 			<h2 class="wizard-title">[[ translate('wizard.step8.title') ]]</h2>
 			<div class="thirdparty-section">
-				<p class="wizard-subtitle wizard-heading-help"><b>[[ translate('wizard.step8.includeLinks') ]]</b></p>
+				<p class="wizard-subtitle wizard-heading-help">[[ translate('wizard.step8.includeLinks') ]]</p>
 				<input id="thirdPartySearch" class="input" v-model.trim="thirdPartySearch" type="search"
 					:placeholder="translate('wizard.step8.searchPlaceholder')"
 					:aria-label="translate('wizard.step8.searchPlaceholder')">
@@ -545,26 +545,22 @@ along with this program.  If not, see
 			<p class="wizard-subtitle wizard-heading-help">[[ translate('wizard.step9.chooseDoc') ]]</p>
 			<div class="wizard-doc-cards">
 				<button type="button" class="wizard-doc-card" v-if="isSimplePolicy" @click="togglePrivacyModalVisibility">
-					<span class="wizard-doc-icon" aria-hidden="true"></span>
 					<span class="wizard-doc-title">[[ translate('wizard.step9.privacyPolicy') ]]</span>
 					<span class="wizard-doc-desc">[[ translate('wizard.step9.docDesc') ]]</span>
 				</button>
 				<button type="button" class="wizard-doc-card" v-if="isNoTrackingPolicy"
 						@click="toggleNoTrackingPrivacyPolicyModalVisibility">
-						<span class="wizard-doc-icon" aria-hidden="true"></span>
 						<span class="wizard-doc-title">[[ translate('wizard.step9.privacyPolicy') ]]</span>
 						<span class="wizard-doc-desc">[[ translate('wizard.step9.docDesc') ]]</span>
 					</button>
 				
 				<button type="button" class="wizard-doc-card" v-if="isGdprPolicy"
 						@click="toggleGDPRPrivacyModalVisibility">
-						<span class="wizard-doc-icon" aria-hidden="true"></span>
 						<span class="wizard-doc-title">[[ translate('wizard.step9.privacyPolicy') ]]</span>
 						<span class="wizard-doc-desc">[[ translate('wizard.step9.docDesc') ]]</span>
 					</button>
 				
 				<button type="button" class="wizard-doc-card" @click="toggleTermsModalVisibility">
-					<span class="wizard-doc-icon" aria-hidden="true"></span>
 					<span class="wizard-doc-title">[[ translate('wizard.step9.termsConditions') ]]</span>
 					<span class="wizard-doc-desc">[[ translate('wizard.step9.docDesc') ]]</span>
 				</button>
@@ -1426,13 +1422,13 @@ along with this program.  If not, see
 <div class="mobile-screen">
 	<img class="mobile-screen-image" src="/images/app_graphics/girl_img_with_logo.webp" data-theme-logo="true"
 		loading="lazy" decoding="async" alt="App Privacy Policy Generator">
-	<p class="mobile-screen-kicker">Larger screen needed</p>
-	<h1 class="mobile-screen-headline">Open this web app on a larger screen for the best experience.</h1>
-	<p class="mobile-screen-body">Your screen is too small for this web app. Switch to a desktop, or use a tablet in landscape, and you are good to go.</p>
+	<p class="mobile-screen-kicker">Screen size</p>
+	<h1 class="mobile-screen-headline">Open this web app on a larger screen.</h1>
+	<p class="mobile-screen-body">Use a desktop or a tablet in landscape.</p>
 </div>
 
 		
-<script src="/js/boot.min.js?v=a2032d615f54c12b" data-app-scripts="/js/vendor/vue.global.prod.js?v=fc75657124c97f32,/js/locale.min.js?v=6ceb46f6e102c2fe,/js/locales.min.js?v=01bd114a2f401120,/js/thirdpartyservices.min.js?v=b19d8998970841ac,/js/utils.min.js?v=14e9b4b317c36f02,/js/a11y.min.js?v=ec5e69117c07c462,/js/main.min.js?v=97e767acab5b4a4a,/js/flycricket.min.js?v=c93c04816d448420"></script>
+<script src="/js/boot.min.js?v=a2032d615f54c12b" data-app-scripts="/js/vendor/vue.global.prod.js?v=fc75657124c97f32,/js/locale.min.js?v=46d3c2610752a40b,/js/locales.min.js?v=01bd114a2f401120,/js/thirdpartyservices.min.js?v=b19d8998970841ac,/js/utils.min.js?v=14e9b4b317c36f02,/js/a11y.min.js?v=ec5e69117c07c462,/js/main.min.js?v=820c2e6689bfd3a3,/js/flycricket.min.js?v=c93c04816d448420"></script>
 <script src="/js/swRegister.min.js?v=e0f13e3d0fe28476"></script>
 
 	</body>

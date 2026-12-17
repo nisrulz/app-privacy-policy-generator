@@ -50,7 +50,7 @@ test.describe('Form Validation', () => {
 
     await appNameInput.fill('Test App');
     await page.locator('#appContact').fill('test@example.com');
-    await expect(page.getByText('Application Name is required.')).toBeHidden();
+    await expect(page.getByText('App name is required.')).toBeHidden();
     await expect(page.getByText('Email address is required.')).toBeHidden();
     await expect(page.getByText('Enter a valid email address.')).toBeHidden();
   });
