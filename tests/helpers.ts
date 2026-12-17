@@ -27,9 +27,19 @@ export async function navigateToStep2(page: Page) {
   await expectStep(page, 2);
 }
 
-export async function fillStep2(page: Page) {
-  await page.locator('#appName').fill('Test App');
-  await page.locator('#appContact').fill('test@example.com');
+export async function fillStep2(
+  page: Page,
+  appName = 'Test App',
+  appContact = 'test@example.com'
+) {
+  await page.locator('#appName').fill(appName);
+  await page.locator('#appContact').fill(appContact);
+}
+
+export async function startNoTrackingFlow(page: Page) {
+  await navigateToStep2(page);
+  await fillStep2(page);
+  await page.locator('input[type="radio"][value="2"]').check();
 }
 
 export async function navigateToStep4(page: Page) {
@@ -74,9 +84,7 @@ export async function completeWizard(page: Page) {
 }
 
 export async function completeWizardNoTracking(page: Page) {
-  await navigateToStep2(page);
-  await fillStep2(page);
-  await page.locator('input[type="radio"][value="2"]').check();
+  await startNoTrackingFlow(page);
   await clickNext(page);
   await expectStep(page, 3);
   await clickNext(page);
@@ -101,11 +109,8 @@ export async function completeWizardCompany(page: Page) {
 }
 
 export async function completeWizardGDPR(page: Page, opts?: { businessAddress?: string; euRepresentative?: string }) {
-  await gotoApp(page);
-  await clickStart(page);
-  await expectStep(page, 2);
-  await page.locator('#appName').fill('GDPR App');
-  await page.locator('#appContact').fill('gdpr@example.com');
+  await navigateToStep2(page);
+  await fillStep2(page, 'GDPR App', 'gdpr@example.com');
   await page.locator('input[type="radio"][value="3"]').check();
   if (opts?.euRepresentative) {
     await page.locator('#euRepresentative').fill(opts.euRepresentative);

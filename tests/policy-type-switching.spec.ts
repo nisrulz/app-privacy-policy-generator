@@ -1,12 +1,16 @@
-import { test, expect } from '@playwright/test';
+import { test, expect, type Page } from '@playwright/test';
 import { clickNext, clickSideStep, completeWizard, expectStep } from './helpers';
+
+async function openPrivacyPolicy(page: Page) {
+  await page.locator('button.wizard-doc-card').filter({ hasText: 'Privacy Policy' }).click();
+  await expect(page.locator('.modal.is-active')).toBeVisible();
+}
 
 test.describe('Policy type switching mid-wizard', () => {
   test('switching from Simple to GDPR changes which modal appears at step 9', async ({ page }) => {
     await completeWizard(page);
 
-    await page.locator('button.wizard-doc-card').filter({ hasText: 'Privacy Policy' }).click();
-    await expect(page.locator('.modal.is-active')).toBeVisible();
+    await openPrivacyPolicy(page);
     await expect(page.locator('#privacy_simple_content')).toBeVisible();
 
     await page.locator('.modal.is-active button.delete[aria-label="close"]').click();
@@ -32,8 +36,7 @@ test.describe('Policy type switching mid-wizard', () => {
     await clickNext(page);
     await expectStep(page, 9);
 
-    await page.locator('button.wizard-doc-card').filter({ hasText: 'Privacy Policy' }).click();
-    await expect(page.locator('.modal.is-active')).toBeVisible();
+    await openPrivacyPolicy(page);
     await expect(page.locator('#privacy_gdpr_content')).toBeVisible();
   });
 
@@ -55,8 +58,7 @@ test.describe('Policy type switching mid-wizard', () => {
     await clickNext(page);
     await expectStep(page, 9);
 
-    await page.locator('button.wizard-doc-card').filter({ hasText: 'Privacy Policy' }).click();
-    await expect(page.locator('.modal.is-active')).toBeVisible();
+    await openPrivacyPolicy(page);
     await expect(page.locator('#privacy_notrack_content')).toBeVisible();
   });
 });
