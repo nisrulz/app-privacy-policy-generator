@@ -43,11 +43,11 @@ Fill out the wizard, select the data your app collects, and generate a privacy p
 | ----- | ------ | --------- | ------- |
 | <img src="img/screenshots/tablet-landscape/start.png" alt="Start page on tablet landscape" width="180"> | <img src="img/screenshots/tablet-landscape/step-2.png" alt="Step 2 on tablet landscape" width="180"> | <img src="img/screenshots/tablet-landscape/step-9.png" alt="Last step on tablet landscape" width="180"> | <img src="img/screenshots/tablet-landscape/reviews.png" alt="Reviews page on tablet landscape" width="180"> |
 
-### Mobile screen
+### Mobile screen (gated)
 
 | Start | Step 2 | Last step | Reviews |
 | ----- | ------ | --------- | ------- |
-| <img src="img/screenshots/mobile-screen/start.png" alt="Start page on mobile screen" width="110"> | <img src="img/screenshots/mobile-screen/step-2.png" alt="Step 2 on mobile screen" width="110"> | <img src="img/screenshots/mobile-screen/step-9.png" alt="Last step on mobile screen" width="110"> | <img src="img/screenshots/mobile-screen/reviews.png" alt="Reviews page on mobile screen" width="110"> |
+| <img src="img/screenshots/mobile-screen/start.png" alt="Start page on mobile screen (gated)" width="110"> | <img src="img/screenshots/mobile-screen/step-2.png" alt="Step 2 on mobile screen (gated)" width="110"> | <img src="img/screenshots/mobile-screen/step-9.png" alt="Last step on mobile screen (gated)" width="110"> | <img src="img/screenshots/mobile-screen/reviews.png" alt="Reviews page on mobile screen (gated)" width="110"> |
 
 ## Quick Start
 
