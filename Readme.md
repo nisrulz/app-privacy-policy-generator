@@ -29,6 +29,26 @@
 
 Fill out the wizard, select the data your app collects, and generate a privacy policy or Terms & Conditions. Choose Simple, No Tracking, or GDPR. The text adapts to mobile, web, or combined platforms. You can also set the age of consent, AI disclosure, location tracking, and PII fields. Export the result as a preview, HTML, or Markdown file, then copy or download it. The app also works offline as a PWA.
 
+## Screenshots
+
+### Desktop
+
+| Start | Step 2 | Last step | Reviews |
+| ----- | ------ | --------- | ------- |
+| <img src="img/screenshots/desktop/start.png" alt="Start page on desktop" width="200"> | <img src="img/screenshots/desktop/step-2.png" alt="Step 2 on desktop" width="200"> | <img src="img/screenshots/desktop/step-9.png" alt="Last step on desktop" width="200"> | <img src="img/screenshots/desktop/reviews.png" alt="Reviews page on desktop" width="200"> |
+
+### Tablet landscape
+
+| Start | Step 2 | Last step | Reviews |
+| ----- | ------ | --------- | ------- |
+| <img src="img/screenshots/tablet-landscape/start.png" alt="Start page on tablet landscape" width="180"> | <img src="img/screenshots/tablet-landscape/step-2.png" alt="Step 2 on tablet landscape" width="180"> | <img src="img/screenshots/tablet-landscape/step-9.png" alt="Last step on tablet landscape" width="180"> | <img src="img/screenshots/tablet-landscape/reviews.png" alt="Reviews page on tablet landscape" width="180"> |
+
+### Mobile screen
+
+| Start | Step 2 | Last step | Reviews |
+| ----- | ------ | --------- | ------- |
+| <img src="img/screenshots/mobile-screen/start.png" alt="Start page on mobile screen" width="110"> | <img src="img/screenshots/mobile-screen/step-2.png" alt="Step 2 on mobile screen" width="110"> | <img src="img/screenshots/mobile-screen/step-9.png" alt="Last step on mobile screen" width="110"> | <img src="img/screenshots/mobile-screen/reviews.png" alt="Reviews page on mobile screen" width="110"> |
+
 ## Quick Start
 
 ```sh
