@@ -1,5 +1,5 @@
 import { test, expect, type Page } from '@playwright/test';
-import { clickNext, clickSideStep, completeWizard, expectStep } from './helpers';
+import { clickNext, clickSideStep, completeWizard, completeWizardNoTracking, expectStep } from './helpers';
 
 async function openPrivacyPolicy(page: Page) {
   await page.locator('button.wizard-doc-card').filter({ hasText: 'Privacy Policy' }).click();
@@ -60,5 +60,21 @@ test.describe('Policy type switching mid-wizard', () => {
 
     await openPrivacyPolicy(page);
     await expect(page.locator('#privacy_notrack_content')).toBeVisible();
+  });
+
+  test('switching from No Tracking to Simple restores Data and Services steps', async ({ page }) => {
+    await completeWizardNoTracking(page);
+
+    await clickSideStep(page, 2);
+    await expectStep(page, 2);
+    await page.locator('input[type="radio"][value="1"]').check();
+    await expect(page.locator('.wizard-side-item')).toHaveCount(9);
+
+    await clickNext(page);
+    await expectStep(page, 3);
+    await clickNext(page);
+    await expectStep(page, 4);
+    await clickNext(page);
+    await expectStep(page, 5);
   });
 });

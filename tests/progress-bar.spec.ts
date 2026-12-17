@@ -49,4 +49,15 @@ test.describe('Progress Bar', () => {
 
     await expectStep9ProgressFull(page);
   });
+
+  test('progress reflects visible steps when selecting No Tracking', async ({ page }) => {
+    await navigateToStep2(page);
+    const progress = page.locator('#step-2 progress.progress');
+
+    await expect(progress).toHaveAttribute('value', '22');
+    await page.locator('input[type="radio"][value="2"]').check();
+    await expect(progress).toHaveAttribute('value', '29');
+    await page.locator('input[type="radio"][value="1"]').check();
+    await expect(progress).toHaveAttribute('value', '22');
+  });
 });

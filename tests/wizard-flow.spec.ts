@@ -145,6 +145,50 @@ test.describe('Wizard Flow', () => {
     await expect(sideItems.nth(7)).toBeEnabled();
   });
 
+  test('sidebar marks done, active, and upcoming steps', async ({ page }) => {
+    await navigateToStep2(page);
+    await fillStep2(page);
+    await clickNext(page);
+    await expectStep(page, 3);
+
+    await expect(page.locator('.wizard-side-item')).toHaveCount(9);
+    await expect(page.locator('.wizard-side-item[data-step="1"]')).toHaveClass(/is-done/);
+    await expect(page.locator('.wizard-side-item[data-step="2"]')).toHaveClass(/is-done/);
+    await expect(page.locator('.wizard-side-item[data-step="3"]')).toHaveClass(/is-active/);
+    await expect(page.locator('.wizard-side-item[data-step="4"]')).toHaveClass(/is-upcoming/);
+    await expect(page.locator('.wizard-side-item[data-step="3"]')).toContainText('Policy details');
+  });
+
+  test('step 3 validation controls forward sidebar steps', async ({ page }) => {
+    await navigateToStep2(page);
+    await fillStep2(page);
+    await clickNext(page);
+    await expectStep(page, 3);
+
+    const appTypeStep = page.locator('.wizard-side-item[data-step="4"]');
+    await page.locator('#ageOfDigitalConsent').fill('19');
+    await expect(appTypeStep).toBeDisabled();
+    await page.locator('#ageOfDigitalConsent').fill('18');
+    await expect(appTypeStep).toBeEnabled();
+  });
+
+  test('goToStep ignores blocked and invalid targets', async ({ page }) => {
+    await navigateToStep2(page);
+    await fillStep2(page);
+
+    const result = await page.evaluate(() => {
+      const app = (document.getElementById('app') as any).__vue_app__;
+      const proxy = app._container._vnode.component.proxy;
+      const invalid = [-1, 0, 10, 'abc', null].map((step) => proxy.canGoToStep(step));
+      proxy.goToStep(8);
+      return { invalid, step: proxy.wizardStep };
+    });
+
+    expect(result.invalid).toEqual([false, false, false, false, false]);
+    expect(result.step).toBe(2);
+    await expectStep(page, 2);
+  });
+
   test('start over resets data and lands on step 2', async ({ page }) => {
     await completeWizard(page);
 
