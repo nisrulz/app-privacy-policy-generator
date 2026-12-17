@@ -114,7 +114,7 @@
 		@click="selectText" readonly="readonly" v-show="contentRenderType==2"></textarea>
 </section>
 <footer class="modal-card-foot">
-	{{ template "outputButtons" dict "contentId" "privacy_simple_content" "textareaId" "privacy_simple_txtarea" }}{{ template "exportSecondaryActions" dict "textareaId" "privacy_simple_txtarea" "method" "deployFcSimple()" "enabled" $.Flycricket }}</footer>
+	{{ template "outputButtons" dict "contentId" "privacy_simple_content" "textareaId" "privacy_simple_txtarea" }}{{ template "exportSecondaryActions" dict "textareaId" "privacy_simple_txtarea" "method" "deployToFlycricket()" "enabled" $.Flycricket }}</footer>
 {{ end }}
 
 {{ define "privacySimpleModal" }}

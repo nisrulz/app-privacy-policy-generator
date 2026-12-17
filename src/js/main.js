@@ -812,8 +812,14 @@ function useContent(state, wizard) {
     selectTextarea(event.target);
   }
 
-  function deployFcSimple() {
-    if (typeof window.fc_deploy === "function") window.fc_deploy("privacy_simple_content");
+  function currentPrivacyContentId() {
+    if (wizard.isNoTrackingPolicy) return "privacy_notrack_content";
+    if (wizard.isGdprPolicy) return "privacy_gdpr_content";
+    return "privacy_simple_content";
+  }
+
+  function deployToFlycricket() {
+    if (typeof window.fc_deploy === "function") window.fc_deploy(currentPrivacyContentId());
   }
 
   return {
@@ -828,7 +834,7 @@ function useContent(state, wizard) {
     getMarkdown: getMarkdown,
     copyOutput: copyOutput,
     selectText: selectText,
-    deployFcSimple: deployFcSimple,
+    deployToFlycricket: deployToFlycricket,
   };
 }
 

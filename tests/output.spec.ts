@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import { gotoApp, clickStart, clickNext, expectStep, completeWizard } from './helpers';
+import { gotoApp, clickStart, clickNext, expectStep, completeWizard, completeWizardGDPR } from './helpers';
 
 test.describe('Policy Output', () => {
   test('generates and displays Simple privacy policy', async ({ page }) => {
@@ -98,6 +98,16 @@ test.describe('Policy Output', () => {
 
     const content = await page.locator('#privacy_gdpr_content').textContent();
     expect(content).toContain('123 Test Street, Berlin, Germany');
+  });
+
+  test('GDPR authority links have a space before the link text', async ({ page }) => {
+    await completeWizardGDPR(page);
+    await page.locator('button.wizard-doc-card').filter({ hasText: 'Privacy Policy' }).click();
+
+    const content = page.locator('#privacy_gdpr_content');
+    await expect(content).toContainText('can be found at: https://edpb.ec.europa.eu/about-edpb/members_en');
+    await expect(content).toContainText("Commissioner's Office at https://ico.org.uk");
+    expect(await content.textContent()).not.toContain('athhttps');
   });
 
   test('renders policy paragraphs without stray markup characters', async ({ page }) => {

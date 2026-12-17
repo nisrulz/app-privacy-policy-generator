@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test';
+import { test, expect, type Page } from '@playwright/test';
 import { completeWizard, completeWizardNoTracking, completeWizardGDPR } from './helpers';
 
 test.use({ serviceWorkers: 'block' });
@@ -158,6 +158,91 @@ test.describe('Export and Modals', () => {
 
       await expect(page.locator('.modal.is-active').getByRole('button', { name: 'HTML' })).toBeVisible();
       await expect(page.locator('.modal.is-active').getByRole('button', { name: 'Markdown' })).toBeVisible();
+    });
+  });
+
+  test.describe('Flycricket deploy', () => {
+    async function stubFlycricket(page: Page) {
+      await page.evaluate(() => {
+        (window as any).__flycricketDeploys = [];
+        (window as any).fc_deploy = function (contentId: string) {
+          (window as any).__flycricketDeploys.push(contentId);
+        };
+      });
+    }
+
+    async function deployFromCard(page: Page, cardName: string) {
+      await page.locator('button.wizard-doc-card').filter({ hasText: cardName }).click();
+      const modal = page.locator('.modal.is-active');
+      await expect(modal).toBeVisible();
+      await modal.getByRole('button', { name: 'Deploy to Flycricket' }).click();
+    }
+
+    test('Simple policy deploy buttons call the helper with the simple content id', async ({ page }) => {
+      await completeWizard(page);
+      await stubFlycricket(page);
+
+      await deployFromCard(page, 'Privacy Policy');
+      await expect.poll(() => page.evaluate(() => (window as any).__flycricketDeploys)).toEqual(['privacy_simple_content']);
+
+      await page.keyboard.press('Escape');
+      await deployFromCard(page, 'Terms & Conditions');
+      await expect.poll(() => page.evaluate(() => (window as any).__flycricketDeploys)).toEqual([
+        'privacy_simple_content',
+        'privacy_simple_content',
+      ]);
+    });
+
+    test('sends clean paragraph HTML without line-break tags or newlines', async ({ page }) => {
+      await completeWizardGDPR(page);
+      await page.evaluate(() => {
+        (window as any).__fcPayload = null;
+        HTMLFormElement.prototype.submit = function () {
+          const bodyField = document.getElementById('fc-body') as HTMLInputElement;
+          const termsField = document.getElementById('fc-terms') as HTMLInputElement;
+          (window as any).__fcPayload = {
+            body: bodyField.value,
+            terms: termsField.value,
+          };
+        };
+      });
+
+      await deployFromCard(page, 'Privacy Policy');
+      const payload = await page.evaluate(() => (window as any).__fcPayload);
+
+      expect(payload).not.toBeNull();
+      expect(payload.body).toContain('<p><strong>');
+      expect(payload.body).toContain('<ul><li>');
+      expect(payload.body).toContain('<a href="https://ico.org.uk"');
+      expect(payload.body).not.toContain('<br');
+      expect(payload.body).not.toContain('<p></p>');
+      expect(payload.body).not.toMatch(/[\r\n]/);
+      expect(payload.terms).toContain('<p>These terms and conditions apply to the');
+      expect(payload.terms).not.toContain('<br');
+      expect(payload.terms).not.toMatch(/[\r\n]/);
+    });
+
+    test('No Tracking policy deploy button calls the helper with the no-tracking content id', async ({ page }) => {
+      await completeWizardNoTracking(page);
+      await stubFlycricket(page);
+
+      await deployFromCard(page, 'Privacy Policy');
+      await expect.poll(() => page.evaluate(() => (window as any).__flycricketDeploys)).toEqual(['privacy_notrack_content']);
+    });
+
+    test('GDPR policy and Terms deploy buttons call the helper with the GDPR content id', async ({ page }) => {
+      await completeWizardGDPR(page);
+      await stubFlycricket(page);
+
+      await deployFromCard(page, 'Privacy Policy');
+      await expect.poll(() => page.evaluate(() => (window as any).__flycricketDeploys)).toEqual(['privacy_gdpr_content']);
+
+      await page.keyboard.press('Escape');
+      await deployFromCard(page, 'Terms & Conditions');
+      await expect.poll(() => page.evaluate(() => (window as any).__flycricketDeploys)).toEqual([
+        'privacy_gdpr_content',
+        'privacy_gdpr_content',
+      ]);
     });
   });
 

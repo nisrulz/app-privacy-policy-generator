@@ -86,7 +86,7 @@ along with this program.  If not, see
 <link rel="stylesheet" href="/css/vendor/bulma.min.css?v=3c1331086b9d37af">
 <link rel="preload" as="image" href="/images/app_graphics/girl_img.png" media="(min-width: 1024px)" fetchpriority="high">
 <link rel="preload" as="script" href="/js/vendor/vue.global.prod.js?v=fc75657124c97f32" media="(min-width: 1024px)">
-<link rel="preload" as="script" href="/js/main.min.js?v=820c2e6689bfd3a3" media="(min-width: 1024px)">
+<link rel="preload" as="script" href="/js/main.min.js?v=b9a3cefa89284852" media="(min-width: 1024px)">
 <link rel="stylesheet" href="/css/style.min.css?v=f56f3b3867016399">
 
 
@@ -565,7 +565,7 @@ along with this program.  If not, see
 					<span class="wizard-doc-desc">[[ translate('wizard.step9.docDesc') ]]</span>
 				</button>
 			</div>
-			<p class="wizard-footnote is-highlight">[[ translate('wizard.step9.supportTitle') ]]<a rel="noopener noreferrer" target="_blank"
+			<p class="wizard-footnote is-highlight">[[ translate('wizard.step9.supportTitle') ]] <a rel="noopener noreferrer" target="_blank"
 					href="https://github.com/sponsors/nisrulz">[[ translate('wizard.step9.sponsor') ]]</a>,
 				<a rel="noopener noreferrer" target="_blank" href="https://ko-fi.com/nisrulz">[[
 					translate('wizard.step9.buyMeCoffee') ]]
@@ -762,7 +762,7 @@ along with this program.  If not, see
 		</button>
 	</p>
 	<p class="control">
-			<button class="button is-info is-small flycricket-deploy" @click="deployFcSimple()">[[
+			<button class="button is-info is-small flycricket-deploy" @click="deployToFlycricket()">[[
 				translate('modal.btn.deployFlycricket') ]]
 			</button>
 		</p>
@@ -871,7 +871,7 @@ along with this program.  If not, see
 		</button>
 	</p>
 	<p class="control">
-			<button class="button is-info is-small flycricket-deploy" @click="fc_deploy('privacy_notrack_content')">[[
+			<button class="button is-info is-small flycricket-deploy" @click="deployToFlycricket()">[[
 				translate('modal.btn.deployFlycricket') ]]
 			</button>
 		</p>
@@ -1024,10 +1024,10 @@ along with this program.  If not, see
 			<li>[[ translate('gdpr.gdprRights.withdraw') ]]</li>
 			<li>[[ translate('gdpr.gdprRights.automated') ]]</li>
 		</ul>
-		<p>[[ translate('gdpr.gdprRightsComplaint') ]]<a href="https://edpb.ec.europa.eu/about-edpb/members_en"
+		<p>[[ translate('gdpr.gdprRightsComplaint') ]] <a href="https://edpb.ec.europa.eu/about-edpb/members_en"
 				target="_blank" rel="noopener noreferrer">https://edpb.ec.europa.eu/about-edpb/members_en</a>
 		</p>
-		<p>[[ translate('gdpr.gdprRightsICO') ]]<a href="https://ico.org.uk" target="_blank"
+		<p>[[ translate('gdpr.gdprRightsICO') ]] <a href="https://ico.org.uk" target="_blank"
 				rel="noopener noreferrer">https://ico.org.uk</a>
 		</p>
 		<br><strong>[[ translate('gdpr.ccpaTitle') ]]</strong>
@@ -1097,7 +1097,7 @@ along with this program.  If not, see
 		</button>
 	</p>
 	<p class="control">
-			<button class="button is-info is-small flycricket-deploy" @click="fc_deploy('privacy_gdpr_content')">[[
+			<button class="button is-info is-small flycricket-deploy" @click="deployToFlycricket()">[[
 				translate('modal.btn.deployFlycricket') ]]
 			</button>
 		</p>
@@ -1316,7 +1316,7 @@ along with this program.  If not, see
 		</button>
 	</p>
 	<p class="control">
-			<button class="button is-info is-small flycricket-deploy" @click="deployFcSimple()">[[
+			<button class="button is-info is-small flycricket-deploy" @click="deployToFlycricket()">[[
 				translate('modal.btn.deployFlycricket') ]]
 			</button>
 		</p>
@@ -1428,7 +1428,7 @@ along with this program.  If not, see
 </div>
 
 		
-<script src="/js/boot.min.js?v=a2032d615f54c12b" data-app-scripts="/js/vendor/vue.global.prod.js?v=fc75657124c97f32,/js/locale.min.js?v=46d3c2610752a40b,/js/locales.min.js?v=01bd114a2f401120,/js/thirdpartyservices.min.js?v=b19d8998970841ac,/js/utils.min.js?v=14e9b4b317c36f02,/js/a11y.min.js?v=ec5e69117c07c462,/js/main.min.js?v=820c2e6689bfd3a3,/js/flycricket.min.js?v=c93c04816d448420"></script>
+<script src="/js/boot.min.js?v=a2032d615f54c12b" data-app-scripts="/js/vendor/vue.global.prod.js?v=fc75657124c97f32,/js/locale.min.js?v=46d3c2610752a40b,/js/locales.min.js?v=01bd114a2f401120,/js/thirdpartyservices.min.js?v=b19d8998970841ac,/js/utils.min.js?v=14e9b4b317c36f02,/js/a11y.min.js?v=ec5e69117c07c462,/js/main.min.js?v=b9a3cefa89284852,/js/flycricket.min.js?v=154084d8140b6f07"></script>
 <script src="/js/swRegister.min.js?v=e0f13e3d0fe28476"></script>
 
 	</body>

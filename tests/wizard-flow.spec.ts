@@ -189,6 +189,14 @@ test.describe('Wizard Flow', () => {
     await expectStep(page, 2);
   });
 
+  test('step 9 support footnote keeps spaces before links', async ({ page }) => {
+    await completeWizard(page);
+
+    const footnote = page.locator('.wizard-footnote.is-highlight');
+    await expect(footnote).toContainText('Help out by sponsoring on GitHub');
+    await expect(footnote).toContainText('sharing it, or leaving a review.');
+  });
+
   test('start over resets data and lands on step 2', async ({ page }) => {
     await completeWizard(page);
 

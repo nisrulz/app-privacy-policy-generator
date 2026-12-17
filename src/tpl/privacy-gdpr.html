@@ -130,10 +130,10 @@
 			<li>[[ translate('gdpr.gdprRights.withdraw') ]]</li>
 			<li>[[ translate('gdpr.gdprRights.automated') ]]</li>
 		</ul>
-		<p>[[ translate('gdpr.gdprRightsComplaint') ]]<a href="https://edpb.ec.europa.eu/about-edpb/members_en"
+		<p>[[ translate('gdpr.gdprRightsComplaint') ]] <a href="https://edpb.ec.europa.eu/about-edpb/members_en"
 				target="_blank" rel="noopener noreferrer">https://edpb.ec.europa.eu/about-edpb/members_en</a>
 		</p>
-		<p>[[ translate('gdpr.gdprRightsICO') ]]<a href="https://ico.org.uk" target="_blank"
+		<p>[[ translate('gdpr.gdprRightsICO') ]] <a href="https://ico.org.uk" target="_blank"
 				rel="noopener noreferrer">https://ico.org.uk</a>
 		</p>
 		<br><strong>[[ translate('gdpr.ccpaTitle') ]]</strong>
@@ -159,7 +159,7 @@
 		@click="selectText" readonly="readonly" v-show="contentRenderType==2"></textarea>
 </section>
 <footer class="modal-card-foot">
-	{{ template "outputButtons" dict "contentId" "privacy_gdpr_content" "textareaId" "privacy_gdpr_txtarea" }}{{ template "exportSecondaryActions" dict "textareaId" "privacy_gdpr_txtarea" "method" "fc_deploy('privacy_gdpr_content')" "enabled" $.Flycricket }}</footer>
+	{{ template "outputButtons" dict "contentId" "privacy_gdpr_content" "textareaId" "privacy_gdpr_txtarea" }}{{ template "exportSecondaryActions" dict "textareaId" "privacy_gdpr_txtarea" "method" "deployToFlycricket()" "enabled" $.Flycricket }}</footer>
 {{ end }}
 
 {{ define "privacyGDPRModal" }}

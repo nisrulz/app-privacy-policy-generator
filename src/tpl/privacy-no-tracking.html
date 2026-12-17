@@ -43,7 +43,7 @@
 		@click="selectText" readonly="readonly" v-show="contentRenderType==2"></textarea>
 </section>
 <footer class="modal-card-foot">
-	{{ template "outputButtons" dict "contentId" "privacy_notrack_content" "textareaId" "privacy_notrack_txtarea" }}{{ template "exportSecondaryActions" dict "textareaId" "privacy_notrack_txtarea" "method" "fc_deploy('privacy_notrack_content')" "enabled" $.Flycricket }}</footer>
+	{{ template "outputButtons" dict "contentId" "privacy_notrack_content" "textareaId" "privacy_notrack_txtarea" }}{{ template "exportSecondaryActions" dict "textareaId" "privacy_notrack_txtarea" "method" "deployToFlycricket()" "enabled" $.Flycricket }}</footer>
 {{ end }}
 
 {{ define "privacyNoTrackingModal" }}
