@@ -9,7 +9,7 @@ test.describe('Mobile gate', () => {
 
       await expect(page.locator('.mobile-screen')).toBeVisible();
       await expect(page.locator('.wizard-sheet')).toBeHidden();
-      await expect(page.locator('.mobile-screen-headline')).toContainText('Open this web app on a larger screen');
+      await expect(page.locator('.mobile-screen-headline')).toContainText('This app works best on a desktop or tablet');
     }
   });
 
@@ -73,7 +73,7 @@ test.describe('Mobile gate', () => {
 
     await page.setViewportSize({ width: 390, height: 844 });
     await expect(page.locator('.mobile-screen')).toBeVisible();
-    await expect(page.locator('.mobile-screen-headline')).toContainText('Open this web app on a larger screen');
+    await expect(page.locator('.mobile-screen-headline')).toContainText('This app works best on a desktop or tablet');
     await expect(page.locator('.page')).toBeHidden();
 
     await page.setViewportSize({ width: 1440, height: 900 });

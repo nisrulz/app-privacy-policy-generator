@@ -4,9 +4,9 @@
   "meta.description": "Eine kostenlose Open-Source-Web-App zur Erstellung von Datenschutzerklärungen (allgemein oder DSGVO-konform) und Nutzungsbedingungen für mobile und Web-Apps.",
   "meta.author.copyright": "Nishant Srivastava",
 
-  "mobile.kicker": "Bildschirmgröße",
-  "mobile.headline": "Öffne diese Web-App auf einem größeren Bildschirm.",
-  "mobile.body": "Nutze einen Desktop oder ein Tablet im Querformat.",
+  "mobile.kicker": "Kurzer Hinweis",
+  "mobile.headline": "Diese App funktioniert am besten auf einem Desktop oder Tablet.",
+  "mobile.body": "Öffne sie auf einem Desktop oder drehe dein Tablet ins Querformat.",
   "meta.author": "Nishant Srivastava, nisrulz@gmail.com",
   "meta.og.title": "App Privacy Policy Generator",
   "meta.og.description": "Eine kostenlose Open-Source-Web-App zur Erstellung von Datenschutzerklärungen (allgemein oder DSGVO-konform) und Nutzungsbedingungen für mobile und Web-Apps.",
